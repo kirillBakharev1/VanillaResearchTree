@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <VRL_Era_Undefined>Other research</VRL_Era_Undefined>
+  <VRL_Era_Animal>Animal</VRL_Era_Animal>
+  <VRL_Era_Neolithic>Neolithic</VRL_Era_Neolithic>
+  <VRL_Era_Medieval>Medieval</VRL_Era_Medieval>
+  <VRL_Era_Industrial>Industrial</VRL_Era_Industrial>
+  <VRL_Era_Spacer>Spacer</VRL_Era_Spacer>
+  <VRL_Era_Ultra>Ultra</VRL_Era_Ultra>
+  <VRL_Era_Archotech>Archotech</VRL_Era_Archotech>
+  <VRL_Era_Basic>Basic research</VRL_Era_Basic>
+  <VRL_Era_Advanced>Advanced research</VRL_Era_Advanced>
+  <VRL_Appearance>Appearance</VRL_Appearance>
+  <VRL_Links>Connections</VRL_Links>
+  <VRL_Layout>Card spacing</VRL_Layout>
+  <VRL_Navigation>Navigation</VRL_Navigation>
+  <VRL_Badges>Show era and tab icons</VRL_Badges>
+  <VRL_BadgesTip>Show era icons and shortcuts. Modded tabs get an icon based on their subject.</VRL_BadgesTip>
+  <VRL_Colors>Use era colors</VRL_Colors>
+  <VRL_ColorsTip>Turn this off for neutral gray headers and card accents.</VRL_ColorsTip>
+  <VRL_Progress>Show research progress by era</VRL_Progress>
+  <VRL_ProgressTip>Show how many projects are complete and a progress bar for each era.</VRL_ProgressTip>
+  <VRL_ProjectIcons>Show project icons</VRL_ProjectIcons>
+  <VRL_ProjectIconsTip>Display an item, building or other unlock on each project card. Turn this off for narrower cards.</VRL_ProjectIconsTip>
+  <VRL_External>Project icons are provided by Research Icons.</VRL_External>
+  <VRL_ExternalTip>To use the built-in project icons or hide them, disable Research Icons in the mod list and restart RimWorld.</VRL_ExternalTip>
+  <VRL_Hover>Highlight connections on hover</VRL_Hover>
+  <VRL_HoverTip>Highlight direct connections when you hover over a project. Selection highlights work independently.</VRL_HoverTip>
+  <VRL_Pulses>Animate connections</VRL_Pulses>
+  <VRL_PulsesTip>A light travels from a prerequisite to the project it unlocks. Turn this off to keep the highlights still.</VRL_PulsesTip>
+  <VRL_PulseSpeed>Pulse speed</VRL_PulseSpeed>
+  <VRL_PulseSpeedTip>Change how fast the light travels along a highlighted line.</VRL_PulseSpeedTip>
+  <VRL_Brightness>Background line brightness</VRL_Brightness>
+  <VRL_BrightnessTip>Adjust the visibility of connections that are not highlighted.</VRL_BrightnessTip>
+  <VRL_Smooth>Smooth navigation</VRL_Smooth>
+  <VRL_SmoothTip>Scroll smoothly when jumping to an era or project. Turn this off to jump instantly.</VRL_SmoothTip>
+  <VRL_ScrollSpeed>Mouse wheel speed</VRL_ScrollSpeed>
+  <VRL_ScrollSpeedTip>Adjust horizontal scrolling. Hold Shift to scroll faster.</VRL_ScrollSpeedTip>
+  <VRL_Gap>Vertical gap</VRL_Gap>
+  <VRL_GapTip>Minimum gap between cards in UI units. Larger gaps may move some projects to the next column.</VRL_GapTip>
+  <VRL_Gutter>Horizontal gap</VRL_Gutter>
+  <VRL_GutterTip>Space between columns in UI units. Era boundaries have extra space.</VRL_GutterTip>
+  <VRL_Reset>Restore defaults</VRL_Reset>
+  <VRL_SaveHint>Changes are saved when you close this window.</VRL_SaveHint>
+  <VRL_Conflict>Disable Clean Research Sort to activate this layout.</VRL_Conflict>
+  <VRL_OtherWindow>Another mod owns the Research tab. Open the standard window with its tree switch button to see this tree.</VRL_OtherWindow>
+  <VRL_StyledTabs>Enhanced tabs and era shortcuts</VRL_StyledTabs>
+  <VRL_StyledTabsTip>Show progress on each tab and the number of matches while searching. Use the symbols beside the search box to jump to an era when space allows. Turn this off to restore the original tabs.</VRL_StyledTabsTip>
+  <VRL_Matches>Search results</VRL_Matches>
+  <VRL_Jump>Jump to {0}</VRL_Jump>
+  <VRL_Chain>Prerequisite chain</VRL_Chain>
+  <VRL_ChainTip>Highlight prerequisite chains. Click a red prerequisite to show it on its own tab. Click Goal to return to the selected project.</VRL_ChainTip>
+  <VRL_Goal>Goal</VRL_Goal>
+  <VRL_Show>Show {0}</VRL_Show>
+</LanguageData>

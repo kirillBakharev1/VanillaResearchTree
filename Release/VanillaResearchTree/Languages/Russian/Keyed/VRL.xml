@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <VRL_Era_Undefined>Прочие исследования</VRL_Era_Undefined>
+  <VRL_Era_Animal>Первобытная эпоха</VRL_Era_Animal>
+  <VRL_Era_Neolithic>Неолит</VRL_Era_Neolithic>
+  <VRL_Era_Medieval>Средневековье</VRL_Era_Medieval>
+  <VRL_Era_Industrial>Промышленная эпоха</VRL_Era_Industrial>
+  <VRL_Era_Spacer>Космическая эпоха</VRL_Era_Spacer>
+  <VRL_Era_Ultra>Ультратехнологии</VRL_Era_Ultra>
+  <VRL_Era_Archotech>Архотехнологии</VRL_Era_Archotech>
+  <VRL_Era_Basic>Базовые исследования</VRL_Era_Basic>
+  <VRL_Era_Advanced>Продвинутые исследования</VRL_Era_Advanced>
+  <VRL_Appearance>Оформление</VRL_Appearance>
+  <VRL_Links>Связи</VRL_Links>
+  <VRL_Layout>Расстояние между карточками</VRL_Layout>
+  <VRL_Navigation>Навигация</VRL_Navigation>
+  <VRL_Badges>Значки эпох и вкладок</VRL_Badges>
+  <VRL_BadgesTip>Показывать значки эпох и быстрые переходы. Для вкладок модов значок подбирается по тематике.</VRL_BadgesTip>
+  <VRL_Colors>Цвета эпох</VRL_Colors>
+  <VRL_ColorsTip>Отключи, чтобы сделать заголовки и отметки на карточках серыми.</VRL_ColorsTip>
+  <VRL_Progress>Прогресс исследований по эпохам</VRL_Progress>
+  <VRL_ProgressTip>Показывать число изученных технологий и полосу прогресса для каждой эпохи.</VRL_ProgressTip>
+  <VRL_ProjectIcons>Значки технологий</VRL_ProjectIcons>
+  <VRL_ProjectIconsTip>Показывать на карточке предмет, постройку или другое открытие. Без значков карточки станут уже.</VRL_ProjectIconsTip>
+  <VRL_External>Значки технологий добавляет Research Icons.</VRL_External>
+  <VRL_ExternalTip>Чтобы использовать встроенные значки или скрыть их, отключи Research Icons в списке модов и перезапусти RimWorld.</VRL_ExternalTip>
+  <VRL_Hover>Подсветка связей при наведении</VRL_Hover>
+  <VRL_HoverTip>Подсвечивать прямые связи под курсором. Подсветка выбранного проекта работает независимо.</VRL_HoverTip>
+  <VRL_Pulses>Анимация связей</VRL_Pulses>
+  <VRL_PulsesTip>Световой импульс идёт от требования к открываемой технологии. Если отключить анимацию, подсветка останется.</VRL_PulsesTip>
+  <VRL_PulseSpeed>Скорость импульса</VRL_PulseSpeed>
+  <VRL_PulseSpeedTip>Скорость движения света по выделенной линии.</VRL_PulseSpeedTip>
+  <VRL_Brightness>Яркость неактивных линий</VRL_Brightness>
+  <VRL_BrightnessTip>Настрой видимость линий без подсветки.</VRL_BrightnessTip>
+  <VRL_Smooth>Плавная навигация</VRL_Smooth>
+  <VRL_SmoothTip>Плавно перемещать дерево при переходе к эпохе или проекту. Отключи для мгновенного перехода.</VRL_SmoothTip>
+  <VRL_ScrollSpeed>Скорость прокрутки</VRL_ScrollSpeed>
+  <VRL_ScrollSpeedTip>Скорость горизонтальной прокрутки колёсиком. Удерживай Shift для ускорения.</VRL_ScrollSpeedTip>
+  <VRL_Gap>По вертикали</VRL_Gap>
+  <VRL_GapTip>Минимальный отступ в единицах интерфейса. При увеличении часть проектов может переместиться в следующую колонку.</VRL_GapTip>
+  <VRL_Gutter>По горизонтали</VRL_Gutter>
+  <VRL_GutterTip>Расстояние между колонками в единицах интерфейса. Между эпохами добавляется дополнительный отступ.</VRL_GutterTip>
+  <VRL_Reset>По умолчанию</VRL_Reset>
+  <VRL_SaveHint>Настройки сохраняются при закрытии окна.</VRL_SaveHint>
+  <VRL_Conflict>Для работы мода отключи Clean Research Sort.</VRL_Conflict>
+  <VRL_OtherWindow>Вкладку открывает другой мод. Открой стандартное окно исследований кнопкой переключения дерева в нём.</VRL_OtherWindow>
+  <VRL_StyledTabs>Новые вкладки и быстрый переход к эпохам</VRL_StyledTabs>
+  <VRL_StyledTabsTip>На вкладках виден прогресс, а при поиске — число совпадений. Если хватает места, рядом с поиском появляются кнопки перехода к эпохам. Отключи этот параметр, чтобы вернуть обычные вкладки.</VRL_StyledTabsTip>
+  <VRL_Matches>Результаты поиска</VRL_Matches>
+  <VRL_Jump>Перейти к разделу «{0}»</VRL_Jump>
+  <VRL_Chain>Цепочка требований</VRL_Chain>
+  <VRL_ChainTip>Подсветить цепочку требований. Нажми на красное название в разделе «Требования», чтобы увидеть технологию на её вкладке. «К цели» возвращает к выбранному проекту.</VRL_ChainTip>
+  <VRL_Goal>К цели</VRL_Goal>
+  <VRL_Show>Показать «{0}»</VRL_Show>
+</LanguageData>

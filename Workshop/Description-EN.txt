@@ -1,0 +1,21 @@
+[b]Vanilla Research Tree[/b] groups RimWorld’s research projects by era and keeps the familiar look of the game. Pick a project you want to unlock and follow its prerequisites back to the next technology your colony needs.
+
+[h1]Follow the research path[/h1]
+[list]
+[*]Select a project to highlight its visible prerequisite chain on the current tab.
+[*]Click a red prerequisite in the left panel to jump to its card, even on another available tab.
+[*]Click [b]Goal[/b] to return to the original project. Browsing leaves your colony’s active research alone.
+[/list]
+[h1]Find your way around[/h1]
+[list]
+[*]Scroll horizontally with the mouse wheel. Hold [b]Shift[/b] to move faster.
+[*]Each era has its own icon, color and progress bar. Click the header to jump to the start of that era.
+[*]Search results are counted by tab, so you can see where to look in a large mod list.
+[*]Adjust card spacing, icons, colors, line brightness and scrolling speed. Turn off animated highlights for a quieter view.
+[/list]
+[h1]Requirements and compatibility[/h1]
+Load [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] before Vanilla Research Tree. Designed for [b]RimWorld 1.7[/b]. English and Russian are included.
+
+Works with projects and tabs added through the standard research system, including Vanilla Expanded tabs. Project icons are built in, so Research Icons is optional. Disable Clean Research Sort and other mods that rearrange or replace the research tree.
+
+This mod changes the interface only. Research costs, prerequisites and progress stay the same.

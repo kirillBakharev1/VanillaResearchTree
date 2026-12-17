@@ -1,0 +1,8 @@
+2026-12-15 03:22:52.354  INFO [Verse] [Vanilla Research Layout] Enabled.
+2026-12-15 03:23:04.061  INFO [Verse] [LayoutProbe] Coordinate check OK
+2026-12-15 03:23:04.151  INFO [Verse] [LayoutProbe] Main 77 cards, 1564x662, min gap 10, 71 paths, divider 830.
+2026-12-15 03:23:04.302  INFO [Verse] [LayoutProbe] Focus FoamTurret at 1068,573
+2026-12-15 03:23:04.440  INFO [Verse] [LayoutProbe] Scroll (524.88, 270) draws 134
+2026-12-15 03:23:04.826  INFO [Verse] [LayoutProbe] Wheel tests OK
+2026-12-15 03:23:04.933  INFO [Verse] [LayoutProbe] 24 synthetic trees OK
+2026-12-15 03:23:05.068  INFO [Verse] [LayoutProbe] Done.

@@ -1,0 +1,117 @@
+2026-12-15 22:28:17.566  INFO [Verse] [Vanilla Research Layout] Enabled.
+2026-12-15 22:28:33.131  INFO [Verse] [LayoutProbe] Coordinate check OK
+2026-12-15 22:28:33.262  INFO [Verse] [LayoutProbe] Main 8 straight divider crossings OK
+2026-12-15 22:28:33.264  INFO [Verse] [LayoutProbe] Main boundary 2->3 at 551: 1 links OK
+2026-12-15 22:28:33.264  INFO [Verse] [LayoutProbe] Main boundary 3->4 at 1171: 1 links OK
+2026-12-15 22:28:33.264  INFO [Verse] [LayoutProbe] Main boundary 4->5 at 3951: 6 links OK
+2026-12-15 22:28:33.264  INFO [Verse] [LayoutProbe] Main era 2 start 0, end 482.
+2026-12-15 22:28:33.264  INFO [Verse] [LayoutProbe] Main era 3 start 620, end 1102.
+2026-12-15 22:28:33.264  INFO [Verse] [LayoutProbe] Main era 4 start 1240, end 3882.
+2026-12-15 22:28:33.264  INFO [Verse] [LayoutProbe] Main era 5 start 4020, end 4502.
+2026-12-15 22:28:33.267  INFO [Verse] [LayoutProbe] Book fallback Main 
+2026-12-15 22:28:33.267  INFO [Verse] [LayoutProbe] Main 77 cards, 4502x457, min gap 22, 71 paths, divider 830.
+2026-12-15 22:28:33.334  INFO [Verse] [LayoutProbe] Era jump easing OK
+2026-12-15 22:28:33.533  INFO [Verse] [LayoutProbe] Focus ShipEngine at 6180,146
+2026-12-15 22:28:33.636  INFO [Verse] [LayoutProbe] Scroll (5475.68, 0) draws 134
+2026-12-15 22:28:33.636  INFO [Verse] [LayoutProbe] Reduced height 8 straight divider crossings OK
+2026-12-15 22:28:33.636  INFO [Verse] [LayoutProbe] Reduced height boundary 2->3 at 551: 1 links OK
+2026-12-15 22:28:33.636  INFO [Verse] [LayoutProbe] Reduced height boundary 3->4 at 1441: 1 links OK
+2026-12-15 22:28:33.636  INFO [Verse] [LayoutProbe] Reduced height boundary 4->5 at 5301: 6 links OK
+2026-12-15 22:28:33.636  INFO [Verse] [LayoutProbe] Reduced height era 2 start 0, end 482.
+2026-12-15 22:28:33.636  INFO [Verse] [LayoutProbe] Reduced height era 3 start 620, end 1372.
+2026-12-15 22:28:33.636  INFO [Verse] [LayoutProbe] Reduced height era 4 start 1510, end 5232.
+2026-12-15 22:28:33.636  INFO [Verse] [LayoutProbe] Reduced height era 5 start 5370, end 6392.
+2026-12-15 22:28:33.637  INFO [Verse] [LayoutProbe] Book fallback Reduced height 
+2026-12-15 22:28:33.637  INFO [Verse] [LayoutProbe] Reduced height 77 cards, 6392x287, min gap 22, 71 paths, divider 830.
+2026-12-15 22:28:33.986  INFO [Verse] [LayoutProbe] VRLProbeTab1 0 straight divider crossings OK
+2026-12-15 22:28:33.986  INFO [Verse] [LayoutProbe] VRLProbeTab1 era 4 start 0, end 212.
+2026-12-15 22:28:33.986  INFO [Verse] [LayoutProbe] Book fallback VRLProbeTab1 VRLProbeStudy1
+2026-12-15 22:28:33.986  INFO [Verse] [LayoutProbe] VRLProbeTab1 1 cards, 212x468, min gap n/a, 0 paths, divider 830.
+2026-12-15 22:28:33.986  INFO [Verse] [LayoutProbe] VRLProbeTab2 0 straight divider crossings OK
+2026-12-15 22:28:33.986  INFO [Verse] [LayoutProbe] VRLProbeTab2 era 4 start 0, end 212.
+2026-12-15 22:28:33.986  INFO [Verse] [LayoutProbe] Book fallback VRLProbeTab2 VRLProbeStudy2
+2026-12-15 22:28:33.986  INFO [Verse] [LayoutProbe] VRLProbeTab2 1 cards, 212x468, min gap n/a, 0 paths, divider 830.
+2026-12-15 22:28:33.986  INFO [Verse] [LayoutProbe] VRLProbeTab3 0 straight divider crossings OK
+2026-12-15 22:28:33.986  INFO [Verse] [LayoutProbe] VRLProbeTab3 era 4 start 0, end 212.
+2026-12-15 22:28:33.986  INFO [Verse] [LayoutProbe] Book fallback VRLProbeTab3 VRLProbeStudy3
+2026-12-15 22:28:33.986  INFO [Verse] [LayoutProbe] VRLProbeTab3 1 cards, 212x468, min gap n/a, 0 paths, divider 830.
+2026-12-15 22:28:33.986  INFO [Verse] [LayoutProbe] VRLProbeTab4 0 straight divider crossings OK
+2026-12-15 22:28:33.987  INFO [Verse] [LayoutProbe] VRLProbeTab4 era 4 start 0, end 212.
+2026-12-15 22:28:33.987  INFO [Verse] [LayoutProbe] Book fallback VRLProbeTab4 VRLProbeStudy4
+2026-12-15 22:28:33.987  INFO [Verse] [LayoutProbe] VRLProbeTab4 1 cards, 212x468, min gap n/a, 0 paths, divider 830.
+2026-12-15 22:28:33.987  INFO [Verse] [LayoutProbe] VRLProbeTab5 0 straight divider crossings OK
+2026-12-15 22:28:33.987  INFO [Verse] [LayoutProbe] VRLProbeTab5 era 4 start 0, end 212.
+2026-12-15 22:28:33.987  INFO [Verse] [LayoutProbe] Book fallback VRLProbeTab5 VRLProbeStudy5
+2026-12-15 22:28:33.987  INFO [Verse] [LayoutProbe] VRLProbeTab5 1 cards, 212x468, min gap n/a, 0 paths, divider 830.
+2026-12-15 22:28:33.987  INFO [Verse] [LayoutProbe] VRLProbeTab6 0 straight divider crossings OK
+2026-12-15 22:28:33.987  INFO [Verse] [LayoutProbe] VRLProbeTab6 era 4 start 0, end 212.
+2026-12-15 22:28:33.987  INFO [Verse] [LayoutProbe] Book fallback VRLProbeTab6 VRLProbeStudy6
+2026-12-15 22:28:33.987  INFO [Verse] [LayoutProbe] VRLProbeTab6 1 cards, 212x468, min gap n/a, 0 paths, divider 830.
+2026-12-15 22:28:33.987  INFO [Verse] [LayoutProbe] VRLProbeTab7 0 straight divider crossings OK
+2026-12-15 22:28:33.987  INFO [Verse] [LayoutProbe] VRLProbeTab7 era 4 start 0, end 212.
+2026-12-15 22:28:33.987  INFO [Verse] [LayoutProbe] Book fallback VRLProbeTab7 VRLProbeStudy7
+2026-12-15 22:28:33.987  INFO [Verse] [LayoutProbe] VRLProbeTab7 1 cards, 212x468, min gap n/a, 0 paths, divider 830.
+2026-12-15 22:28:33.987  INFO [Verse] [LayoutProbe] VRLProbeTab8 0 straight divider crossings OK
+2026-12-15 22:28:33.987  INFO [Verse] [LayoutProbe] VRLProbeTab8 era 4 start 0, end 212.
+2026-12-15 22:28:33.987  INFO [Verse] [LayoutProbe] Book fallback VRLProbeTab8 VRLProbeStudy8
+2026-12-15 22:28:33.987  INFO [Verse] [LayoutProbe] VRLProbeTab8 1 cards, 212x468, min gap n/a, 0 paths, divider 830.
+2026-12-15 22:28:33.987  INFO [Verse] [LayoutProbe] VRLProbeTab9 0 straight divider crossings OK
+2026-12-15 22:28:33.988  INFO [Verse] [LayoutProbe] VRLProbeTab9 era 4 start 0, end 212.
+2026-12-15 22:28:33.988  INFO [Verse] [LayoutProbe] Book fallback VRLProbeTab9 VRLProbeStudy9
+2026-12-15 22:28:33.988  INFO [Verse] [LayoutProbe] VRLProbeTab9 1 cards, 212x468, min gap n/a, 0 paths, divider 830.
+2026-12-15 22:28:33.988  INFO [Verse] [LayoutProbe] VRLProbeTab10 0 straight divider crossings OK
+2026-12-15 22:28:33.988  INFO [Verse] [LayoutProbe] VRLProbeTab10 era 4 start 0, end 212.
+2026-12-15 22:28:33.988  INFO [Verse] [LayoutProbe] Book fallback VRLProbeTab10 VRLProbeStudy10
+2026-12-15 22:28:33.988  INFO [Verse] [LayoutProbe] VRLProbeTab10 1 cards, 212x468, min gap n/a, 0 paths, divider 830.
+2026-12-15 22:28:33.988  INFO [Verse] [LayoutProbe] VRLProbeTab11 0 straight divider crossings OK
+2026-12-15 22:28:33.988  INFO [Verse] [LayoutProbe] VRLProbeTab11 era 4 start 0, end 212.
+2026-12-15 22:28:33.988  INFO [Verse] [LayoutProbe] Book fallback VRLProbeTab11 VRLProbeStudy11
+2026-12-15 22:28:33.988  INFO [Verse] [LayoutProbe] VRLProbeTab11 1 cards, 212x468, min gap n/a, 0 paths, divider 830.
+2026-12-15 22:28:33.988  INFO [Verse] [LayoutProbe] VRLProbeTab12 0 straight divider crossings OK
+2026-12-15 22:28:33.988  INFO [Verse] [LayoutProbe] VRLProbeTab12 era 4 start 0, end 212.
+2026-12-15 22:28:33.988  INFO [Verse] [LayoutProbe] Book fallback VRLProbeTab12 VRLProbeStudy12
+2026-12-15 22:28:33.988  INFO [Verse] [LayoutProbe] VRLProbeTab12 1 cards, 212x468, min gap n/a, 0 paths, divider 830.
+2026-12-15 22:28:33.988  INFO [Verse] [LayoutProbe] VRLProbeTab13 0 straight divider crossings OK
+2026-12-15 22:28:33.988  INFO [Verse] [LayoutProbe] VRLProbeTab13 era 4 start 0, end 212.
+2026-12-15 22:28:33.988  INFO [Verse] [LayoutProbe] Book fallback VRLProbeTab13 VRLProbeStudy13
+2026-12-15 22:28:33.988  INFO [Verse] [LayoutProbe] VRLProbeTab13 1 cards, 212x468, min gap n/a, 0 paths, divider 830.
+2026-12-15 22:28:33.988  INFO [Verse] [LayoutProbe] VRLProbeTab14 0 straight divider crossings OK
+2026-12-15 22:28:33.988  INFO [Verse] [LayoutProbe] VRLProbeTab14 era 4 start 0, end 212.
+2026-12-15 22:28:33.989  INFO [Verse] [LayoutProbe] Book fallback VRLProbeTab14 VRLProbeStudy14
+2026-12-15 22:28:33.989  INFO [Verse] [LayoutProbe] VRLProbeTab14 1 cards, 212x468, min gap n/a, 0 paths, divider 830.
+2026-12-15 22:28:33.990  INFO [Verse] [LayoutProbe] Coordinate check OK
+2026-12-15 22:28:34.047  INFO [Verse] [LayoutProbe] Header art and wheel tests OK
+2026-12-15 22:28:34.279  INFO [Verse] [LayoutProbe] 24 synthetic trees OK, 7680 straight crossings OK
+2026-12-15 22:28:34.485  INFO [Verse] [LayoutProbe] Settings roundtrip OK
+2026-12-15 22:28:34.557  INFO [Verse] [LayoutProbe] Settings changed 8 straight divider crossings OK
+2026-12-15 22:28:34.557  INFO [Verse] [LayoutProbe] Settings changed boundary 2->3 at 508: 1 links OK
+2026-12-15 22:28:34.557  INFO [Verse] [LayoutProbe] Settings changed boundary 3->4 at 1350: 1 links OK
+2026-12-15 22:28:34.558  INFO [Verse] [LayoutProbe] Settings changed boundary 4->5 at 4224: 6 links OK
+2026-12-15 22:28:34.558  INFO [Verse] [LayoutProbe] Settings changed era 2 start 0, end 428.
+2026-12-15 22:28:34.558  INFO [Verse] [LayoutProbe] Settings changed era 3 start 588, end 1270.
+2026-12-15 22:28:34.558  INFO [Verse] [LayoutProbe] Settings changed era 4 start 1430, end 4144.
+2026-12-15 22:28:34.558  INFO [Verse] [LayoutProbe] Settings changed era 5 start 4304, end 4986.
+2026-12-15 22:28:34.558  INFO [Verse] [LayoutProbe] Book fallback Settings changed 
+2026-12-15 22:28:34.558  INFO [Verse] [LayoutProbe] Settings changed 77 cards, 4986x457, min gap 36, 71 paths, divider 830.
+2026-12-15 22:28:34.607  INFO [Verse] [LayoutProbe] Restore defaults OK
+2026-12-15 22:28:34.703  INFO [Verse] [LayoutProbe] Search OK
+2026-12-15 22:28:34.736  INFO [Verse] [LayoutProbe] VRLProbeTab1 chain OK for 1 projects, longest pending list 0
+2026-12-15 22:28:34.736  INFO [Verse] [LayoutProbe] VRLProbeTab2 chain OK for 1 projects, longest pending list 0
+2026-12-15 22:28:34.736  INFO [Verse] [LayoutProbe] VRLProbeTab3 chain OK for 1 projects, longest pending list 0
+2026-12-15 22:28:34.736  INFO [Verse] [LayoutProbe] VRLProbeTab4 chain OK for 1 projects, longest pending list 0
+2026-12-15 22:28:34.736  INFO [Verse] [LayoutProbe] VRLProbeTab5 chain OK for 1 projects, longest pending list 0
+2026-12-15 22:28:34.736  INFO [Verse] [LayoutProbe] VRLProbeTab6 chain OK for 1 projects, longest pending list 0
+2026-12-15 22:28:34.736  INFO [Verse] [LayoutProbe] VRLProbeTab7 chain OK for 1 projects, longest pending list 0
+2026-12-15 22:28:34.736  INFO [Verse] [LayoutProbe] VRLProbeTab8 chain OK for 1 projects, longest pending list 0
+2026-12-15 22:28:34.736  INFO [Verse] [LayoutProbe] VRLProbeTab9 chain OK for 1 projects, longest pending list 0
+2026-12-15 22:28:34.736  INFO [Verse] [LayoutProbe] VRLProbeTab10 chain OK for 1 projects, longest pending list 0
+2026-12-15 22:28:34.736  INFO [Verse] [LayoutProbe] VRLProbeTab11 chain OK for 1 projects, longest pending list 0
+2026-12-15 22:28:34.736  INFO [Verse] [LayoutProbe] VRLProbeTab12 chain OK for 1 projects, longest pending list 0
+2026-12-15 22:28:34.736  INFO [Verse] [LayoutProbe] VRLProbeTab13 chain OK for 1 projects, longest pending list 0
+2026-12-15 22:28:34.737  INFO [Verse] [LayoutProbe] VRLProbeTab14 chain OK for 1 projects, longest pending list 0
+2026-12-15 22:28:34.737  INFO [Verse] [LayoutProbe] Main chain OK for 77 projects, longest pending list 6
+2026-12-15 22:28:34.737  INFO [Verse] [LayoutProbe] Chain OK for 77 projects, PrecisionRifling has 6 pending
+2026-12-15 22:28:35.134  INFO [Verse] [LayoutProbe] Prerequisite menu, wrap, focus, return and unchanged selection OK
+2026-12-15 22:28:35.226  INFO [Verse] [LayoutProbe] Sidebar link OK GasOperation at (6, 25, 251.68, 22), 15 tabs
+2026-12-15 22:28:35.291  INFO [Verse] [LayoutProbe] Done.
+2026-12-15 22:28:35.530  INFO Log closed.

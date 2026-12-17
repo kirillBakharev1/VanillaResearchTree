@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Vanilla Research Tree</name>
+  <author>Kirillos</author>
+  <packageId>kirillos.vanillaresearchlayout</packageId>
+  <modVersion>1.6.2</modVersion>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>sk.researchicons</li>
+    <li>kirillos.rrss.continued</li>
+    <li>petetimessix.researchreinvented</li>
+  </loadAfter>
+  <incompatibleWith>
+    <li>leo.cleanresearchsort</li>
+    <li>andromeda.niceresearchtab</li>
+    <li>eheieh.researchtree</li>
+    <li>xandernirpows.researchpalforked16</li>
+    <li>owlchemist.researchpowl</li>
+    <li>ferny.noderesearch</li>
+    <li>seohyeon.yart</li>
+    <li>cruesoe.research.organized</li>
+    <li>squishyjellyfish.sleekresearchtab</li>
+    <li>lazyfridaystudio.uirethemed.research</li>
+  </incompatibleWith>
+  <description>Vanilla Research Tree makes RimWorld’s research tree easier to read while keeping its familiar style. Projects are grouped by era, each with its own icon and progress bar. Highlighted connections show which research projects lead to the technology you want.</description>
+</ModMetaData>

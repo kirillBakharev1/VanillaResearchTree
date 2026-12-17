@@ -1,0 +1,55 @@
+2026-12-15 04:16:32.615  INFO [Verse] [Vanilla Research Layout] Enabled.
+2026-12-15 04:16:53.794 ERROR [Verse] Bad string pass when reading rule [tradeAdj_fem] [tradeNoun_fem]
+2026-12-15 04:16:53.796 ERROR [Verse] Failed to resolve text. Trying again with English. Exception: System.ArgumentNullException: Value cannot be null. (Parameter 'key')
+2026-12-15 04:16:59.949  INFO [Verse] [LayoutProbe] Coordinate check OK
+2026-12-15 04:17:00.149  INFO [Verse] [LayoutProbe] Main era 2 start 0, end 1292.
+2026-12-15 04:17:00.149  INFO [Verse] [LayoutProbe] Main era 3 start 1386, end 2138.
+2026-12-15 04:17:00.149  INFO [Verse] [LayoutProbe] Main era 4 start 2232, end 5414.
+2026-12-15 04:17:00.149  INFO [Verse] [LayoutProbe] Main era 5 start 5508, end 6800.
+2026-12-15 04:17:00.150  INFO [Verse] [LayoutProbe] Main era 6 start 6894, end 7646.
+2026-12-15 04:17:00.163  INFO [Verse] [LayoutProbe] Book fallback Main 
+2026-12-15 04:17:00.163  INFO [Verse] [LayoutProbe] Main 139 cards, 7646x487, min gap 22, 172 paths, divider 830.
+2026-12-15 04:17:00.257  INFO [Verse] [LayoutProbe] Era jump easing OK
+2026-12-15 04:17:00.489  INFO [Verse] [LayoutProbe] Focus SkinHardening at 10134,258
+2026-12-15 04:17:00.626  INFO [Verse] [LayoutProbe] Scroll (9429.68, 0) draws 134
+2026-12-15 04:17:00.626  INFO [Verse] [LayoutProbe] Reduced height era 2 start 0, end 1832.
+2026-12-15 04:17:00.626  INFO [Verse] [LayoutProbe] Reduced height era 3 start 1926, end 2678.
+2026-12-15 04:17:00.626  INFO [Verse] [LayoutProbe] Reduced height era 4 start 2772, end 7304.
+2026-12-15 04:17:00.627  INFO [Verse] [LayoutProbe] Reduced height era 5 start 7398, end 9500.
+2026-12-15 04:17:00.627  INFO [Verse] [LayoutProbe] Reduced height era 6 start 9594, end 10346.
+2026-12-15 04:17:00.627  INFO [Verse] [LayoutProbe] Book fallback Reduced height 
+2026-12-15 04:17:00.627  INFO [Verse] [LayoutProbe] Reduced height 139 cards, 10346x317, min gap 22, 172 paths, divider 830.
+2026-12-15 04:17:00.841  INFO [Verse] [LayoutProbe] Anomaly era 0 start 0, end 1078.
+2026-12-15 04:17:00.841  INFO [Verse] [LayoutProbe] Anomaly era 1 start 1172, end 2250.
+2026-12-15 04:17:00.842  INFO [Verse] [LayoutProbe] Book fallback Anomaly 
+2026-12-15 04:17:00.842  INFO [Verse] [LayoutProbe] Anomaly 40 cards, 2250x468, min gap 22, 42 paths, divider 1145.
+2026-12-15 04:17:00.846  INFO [Verse] [LayoutProbe] Coordinate check OK
+2026-12-15 04:17:01.004  INFO [Verse] [LayoutProbe] VanillaExpanded era 2 start 0, end 212.
+2026-12-15 04:17:01.004  INFO [Verse] [LayoutProbe] VanillaExpanded era 3 start 306, end 788.
+2026-12-15 04:17:01.004  INFO [Verse] [LayoutProbe] VanillaExpanded era 4 start 882, end 1364.
+2026-12-15 04:17:01.005  INFO [Verse] [LayoutProbe] VanillaExpanded era 5 start 1458, end 1670.
+2026-12-15 04:17:01.005  INFO [Verse] [LayoutProbe] Book fallback VanillaExpanded 
+2026-12-15 04:17:01.005  INFO [Verse] [LayoutProbe] VanillaExpanded 16 cards, 1670x468, min gap 22, 3 paths, divider 830.
+2026-12-15 04:17:01.005  INFO [Verse] [LayoutProbe] VCE_Cooking era 2 start 0, end 212.
+2026-12-15 04:17:01.005  INFO [Verse] [LayoutProbe] VCE_Cooking era 3 start 306, end 518.
+2026-12-15 04:17:01.005  INFO [Verse] [LayoutProbe] VCE_Cooking era 4 start 612, end 824.
+2026-12-15 04:17:01.005  INFO [Verse] [LayoutProbe] Book fallback VCE_Cooking 
+2026-12-15 04:17:01.005  INFO [Verse] [LayoutProbe] VCE_Cooking 6 cards, 824x468, min gap 104, 0 paths, divider 830.
+2026-12-15 04:17:01.005  INFO [Verse] [LayoutProbe] VCE_Brewing era 3 start 0, end 212.
+2026-12-15 04:17:01.005  INFO [Verse] [LayoutProbe] VCE_Brewing era 4 start 306, end 518.
+2026-12-15 04:17:01.005  INFO [Verse] [LayoutProbe] Book fallback VCE_Brewing 
+2026-12-15 04:17:01.006  INFO [Verse] [LayoutProbe] VCE_Brewing 2 cards, 518x468, min gap n/a, 1 paths, divider 830.
+2026-12-15 04:17:01.007  INFO [Verse] [LayoutProbe] Coordinate check OK
+2026-12-15 04:17:01.073  INFO [Verse] [LayoutProbe] Header art and wheel tests OK
+2026-12-15 04:17:01.261  INFO [Verse] [LayoutProbe] 24 synthetic trees OK
+2026-12-15 04:17:01.443  INFO [Verse] [LayoutProbe] Settings roundtrip OK
+2026-12-15 04:17:01.508  INFO [Verse] [LayoutProbe] Settings changed era 2 start 0, end 1444.
+2026-12-15 04:17:01.508  INFO [Verse] [LayoutProbe] Settings changed era 3 start 1560, end 2242.
+2026-12-15 04:17:01.508  INFO [Verse] [LayoutProbe] Settings changed era 4 start 2358, end 5834.
+2026-12-15 04:17:01.508  INFO [Verse] [LayoutProbe] Settings changed era 5 start 5950, end 7394.
+2026-12-15 04:17:01.508  INFO [Verse] [LayoutProbe] Settings changed era 6 start 7510, end 8192.
+2026-12-15 04:17:01.509  INFO [Verse] [LayoutProbe] Book fallback Settings changed 
+2026-12-15 04:17:01.509  INFO [Verse] [LayoutProbe] Settings changed 139 cards, 8192x487, min gap 36, 172 paths, divider 830.
+2026-12-15 04:17:01.561  INFO [Verse] [LayoutProbe] Restore defaults OK
+2026-12-15 04:17:01.634  INFO [Verse] [LayoutProbe] Done.
+2026-12-15 04:17:02.124  INFO Log closed.

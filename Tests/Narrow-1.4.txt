@@ -1,0 +1,82 @@
+2026-12-15 13:34:00.284  INFO [Verse] [Vanilla Research Layout] Enabled.
+2026-12-15 13:34:18.718 ERROR [Verse] Bad string pass when reading rule [tradeAdj_fem] [tradeNoun_fem]
+2026-12-15 13:34:18.720 ERROR [Verse] Failed to resolve text. Trying again with English. Exception: System.ArgumentNullException: Value cannot be null. (Parameter 'key')
+2026-12-15 13:34:24.241  INFO [Verse] [LayoutProbe] Coordinate check OK
+2026-12-15 13:34:24.432  INFO [Verse] [LayoutProbe] Main 37 straight divider crossings OK
+2026-12-15 13:34:24.433  INFO [Verse] [LayoutProbe] Main boundary 2->3 at 471: 1 links OK
+2026-12-15 13:34:24.433  INFO [Verse] [LayoutProbe] Main boundary 3->4 at 1241: 2 links OK
+2026-12-15 13:34:24.433  INFO [Verse] [LayoutProbe] Main boundary 4->5 at 4311: 25 links OK
+2026-12-15 13:34:24.433  INFO [Verse] [LayoutProbe] Main boundary 5->6 at 5311: 9 links OK
+2026-12-15 13:34:24.433  INFO [Verse] [LayoutProbe] Main era 2 start 0, end 402.
+2026-12-15 13:34:24.433  INFO [Verse] [LayoutProbe] Main era 3 start 540, end 1172.
+2026-12-15 13:34:24.433  INFO [Verse] [LayoutProbe] Main era 4 start 1310, end 4242.
+2026-12-15 13:34:24.433  INFO [Verse] [LayoutProbe] Main era 5 start 4380, end 5242.
+2026-12-15 13:34:24.433  INFO [Verse] [LayoutProbe] Main era 6 start 5380, end 5782.
+2026-12-15 13:34:24.436  INFO [Verse] [LayoutProbe] Book fallback Main 
+2026-12-15 13:34:24.436  INFO [Verse] [LayoutProbe] Main 121 cards, 5782x487, min gap 22, 122 paths, divider 830.
+2026-12-15 13:34:24.473  INFO [Verse] [LayoutProbe] Era jump easing OK
+2026-12-15 13:34:24.755  INFO [Verse] [LayoutProbe] Focus ArtificialMetabolism at 6760,234
+2026-12-15 13:34:24.880  INFO [Verse] [LayoutProbe] Scroll (6015.68, 0) draws 134
+2026-12-15 13:34:24.881  INFO [Verse] [LayoutProbe] Reduced height 37 straight divider crossings OK
+2026-12-15 13:34:24.881  INFO [Verse] [LayoutProbe] Reduced height boundary 2->3 at 471: 1 links OK
+2026-12-15 13:34:24.881  INFO [Verse] [LayoutProbe] Reduced height boundary 3->4 at 1241: 2 links OK
+2026-12-15 13:34:24.881  INFO [Verse] [LayoutProbe] Reduced height boundary 4->5 at 5231: 25 links OK
+2026-12-15 13:34:24.881  INFO [Verse] [LayoutProbe] Reduced height boundary 5->6 at 6461: 9 links OK
+2026-12-15 13:34:24.881  INFO [Verse] [LayoutProbe] Reduced height era 2 start 0, end 402.
+2026-12-15 13:34:24.881  INFO [Verse] [LayoutProbe] Reduced height era 3 start 540, end 1172.
+2026-12-15 13:34:24.881  INFO [Verse] [LayoutProbe] Reduced height era 4 start 1310, end 5162.
+2026-12-15 13:34:24.881  INFO [Verse] [LayoutProbe] Reduced height era 5 start 5300, end 6392.
+2026-12-15 13:34:24.881  INFO [Verse] [LayoutProbe] Reduced height era 6 start 6530, end 6932.
+2026-12-15 13:34:24.881  INFO [Verse] [LayoutProbe] Book fallback Reduced height 
+2026-12-15 13:34:24.882  INFO [Verse] [LayoutProbe] Reduced height 121 cards, 6932x317, min gap 22, 122 paths, divider 830.
+2026-12-15 13:34:25.070  INFO [Verse] [LayoutProbe] Anomaly 8 straight divider crossings OK
+2026-12-15 13:34:25.070  INFO [Verse] [LayoutProbe] Anomaly boundary 0->1 at 987: 8 links OK
+2026-12-15 13:34:25.070  INFO [Verse] [LayoutProbe] Anomaly era 0 start 0, end 918.
+2026-12-15 13:34:25.070  INFO [Verse] [LayoutProbe] Anomaly era 1 start 1056, end 1730.
+2026-12-15 13:34:25.071  INFO [Verse] [LayoutProbe] Book fallback Anomaly 
+2026-12-15 13:34:25.071  INFO [Verse] [LayoutProbe] Anomaly 40 cards, 1730x468, min gap 22, 43 paths, divider 1007.
+2026-12-15 13:34:25.074  INFO [Verse] [LayoutProbe] Coordinate check OK
+2026-12-15 13:34:25.266  INFO [Verse] [LayoutProbe] VanillaExpanded 2 straight divider crossings OK
+2026-12-15 13:34:25.266  INFO [Verse] [LayoutProbe] VanillaExpanded boundary 2->3 at 241: 1 links OK
+2026-12-15 13:34:25.266  INFO [Verse] [LayoutProbe] VanillaExpanded boundary 3->4 at 781: 1 links OK
+2026-12-15 13:34:25.266  INFO [Verse] [LayoutProbe] VanillaExpanded boundary 4->5 at 1321: 0 links OK
+2026-12-15 13:34:25.267  INFO [Verse] [LayoutProbe] VanillaExpanded era 2 start 0, end 172.
+2026-12-15 13:34:25.267  INFO [Verse] [LayoutProbe] VanillaExpanded era 3 start 310, end 712.
+2026-12-15 13:34:25.267  INFO [Verse] [LayoutProbe] VanillaExpanded era 4 start 850, end 1252.
+2026-12-15 13:34:25.267  INFO [Verse] [LayoutProbe] VanillaExpanded era 5 start 1390, end 1562.
+2026-12-15 13:34:25.267  INFO [Verse] [LayoutProbe] Book fallback VanillaExpanded 
+2026-12-15 13:34:25.267  INFO [Verse] [LayoutProbe] VanillaExpanded 16 cards, 1562x468, min gap 22, 5 paths, divider 830.
+2026-12-15 13:34:25.267  INFO [Verse] [LayoutProbe] VCE_Cooking 0 straight divider crossings OK
+2026-12-15 13:34:25.267  INFO [Verse] [LayoutProbe] VCE_Cooking boundary 2->3 at 241: 0 links OK
+2026-12-15 13:34:25.267  INFO [Verse] [LayoutProbe] VCE_Cooking boundary 3->4 at 551: 0 links OK
+2026-12-15 13:34:25.267  INFO [Verse] [LayoutProbe] VCE_Cooking era 2 start 0, end 172.
+2026-12-15 13:34:25.267  INFO [Verse] [LayoutProbe] VCE_Cooking era 3 start 310, end 482.
+2026-12-15 13:34:25.267  INFO [Verse] [LayoutProbe] VCE_Cooking era 4 start 620, end 792.
+2026-12-15 13:34:25.268  INFO [Verse] [LayoutProbe] Book fallback VCE_Cooking 
+2026-12-15 13:34:25.268  INFO [Verse] [LayoutProbe] VCE_Cooking 6 cards, 792x468, min gap 116, 0 paths, divider 830.
+2026-12-15 13:34:25.268  INFO [Verse] [LayoutProbe] VCE_Brewing 1 straight divider crossings OK
+2026-12-15 13:34:25.268  INFO [Verse] [LayoutProbe] VCE_Brewing boundary 3->4 at 241: 1 links OK
+2026-12-15 13:34:25.268  INFO [Verse] [LayoutProbe] VCE_Brewing era 3 start 0, end 172.
+2026-12-15 13:34:25.268  INFO [Verse] [LayoutProbe] VCE_Brewing era 4 start 310, end 482.
+2026-12-15 13:34:25.268  INFO [Verse] [LayoutProbe] Book fallback VCE_Brewing 
+2026-12-15 13:34:25.268  INFO [Verse] [LayoutProbe] VCE_Brewing 2 cards, 482x468, min gap n/a, 1 paths, divider 830.
+2026-12-15 13:34:25.269  INFO [Verse] [LayoutProbe] Coordinate check OK
+2026-12-15 13:34:25.310  INFO [Verse] [LayoutProbe] Header art and wheel tests OK
+2026-12-15 13:34:25.494  INFO [Verse] [LayoutProbe] 24 synthetic trees OK, 7680 straight crossings OK
+2026-12-15 13:34:25.699  INFO [Verse] [LayoutProbe] Settings roundtrip OK
+2026-12-15 13:34:25.776  INFO [Verse] [LayoutProbe] Settings changed 37 straight divider crossings OK
+2026-12-15 13:34:25.776  INFO [Verse] [LayoutProbe] Settings changed boundary 2->3 at 504: 1 links OK
+2026-12-15 13:34:25.776  INFO [Verse] [LayoutProbe] Settings changed boundary 3->4 at 1340: 2 links OK
+2026-12-15 13:34:25.776  INFO [Verse] [LayoutProbe] Settings changed boundary 4->5 at 4948: 25 links OK
+2026-12-15 13:34:25.776  INFO [Verse] [LayoutProbe] Settings changed boundary 5->6 at 6288: 9 links OK
+2026-12-15 13:34:25.776  INFO [Verse] [LayoutProbe] Settings changed era 2 start 0, end 424.
+2026-12-15 13:34:25.776  INFO [Verse] [LayoutProbe] Settings changed era 3 start 584, end 1260.
+2026-12-15 13:34:25.776  INFO [Verse] [LayoutProbe] Settings changed era 4 start 1420, end 4868.
+2026-12-15 13:34:25.776  INFO [Verse] [LayoutProbe] Settings changed era 5 start 5028, end 6208.
+2026-12-15 13:34:25.776  INFO [Verse] [LayoutProbe] Settings changed era 6 start 6368, end 6792.
+2026-12-15 13:34:25.777  INFO [Verse] [LayoutProbe] Book fallback Settings changed 
+2026-12-15 13:34:25.777  INFO [Verse] [LayoutProbe] Settings changed 121 cards, 6792x487, min gap 36, 122 paths, divider 830.
+2026-12-15 13:34:25.826  INFO [Verse] [LayoutProbe] Restore defaults OK
+2026-12-15 13:34:25.965  INFO [Verse] [LayoutProbe] Search OK
+2026-12-15 13:34:26.019  INFO [Verse] [LayoutProbe] Done.
+2026-12-15 13:34:26.274  INFO Log closed.

@@ -1,0 +1,43 @@
+2026-12-15 13:21:16.391  INFO [Verse] [Vanilla Research Layout] Enabled.
+2026-12-15 13:21:35.021 ERROR [Verse] Bad string pass when reading rule [tradeAdj_fem] [tradeNoun_fem]
+2026-12-15 13:21:35.023 ERROR [Verse] Failed to resolve text. Trying again with English. Exception: System.ArgumentNullException: Value cannot be null. (Parameter 'key')
+2026-12-15 13:21:40.042  INFO [Verse] [LayoutProbe] Coordinate check OK
+2026-12-15 13:21:40.221  INFO [Verse] [LayoutProbe] Main 37 straight divider crossings OK
+2026-12-15 13:21:40.221  INFO [Verse] [LayoutProbe] Main era 2 start 0, end 482.
+2026-12-15 13:21:40.221  INFO [Verse] [LayoutProbe] Main era 3 start 620, end 1372.
+2026-12-15 13:21:40.221  INFO [Verse] [LayoutProbe] Main era 4 start 1510, end 4152.
+2026-12-15 13:21:40.221  INFO [Verse] [LayoutProbe] Main era 5 start 4290, end 5042.
+2026-12-15 13:21:40.221  INFO [Verse] [LayoutProbe] Main era 6 start 5180, end 5392.
+2026-12-15 13:21:40.226  INFO [Verse] [LayoutProbe] Book fallback Main 
+2026-12-15 13:21:40.227  INFO [Verse] [LayoutProbe] Main 124 cards, 5392x828, min gap 22, 126 paths, divider 830.
+2026-12-15 13:21:40.275  INFO [Verse] [LayoutProbe] Era jump easing OK
+2026-12-15 13:21:40.557  INFO [Verse] [LayoutProbe] Focus ArtificialMetabolism at 5720,590
+2026-12-15 13:21:40.733  INFO [Verse] [LayoutProbe] Scroll (4516.48, 0) draws 134
+2026-12-15 13:21:40.734  INFO [Verse] [LayoutProbe] Reduced height 37 straight divider crossings OK
+2026-12-15 13:21:40.734  INFO [Verse] [LayoutProbe] Reduced height era 2 start 0, end 482.
+2026-12-15 13:21:40.734  INFO [Verse] [LayoutProbe] Reduced height era 3 start 620, end 1372.
+2026-12-15 13:21:40.734  INFO [Verse] [LayoutProbe] Reduced height era 4 start 1510, end 4692.
+2026-12-15 13:21:40.734  INFO [Verse] [LayoutProbe] Reduced height era 5 start 4830, end 5582.
+2026-12-15 13:21:40.734  INFO [Verse] [LayoutProbe] Reduced height era 6 start 5720, end 5932.
+2026-12-15 13:21:40.734  INFO [Verse] [LayoutProbe] Book fallback Reduced height 
+2026-12-15 13:21:40.734  INFO [Verse] [LayoutProbe] Reduced height 124 cards, 5932x658, min gap 22, 126 paths, divider 830.
+2026-12-15 13:21:40.918  INFO [Verse] [LayoutProbe] Anomaly 8 straight divider crossings OK
+2026-12-15 13:21:40.918  INFO [Verse] [LayoutProbe] Anomaly era 0 start 0, end 794.
+2026-12-15 13:21:40.918  INFO [Verse] [LayoutProbe] Anomaly era 1 start 932, end 1726.
+2026-12-15 13:21:40.919  INFO [Verse] [LayoutProbe] Book fallback Anomaly 
+2026-12-15 13:21:40.919  INFO [Verse] [LayoutProbe] Anomaly 40 cards, 1726x809, min gap 22, 43 paths, divider 883.
+2026-12-15 13:21:40.922  INFO [Verse] [LayoutProbe] Coordinate check OK
+2026-12-15 13:21:41.160  INFO [Verse] [LayoutProbe] Header art and wheel tests OK
+2026-12-15 13:21:41.355  INFO [Verse] [LayoutProbe] 24 synthetic trees OK, 7680 straight crossings OK
+2026-12-15 13:21:41.577  INFO [Verse] [LayoutProbe] Settings roundtrip OK
+2026-12-15 13:21:41.656  INFO [Verse] [LayoutProbe] Settings changed 37 straight divider crossings OK
+2026-12-15 13:21:41.656  INFO [Verse] [LayoutProbe] Settings changed era 2 start 0, end 428.
+2026-12-15 13:21:41.656  INFO [Verse] [LayoutProbe] Settings changed era 3 start 588, end 1270.
+2026-12-15 13:21:41.656  INFO [Verse] [LayoutProbe] Settings changed era 4 start 1430, end 3890.
+2026-12-15 13:21:41.656  INFO [Verse] [LayoutProbe] Settings changed era 5 start 4050, end 4732.
+2026-12-15 13:21:41.656  INFO [Verse] [LayoutProbe] Settings changed era 6 start 4892, end 5066.
+2026-12-15 13:21:41.657  INFO [Verse] [LayoutProbe] Book fallback Settings changed 
+2026-12-15 13:21:41.657  INFO [Verse] [LayoutProbe] Settings changed 124 cards, 5066x828, min gap 36, 126 paths, divider 830.
+2026-12-15 13:21:41.953  INFO [Verse] [LayoutProbe] Restore defaults OK
+2026-12-15 13:21:42.030  INFO [Verse] [LayoutProbe] Done.
+2026-12-15 13:21:43.571  INFO Log closed.

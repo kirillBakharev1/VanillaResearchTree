@@ -1,0 +1,29 @@
+2026-12-15 04:12:53.332  INFO [Verse] [Vanilla Research Layout] Enabled.
+2026-12-15 04:13:08.026  INFO [Verse] [LayoutProbe] Coordinate check OK
+2026-12-15 04:13:08.140  INFO [Verse] [LayoutProbe] Main era 2 start 0, end 482.
+2026-12-15 04:13:08.140  INFO [Verse] [LayoutProbe] Main era 3 start 576, end 1058.
+2026-12-15 04:13:08.140  INFO [Verse] [LayoutProbe] Main era 4 start 1152, end 3794.
+2026-12-15 04:13:08.140  INFO [Verse] [LayoutProbe] Main era 5 start 3888, end 4370.
+2026-12-15 04:13:08.142  INFO [Verse] [LayoutProbe] Book fallback Main 
+2026-12-15 04:13:08.142  INFO [Verse] [LayoutProbe] Main 77 cards, 4370x487, min gap 22, 71 paths, divider 830.
+2026-12-15 04:13:08.184  INFO [Verse] [LayoutProbe] Era jump easing OK
+2026-12-15 04:13:08.310  INFO [Verse] [LayoutProbe] Focus ShipReactor at 5508,238
+2026-12-15 04:13:08.441  INFO [Verse] [LayoutProbe] Scroll (5073.68, 0) draws 134
+2026-12-15 04:13:08.441  INFO [Verse] [LayoutProbe] Reduced height era 2 start 0, end 482.
+2026-12-15 04:13:08.441  INFO [Verse] [LayoutProbe] Reduced height era 3 start 576, end 1328.
+2026-12-15 04:13:08.441  INFO [Verse] [LayoutProbe] Reduced height era 4 start 1422, end 4874.
+2026-12-15 04:13:08.441  INFO [Verse] [LayoutProbe] Reduced height era 5 start 4968, end 5990.
+2026-12-15 04:13:08.442  INFO [Verse] [LayoutProbe] Book fallback Reduced height 
+2026-12-15 04:13:08.442  INFO [Verse] [LayoutProbe] Reduced height 77 cards, 5990x317, min gap 22, 71 paths, divider 830.
+2026-12-15 04:13:08.852  INFO [Verse] [LayoutProbe] Header art and wheel tests OK
+2026-12-15 04:13:08.998  INFO [Verse] [LayoutProbe] 24 synthetic trees OK
+2026-12-15 04:13:09.218  INFO [Verse] [LayoutProbe] Settings roundtrip OK
+2026-12-15 04:13:09.288  INFO [Verse] [LayoutProbe] Settings changed era 2 start 0, end 428.
+2026-12-15 04:13:09.288  INFO [Verse] [LayoutProbe] Settings changed era 3 start 544, end 1226.
+2026-12-15 04:13:09.288  INFO [Verse] [LayoutProbe] Settings changed era 4 start 1342, end 4056.
+2026-12-15 04:13:09.288  INFO [Verse] [LayoutProbe] Settings changed era 5 start 4172, end 4854.
+2026-12-15 04:13:09.289  INFO [Verse] [LayoutProbe] Book fallback Settings changed 
+2026-12-15 04:13:09.289  INFO [Verse] [LayoutProbe] Settings changed 77 cards, 4854x487, min gap 36, 71 paths, divider 830.
+2026-12-15 04:13:09.345  INFO [Verse] [LayoutProbe] Restore defaults OK
+2026-12-15 04:13:09.425  INFO [Verse] [LayoutProbe] Done.
+2026-12-15 04:13:09.679  INFO Log closed.

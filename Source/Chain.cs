@@ -1,0 +1,167 @@
+using System;
+using System.Collections.Generic;
+using HarmonyLib;
+using RimWorld;
+using UnityEngine;
+using Verse;
+using Window = RimWorld.MainTabWindow_Research;
+using Project = Verse.ResearchProjectDef;
+
+namespace VanillaResearchLayout;
+
+internal sealed partial class Page
+{
+    private static readonly AccessTools.FieldRef<Window,Project> Selection =
+        AccessTools.FieldRefAccess<Window,Project>("selectedProject");
+    private static readonly Color Required=new(.46f,.88f,.93f);
+    private static readonly Color Marker=new(1f,.81f,.46f);
+    internal readonly HashSet<Project> Chain=new();
+    private readonly Stack<Project> work=new();
+    private readonly Dictionary<Project,bool> states=new();
+    private Project goal;
+    private int checkedFrame=-1;
+
+    // Track discovery while the window stays open. Hidden
+    // projects are traversal boundaries, even when a mod creates a cycle.
+    internal void UpdateChain(Project project)
+    {
+        if (!ResearchLayoutMod.Options.chain || project==null || !Cards.ContainsKey(project) || project.IsHidden)
+            project=null;
+        if (goal==project)
+        {
+            if (goal==null || checkedFrame==Time.frameCount) return;
+            bool changed=false;
+            foreach (var (p,state) in states)
+                if (state!=p.IsHidden) { changed=true; break; }
+            checkedFrame=Time.frameCount;
+            if (!changed) return;
+        }
+        goal=project;
+        Chain.Clear();
+        states.Clear();
+        if (goal==null) return;
+        work.Push(goal);
+        while (work.Count!=0)
+        {
+            var p=work.Pop();
+            if (!states.TryAdd(p,p.IsHidden) || p.IsHidden) continue;
+            Chain.Add(p);
+            if (p.prerequisites==null) continue;
+            foreach (var parent in p.prerequisites)
+                if (parent!=null && Cards.ContainsKey(parent)) work.Push(parent);
+        }
+    }
+
+    private static bool Visible(Window w,Project p) =>
+        p?.tab!=null && !p.IsHidden && Find.ResearchManager.TabInfoVisible(p.tab)
+            && w.VisibleResearchProjects.Contains(p);
+
+    internal static Project Selected(Window w) => Selection(w);
+
+    internal bool IsLink(Window w,Project p)
+    {
+        var source=Selection(w);
+        return ResearchLayoutMod.Options.chain && p!=null && source!=p && !p.IsFinished &&
+            (source?.prerequisites?.Contains(p)==true || source?.hiddenPrerequisites?.Contains(p)==true)
+            && Visible(w,source) && Visible(w,p);
+    }
+
+    internal void DrawLink(Window w,Project p,Rect row)
+    {
+        var old=GUI.color;
+        try
+        {
+            GUI.color=Color.white;
+            bool over=Mouse.IsOver(row);
+            bool active=p==Pages.Preview;
+            if (over || active) Box(row.x,row.y,row.width,row.height,active ? Marker : Required,over ? .14f : .07f);
+            if (over)
+            {
+                string tip="VRL_Show".Translate(p.LabelCap);
+                if (p.tab!=w.CurTab) tip+="\n"+p.tab.LabelCap;
+                TooltipHandler.TipRegion(row,tip);
+            }
+            if (Widgets.ButtonInvisible(row)) Pages.Visit(w,Selection(w),p);
+        }
+        finally { GUI.color=old; }
+    }
+
+    internal void Sidebar(Window w,Rect area,float top,ref float y)
+    {
+        var source=Selection(w);
+        if (!ResearchLayoutMod.Options.chain || !Visible(w,source)) return;
+        bool show=Pages.Preview!=null || source.tab!=w.CurTab;
+        bool HasLink(List<Project> projects)
+        {
+            if (projects==null) return false;
+            foreach (var p in projects)
+                if (IsLink(w,p)) return true;
+            return false;
+        }
+        if (!show && !HasLink(source.prerequisites) && !HasLink(source.hiddenPrerequisites)) return;
+
+        string home="VRL_Goal".Translate();
+        string title="Prerequisites".Translate()+":";
+        float width=Math.Min(area.width,Math.Max(64,(float)Math.Ceiling(Text.CalcSize(home).x)+16));
+        float height=Text.LineHeight;
+        // Reserve a new row only for unusually long translated headings.
+        if (Text.CalcSize(title).x+width+8>area.width)
+        {
+            top=y;
+            y+=height+2;
+        }
+        var r=new Rect(area.xMax-width,top,width,height);
+        var color=GUI.color;
+        var anchor=Text.Anchor;
+        try
+        {
+            GUI.color=Color.white;
+            bool over=Mouse.IsOver(r);
+            Box(r.x,r.y,r.width,r.height,Marker,over ? .20f : .075f);
+            Text.Anchor=TextAnchor.MiddleCenter;
+            GUI.color=over ? Color.white : Marker;
+            Widgets.Label(r,home);
+            GUI.color=Color.white;
+            if (over) TooltipHandler.TipRegion(r,"VRL_Show".Translate(source.LabelCap));
+            if (Widgets.ButtonInvisible(r)) Pages.Visit(w,source,source);
+        }
+        finally { GUI.color=color; Text.Anchor=anchor; }
+    }
+}
+
+// Navigation belongs to the research window, not to one tab's graph.
+// Keep the original selection and change only the tab and viewport.
+internal static partial class Pages
+{
+    internal static Project Preview { get; private set; }
+    private static Project origin,pending;
+    private static void ClearVisit() => origin=pending=Preview=null;
+
+    internal static void Visit(Window w,Project source,Project project)
+    {
+        if (owner!=w || source==null || Page.Selected(w)!=source || project==null) return;
+        origin=source;
+        Preview=project==source ? null : project;
+        pending=project;
+        w.CurTab=project.tab;
+    }
+
+    // Resize runs after the links, including when a new tab has never been
+    // drawn before. Only now are its actual row count and width known.
+    internal static void FocusVisit(Window w,Page page)
+    {
+        if (origin==null) return;
+        if (owner!=w || !ResearchLayoutMod.Options.chain || Page.Selected(w)!=origin ||
+            w.CurTab!=(Preview ?? origin).tab || origin.IsHidden || Preview?.IsHidden==true)
+        {
+            ClearVisit();
+            return;
+        }
+        if (pending==null) return;
+        var project=pending;
+        pending=null;
+        if (page.Cards.TryGetValue(project,out var card))
+            page.ScrollTo(w,card.X+(card.Width-page.ViewWidth)*.5f);
+        if (Preview==null) ClearVisit();
+    }
+}

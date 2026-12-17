@@ -1,0 +1,12 @@
+# Old manual backups and local release archives
+Backup-*/
+*.zip
+
+# Compiled test helpers and build output
+Tests/LayoutProbe.dll
+Tests/VRLayoutProbe_LocalTest/
+Art/*.exe
+bin/
+obj/
+.vs/
+*.user

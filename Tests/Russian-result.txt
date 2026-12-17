@@ -1,0 +1,12 @@
+2026-12-15 03:23:19.289  INFO [Verse] [Vanilla Research Layout] Enabled.
+2026-12-15 03:23:34.842 ERROR [Verse] Bad string pass when reading rule [tradeAdj_fem] [tradeNoun_fem]
+2026-12-15 03:23:34.843 ERROR [Verse] Failed to resolve text. Trying again with English. Exception: System.ArgumentNullException: Value cannot be null. (Parameter 'key')
+2026-12-15 03:23:41.275  INFO [Verse] [LayoutProbe] Coordinate check OK
+2026-12-15 03:23:41.594  INFO [Verse] [LayoutProbe] Main 142 cards, 2692x886, min gap 10, 176 paths, divider 830.
+2026-12-15 03:23:41.773  INFO [Verse] [LayoutProbe] Focus FoamTurret at 2310,846
+2026-12-15 03:23:41.986  INFO [Verse] [LayoutProbe] Scroll (1278.48, 270) draws 134
+2026-12-15 03:23:42.173  INFO [Verse] [LayoutProbe] Anomaly 40 cards, 1306x652, min gap 10, 42 paths, divider 673.
+2026-12-15 03:23:42.176  INFO [Verse] [LayoutProbe] Coordinate check OK
+2026-12-15 03:23:42.397  INFO [Verse] [LayoutProbe] Wheel tests OK
+2026-12-15 03:23:42.490  INFO [Verse] [LayoutProbe] 24 synthetic trees OK
+2026-12-15 03:23:42.657  INFO [Verse] [LayoutProbe] Done.

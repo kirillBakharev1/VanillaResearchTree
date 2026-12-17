@@ -1,0 +1,23 @@
+# Vanilla Research Tree 1.6.2
+
+RimWorld 1.7 · Kirillos · Harmony
+
+## Русский
+
+Помести папку VanillaResearchTree в RimWorld/Mods. Включи мод после Harmony и модов, добавляющих исследования. Отключи другие сортировщики и заменители дерева. Значки встроены. Если оставишь Research Icons, он возьмёт на себя значки проектов.
+
+Значки вкладок подбираются по тематике. У смешанных вкладок и Vanilla Expanded значок из трёх слоёв. Полоса прогресса находится рядом со счётчиком эпохи.
+
+Выбери проект. Бирюзовые линии показывают требования на открытой вкладке, приглушённые участки уже изучены. Нажми на красное название в разделе «Требования», включая проекты без линии на дереве, чтобы увидеть карточку на её вкладке. «К цели» возвращает к исходной карточке. Навигация не запускает исследование. Опцию «Цепочка требований» можно отключить в настройках мода.
+
+С Semi-Random Research мод работает вместе: его окно предлагает проекты, а дерево открывается в стандартном окне исследований кнопкой переключения дерева.
+
+## English
+
+Copy VanillaResearchTree into RimWorld/Mods. Enable it after Harmony and mods that add research. Disable other research sorters and tree replacements. Project icons are built in. If you enable Research Icons, it supplies the icons instead.
+
+Tab icons reflect the subject of each tab. Vanilla Expanded and mixed collections use stacked layers. The progress bar sits beside the era counter.
+
+Select a project to trace its visible prerequisites on this tab. Dimmer teal lines mark completed steps. Click a red prerequisite in the left panel, including one without a connecting line, to locate it on its own tab. Click Goal to return. Navigation leaves current research unchanged. You can turn off Prerequisite chain in the mod settings.
+
+Semi-Random Research works alongside this mod: its window offers projects, and the tree opens in the standard research window via its tree switch button.

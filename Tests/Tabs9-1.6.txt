@@ -1,0 +1,115 @@
+2026-12-15 23:04:48.389  INFO [Verse] [Vanilla Research Layout] Enabled.
+2026-12-15 23:05:14.328  INFO [Verse] [LayoutProbe] Coordinate check OK
+2026-12-15 23:05:14.511  INFO [Verse] [LayoutProbe] Main 54 straight divider crossings OK
+2026-12-15 23:05:14.512  INFO [Verse] [LayoutProbe] Main boundary 2->3 at 1361: 8 links OK
+2026-12-15 23:05:14.512  INFO [Verse] [LayoutProbe] Main boundary 3->4 at 2251: 4 links OK
+2026-12-15 23:05:14.512  INFO [Verse] [LayoutProbe] Main boundary 4->5 at 5571: 26 links OK
+2026-12-15 23:05:14.512  INFO [Verse] [LayoutProbe] Main boundary 5->6 at 7001: 16 links OK
+2026-12-15 23:05:14.512  INFO [Verse] [LayoutProbe] Main era 2 start 0, end 1292.
+2026-12-15 23:05:14.512  INFO [Verse] [LayoutProbe] Main era 3 start 1430, end 2182.
+2026-12-15 23:05:14.512  INFO [Verse] [LayoutProbe] Main era 4 start 2320, end 5502.
+2026-12-15 23:05:14.512  INFO [Verse] [LayoutProbe] Main era 5 start 5640, end 6932.
+2026-12-15 23:05:14.513  INFO [Verse] [LayoutProbe] Main era 6 start 7070, end 7822.
+2026-12-15 23:05:14.526  INFO [Verse] [LayoutProbe] Book fallback Main 
+2026-12-15 23:05:14.527  INFO [Verse] [LayoutProbe] Main 139 cards, 7822x457, min gap 22, 172 paths, divider 830.
+2026-12-15 23:05:14.582  INFO [Verse] [LayoutProbe] Era jump easing OK
+2026-12-15 23:05:14.793  INFO [Verse] [LayoutProbe] Focus SkinHardening at 10580,234
+2026-12-15 23:05:14.870  INFO [Verse] [LayoutProbe] Scroll (9875.68, 0) draws 134
+2026-12-15 23:05:14.871  INFO [Verse] [LayoutProbe] Reduced height 54 straight divider crossings OK
+2026-12-15 23:05:14.871  INFO [Verse] [LayoutProbe] Reduced height boundary 2->3 at 1901: 8 links OK
+2026-12-15 23:05:14.871  INFO [Verse] [LayoutProbe] Reduced height boundary 3->4 at 2791: 4 links OK
+2026-12-15 23:05:14.871  INFO [Verse] [LayoutProbe] Reduced height boundary 4->5 at 7731: 26 links OK
+2026-12-15 23:05:14.871  INFO [Verse] [LayoutProbe] Reduced height boundary 5->6 at 9971: 16 links OK
+2026-12-15 23:05:14.871  INFO [Verse] [LayoutProbe] Reduced height era 2 start 0, end 1832.
+2026-12-15 23:05:14.871  INFO [Verse] [LayoutProbe] Reduced height era 3 start 1970, end 2722.
+2026-12-15 23:05:14.871  INFO [Verse] [LayoutProbe] Reduced height era 4 start 2860, end 7662.
+2026-12-15 23:05:14.871  INFO [Verse] [LayoutProbe] Reduced height era 5 start 7800, end 9902.
+2026-12-15 23:05:14.871  INFO [Verse] [LayoutProbe] Reduced height era 6 start 10040, end 10792.
+2026-12-15 23:05:14.872  INFO [Verse] [LayoutProbe] Book fallback Reduced height 
+2026-12-15 23:05:14.872  INFO [Verse] [LayoutProbe] Reduced height 139 cards, 10792x287, min gap 22, 172 paths, divider 830.
+2026-12-15 23:05:15.040  INFO [Verse] [LayoutProbe] Anomaly 8 straight divider crossings OK
+2026-12-15 23:05:15.040  INFO [Verse] [LayoutProbe] Anomaly boundary 0->1 at 1147: 8 links OK
+2026-12-15 23:05:15.040  INFO [Verse] [LayoutProbe] Anomaly era 0 start 0, end 1078.
+2026-12-15 23:05:15.040  INFO [Verse] [LayoutProbe] Anomaly era 1 start 1216, end 2294.
+2026-12-15 23:05:15.040  INFO [Verse] [LayoutProbe] Book fallback Anomaly 
+2026-12-15 23:05:15.041  INFO [Verse] [LayoutProbe] Anomaly 40 cards, 2294x468, min gap 22, 42 paths, divider 1167.
+2026-12-15 23:05:15.044  INFO [Verse] [LayoutProbe] Coordinate check OK
+2026-12-15 23:05:15.221  INFO [Verse] [LayoutProbe] Symbol Main = Undefined
+2026-12-15 23:05:15.221  INFO [Verse] [LayoutProbe] Symbol Anomaly = Advanced
+2026-12-15 23:05:15.221  INFO [Verse] [LayoutProbe] Symbol VanillaExpanded = Layers
+2026-12-15 23:05:15.222  INFO [Verse] [LayoutProbe] VanillaExpanded 4 straight divider crossings OK
+2026-12-15 23:05:15.222  INFO [Verse] [LayoutProbe] VanillaExpanded boundary 2->3 at 281: 1 links OK
+2026-12-15 23:05:15.222  INFO [Verse] [LayoutProbe] VanillaExpanded boundary 3->4 at 901: 1 links OK
+2026-12-15 23:05:15.222  INFO [Verse] [LayoutProbe] VanillaExpanded boundary 4->5 at 1791: 2 links OK
+2026-12-15 23:05:15.222  INFO [Verse] [LayoutProbe] VanillaExpanded boundary 5->6 at 2411: 0 links OK
+2026-12-15 23:05:15.222  INFO [Verse] [LayoutProbe] VanillaExpanded era 2 start 0, end 212.
+2026-12-15 23:05:15.222  INFO [Verse] [LayoutProbe] VanillaExpanded era 3 start 350, end 832.
+2026-12-15 23:05:15.222  INFO [Verse] [LayoutProbe] VanillaExpanded era 4 start 970, end 1722.
+2026-12-15 23:05:15.222  INFO [Verse] [LayoutProbe] VanillaExpanded era 5 start 1860, end 2342.
+2026-12-15 23:05:15.222  INFO [Verse] [LayoutProbe] VanillaExpanded era 6 start 2480, end 2692.
+2026-12-15 23:05:15.222  INFO [Verse] [LayoutProbe] Book fallback VanillaExpanded 
+2026-12-15 23:05:15.222  INFO [Verse] [LayoutProbe] VanillaExpanded 35 cards, 2692x468, min gap 22, 7 paths, divider 830.
+2026-12-15 23:05:15.222  INFO [Verse] [LayoutProbe] Symbol VRLProbeTabCooking = Food
+2026-12-15 23:05:15.222  INFO [Verse] [LayoutProbe] VRLProbeTabCooking 0 straight divider crossings OK
+2026-12-15 23:05:15.222  INFO [Verse] [LayoutProbe] VRLProbeTabCooking era 4 start 0, end 212.
+2026-12-15 23:05:15.223  INFO [Verse] [LayoutProbe] Book fallback VRLProbeTabCooking VRLProbeStudyCooking
+2026-12-15 23:05:15.223  INFO [Verse] [LayoutProbe] VRLProbeTabCooking 1 cards, 212x468, min gap n/a, 0 paths, divider 830.
+2026-12-15 23:05:15.223  INFO [Verse] [LayoutProbe] Symbol VRLProbeTabBrewing = Brew
+2026-12-15 23:05:15.223  INFO [Verse] [LayoutProbe] VRLProbeTabBrewing 0 straight divider crossings OK
+2026-12-15 23:05:15.223  INFO [Verse] [LayoutProbe] VRLProbeTabBrewing era 4 start 0, end 212.
+2026-12-15 23:05:15.225  INFO [Verse] [LayoutProbe] Book fallback VRLProbeTabBrewing VRLProbeStudyBrewing
+2026-12-15 23:05:15.225  INFO [Verse] [LayoutProbe] VRLProbeTabBrewing 1 cards, 212x468, min gap n/a, 0 paths, divider 830.
+2026-12-15 23:05:15.225  INFO [Verse] [LayoutProbe] Symbol VRLProbeTabMedicine = Health
+2026-12-15 23:05:15.225  INFO [Verse] [LayoutProbe] VRLProbeTabMedicine 0 straight divider crossings OK
+2026-12-15 23:05:15.225  INFO [Verse] [LayoutProbe] VRLProbeTabMedicine era 4 start 0, end 212.
+2026-12-15 23:05:15.225  INFO [Verse] [LayoutProbe] Book fallback VRLProbeTabMedicine VRLProbeStudyMedicine
+2026-12-15 23:05:15.225  INFO [Verse] [LayoutProbe] VRLProbeTabMedicine 1 cards, 212x468, min gap n/a, 0 paths, divider 830.
+2026-12-15 23:05:15.225  INFO [Verse] [LayoutProbe] Symbol VRLProbeTabPower = Energy
+2026-12-15 23:05:15.225  INFO [Verse] [LayoutProbe] VRLProbeTabPower 0 straight divider crossings OK
+2026-12-15 23:05:15.226  INFO [Verse] [LayoutProbe] VRLProbeTabPower era 4 start 0, end 212.
+2026-12-15 23:05:15.226  INFO [Verse] [LayoutProbe] Book fallback VRLProbeTabPower VRLProbeStudyPower
+2026-12-15 23:05:15.226  INFO [Verse] [LayoutProbe] VRLProbeTabPower 1 cards, 212x468, min gap n/a, 0 paths, divider 830.
+2026-12-15 23:05:15.226  INFO [Verse] [LayoutProbe] Symbol VRLProbeTabFarming = Leaf
+2026-12-15 23:05:15.226  INFO [Verse] [LayoutProbe] VRLProbeTabFarming 0 straight divider crossings OK
+2026-12-15 23:05:15.226  INFO [Verse] [LayoutProbe] VRLProbeTabFarming era 4 start 0, end 212.
+2026-12-15 23:05:15.226  INFO [Verse] [LayoutProbe] Book fallback VRLProbeTabFarming VRLProbeStudyFarming
+2026-12-15 23:05:15.226  INFO [Verse] [LayoutProbe] VRLProbeTabFarming 1 cards, 212x468, min gap n/a, 0 paths, divider 830.
+2026-12-15 23:05:15.226  INFO [Verse] [LayoutProbe] Symbol VRLProbeTabRobotics = Chip
+2026-12-15 23:05:15.226  INFO [Verse] [LayoutProbe] VRLProbeTabRobotics 0 straight divider crossings OK
+2026-12-15 23:05:15.226  INFO [Verse] [LayoutProbe] VRLProbeTabRobotics era 4 start 0, end 212.
+2026-12-15 23:05:15.226  INFO [Verse] [LayoutProbe] Book fallback VRLProbeTabRobotics VRLProbeStudyRobotics
+2026-12-15 23:05:15.226  INFO [Verse] [LayoutProbe] VRLProbeTabRobotics 1 cards, 212x468, min gap n/a, 0 paths, divider 830.
+2026-12-15 23:05:15.227  INFO [Verse] [LayoutProbe] Coordinate check OK
+2026-12-15 23:05:15.284  INFO [Verse] [LayoutProbe] Header art, 21 tab types, majority, fallback, override and wheel OK
+2026-12-15 23:05:15.509  INFO [Verse] [LayoutProbe] 24 synthetic trees OK, 7680 straight crossings OK
+2026-12-15 23:05:15.686  INFO [Verse] [LayoutProbe] Settings roundtrip OK
+2026-12-15 23:05:15.756  INFO [Verse] [LayoutProbe] Settings changed 54 straight divider crossings OK
+2026-12-15 23:05:15.756  INFO [Verse] [LayoutProbe] Settings changed boundary 2->3 at 1524: 8 links OK
+2026-12-15 23:05:15.756  INFO [Verse] [LayoutProbe] Settings changed boundary 3->4 at 2366: 4 links OK
+2026-12-15 23:05:15.756  INFO [Verse] [LayoutProbe] Settings changed boundary 4->5 at 6002: 26 links OK
+2026-12-15 23:05:15.756  INFO [Verse] [LayoutProbe] Settings changed boundary 5->6 at 7606: 16 links OK
+2026-12-15 23:05:15.756  INFO [Verse] [LayoutProbe] Settings changed era 2 start 0, end 1444.
+2026-12-15 23:05:15.756  INFO [Verse] [LayoutProbe] Settings changed era 3 start 1604, end 2286.
+2026-12-15 23:05:15.756  INFO [Verse] [LayoutProbe] Settings changed era 4 start 2446, end 5922.
+2026-12-15 23:05:15.756  INFO [Verse] [LayoutProbe] Settings changed era 5 start 6082, end 7526.
+2026-12-15 23:05:15.756  INFO [Verse] [LayoutProbe] Settings changed era 6 start 7686, end 8368.
+2026-12-15 23:05:15.757  INFO [Verse] [LayoutProbe] Book fallback Settings changed 
+2026-12-15 23:05:15.757  INFO [Verse] [LayoutProbe] Settings changed 139 cards, 8368x457, min gap 36, 172 paths, divider 830.
+2026-12-15 23:05:15.809  INFO [Verse] [LayoutProbe] Restore defaults OK
+2026-12-15 23:05:16.025  INFO [Verse] [LayoutProbe] Search OK
+2026-12-15 23:05:16.069  INFO [Verse] [LayoutProbe] VanillaExpanded chain OK for 35 projects, longest pending list 1
+2026-12-15 23:05:16.070  INFO [Verse] [LayoutProbe] Anomaly chain OK for 40 projects, longest pending list 0
+2026-12-15 23:05:16.070  INFO [Verse] [LayoutProbe] VRLProbeTabCooking chain OK for 1 projects, longest pending list 0
+2026-12-15 23:05:16.070  INFO [Verse] [LayoutProbe] VRLProbeTabBrewing chain OK for 1 projects, longest pending list 0
+2026-12-15 23:05:16.070  INFO [Verse] [LayoutProbe] VRLProbeTabMedicine chain OK for 1 projects, longest pending list 0
+2026-12-15 23:05:16.070  INFO [Verse] [LayoutProbe] VRLProbeTabPower chain OK for 1 projects, longest pending list 0
+2026-12-15 23:05:16.070  INFO [Verse] [LayoutProbe] VRLProbeTabFarming chain OK for 1 projects, longest pending list 0
+2026-12-15 23:05:16.070  INFO [Verse] [LayoutProbe] VRLProbeTabRobotics chain OK for 1 projects, longest pending list 0
+2026-12-15 23:05:16.072  INFO [Verse] [LayoutProbe] Main chain OK for 139 projects, longest pending list 9
+2026-12-15 23:05:16.281  INFO [Verse] [LayoutProbe] Sidebar OK UltraMechtech -> HighMechtech (Main), unchanged selection
+2026-12-15 23:05:16.391  INFO [Verse] [LayoutProbe] Sidebar OK UltraMechtech -> UltraMechtech (Main), unchanged selection
+2026-12-15 23:05:16.430  INFO [Verse] [LayoutProbe] Setting Smithing to unfinished in quicktest only
+2026-12-15 23:05:16.623  INFO [Verse] [LayoutProbe] Sidebar OK VFES_SiegeEquipment -> Smithing (Main), unchanged selection
+2026-12-15 23:05:16.730  INFO [Verse] [LayoutProbe] Sidebar OK VFES_SiegeEquipment -> VFES_SiegeEquipment (VanillaExpanded), unchanged selection
+2026-12-15 23:05:16.762  INFO [Verse] [LayoutProbe] Done.
+2026-12-15 23:05:17.027  INFO Log closed.

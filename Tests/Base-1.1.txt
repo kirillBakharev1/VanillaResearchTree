@@ -1,0 +1,1467 @@
+=== Waylith log ===
+Started:   2026-12-15 03:42:54.904 +03:00
+Version:   1.7.5028.893
+OS:        Microsoft Windows 10.0.26300 (X64)
+Runtime:   .NET 10.0.15-waylithclr.dev
+Process:   pid 8212
+Log file:  C:\Users\Kirill\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Logs\Player.log
+Command:   E:\Games\Steam\steamapps\common\RimWorld\RimWorld.dll "-savedatafolder=C:\Users\Kirill\Desktop\RimWorld Моды\VanillaResearchLayout\Tests\Base" -quicktest -layoutprobe "-logfile=C:\Users\Kirill\Desktop\RimWorld Моды\VanillaResearchLayout\Tests\Base\run.log"
+2026-12-15 03:42:55.044  INFO [VulkanStartup] Vulkan loader: bundled 'E:\Games\Steam\steamapps\common\RimWorld\vulkan\vulkan-1.dll' (file version 1.4.363.0, system 1.4.357.0, bundled 1.4.363.0).
+    at Waylith.Graphics.VulkanStartup.SelectWindowsLoader(String bundledPath) [0x337]
+    at Waylith.Graphics.VulkanStartup.Prepare(EngineApplicationOptions options) [0x163]
+    at Waylith.EngineApplication..ctor(EngineApplicationOptions options) [0x17D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:42:55.151  INFO [VulkanStartup] Vulkan binding is using the bundled loader.
+    at Waylith.Graphics.VulkanStartup.VerifyBinding() [0x79]
+    at Waylith.EngineApplication.OnPlatformStarted(IPlatform platform) [0xF8]
+    at Waylith.EngineApplication+PlatformHandler.Waylith.Windowing.IApplicationHandler.OnStarted(IPlatform platform) [0x0]
+    at Waylith.Windowing.Core.PlatformBase.StartApplication(IApplicationHandler application) [0x15] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\PlatformBase.Loop.cs:52
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:42:55.470  INFO [GraphicsDevice] GPU [0] 'NVIDIA GeForce RTX 3050' (DiscreteGpu, Vulkan 1.4.357, driver NvidiaProprietaryKHR 'NVIDIA' '621.14', 8041 MB device-local, uuid A4699D8D8F400F51F63A96035C638123) - usable (score 288230376151744511).
+    at Waylith.Graphics.GraphicsDevice.SelectQueueFamilies(Instance instance, VkSurfaceKHR surface, GpuPreference preference, HashSet`1& deviceExtensions) [0x311]
+    at Waylith.Graphics.GraphicsDevice.Create(Instance instance, VkSurfaceKHR surface, IReadOnlyList`1 windowExtensions, Int32 framesInFlight, GpuPreference preference, Boolean enableVideoDecode, Boolean disallowFullscreenExclusive) [0x0]
+    at Waylith.EngineApplication.OnMainSurfaceCreated(IWindow window, SurfaceHandle surfaceHandle) [0xA8]
+    at Waylith.Input.MainWindowHandler.Waylith.Windowing.IWindowHandler.OnSurfaceCreated(IWindow window, SurfaceHandle surface) [0x0]
+    at Waylith.Windowing.WindowHandlerDecorator.OnSurfaceCreated(IWindow window, SurfaceHandle surface) [0x0] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\WindowHandlerDecorator.cs:8
+    at Waylith.Windowing.Core.WindowBase.DeliverToHandler(EventRecord& e) [0xE3] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Dispatch.cs:155
+    at Waylith.Windowing.Core.WindowBase.Deliver(EventRecord& e) [0x22] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Dispatch.cs:121
+    at Waylith.Windowing.Core.WindowBase.RaiseNow(EventRecord& e, FollowUp followUp) [0x1B] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Dispatch.cs:24
+    at Waylith.Windowing.Core.WindowBase.Raise(EventRecord& e, FollowUp followUp) [0x25] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Dispatch.cs:15
+    at Waylith.Windowing.Core.WindowBase.Announce() [0x50] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Reports.cs:31
+    at Waylith.Windowing.Core.PlatformBase.AnnouncePending() [0x1A] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\PlatformBase.Loop.cs:257
+    at Waylith.Windowing.Core.PlatformBase.Iterate() [0x6] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\PlatformBase.Loop.cs:178
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:42:55.471  INFO [GraphicsDevice] Selected GPU 'NVIDIA GeForce RTX 3050' (driver NvidiaProprietaryKHR 'NVIDIA' '621.14') - best automatic match of 1 device(s).
+    at Waylith.Graphics.GraphicsDevice.<SelectQueueFamilies>g__Finalize|116_0(GpuDescription gpu, QueueSelection selection, String reason) [0x69]
+    at Waylith.Graphics.GraphicsDevice.SelectQueueFamilies(Instance instance, VkSurfaceKHR surface, GpuPreference preference, HashSet`1& deviceExtensions) [0x74F]
+    at Waylith.Graphics.GraphicsDevice.Create(Instance instance, VkSurfaceKHR surface, IReadOnlyList`1 windowExtensions, Int32 framesInFlight, GpuPreference preference, Boolean enableVideoDecode, Boolean disallowFullscreenExclusive) [0x0]
+    at Waylith.EngineApplication.OnMainSurfaceCreated(IWindow window, SurfaceHandle surfaceHandle) [0xA8]
+    at Waylith.Input.MainWindowHandler.Waylith.Windowing.IWindowHandler.OnSurfaceCreated(IWindow window, SurfaceHandle surface) [0x0]
+    at Waylith.Windowing.WindowHandlerDecorator.OnSurfaceCreated(IWindow window, SurfaceHandle surface) [0x0] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\WindowHandlerDecorator.cs:8
+    at Waylith.Windowing.Core.WindowBase.DeliverToHandler(EventRecord& e) [0xE3] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Dispatch.cs:155
+    at Waylith.Windowing.Core.WindowBase.Deliver(EventRecord& e) [0x22] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Dispatch.cs:121
+    at Waylith.Windowing.Core.WindowBase.RaiseNow(EventRecord& e, FollowUp followUp) [0x1B] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Dispatch.cs:24
+    at Waylith.Windowing.Core.WindowBase.Raise(EventRecord& e, FollowUp followUp) [0x25] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Dispatch.cs:15
+    at Waylith.Windowing.Core.WindowBase.Announce() [0x50] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Reports.cs:31
+    at Waylith.Windowing.Core.PlatformBase.AnnouncePending() [0x1A] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\PlatformBase.Loop.cs:257
+    at Waylith.Windowing.Core.PlatformBase.Iterate() [0x6] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\PlatformBase.Loop.cs:178
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:42:55.605  INFO [GraphicsDevice] Vulkan Video decode enabled on queue family 3.
+    at Waylith.Graphics.GraphicsDevice..ctor(Instance instance, PhysicalDevice physicalDevice, DeviceEx device, Int32 graphicsFamilyIndex, Int32 presentFamilyIndex, Int32 videoDecodeFamilyIndex, HashSet`1 instanceEnabledExtensions, HashSet`1 instanceEnabledLayers, HashSet`1 deviceEnabledExtensions, Boolean dualSourceBlendEnabled, Boolean validationEnabled, Int32 framesInFlight, Boolean disallowFullscreenExclusive, Boolean timelineSemaphores) [0xEF]
+    at Waylith.Graphics.GraphicsDevice.Create(Instance instance, VkSurfaceKHR surface, IReadOnlyList`1 windowExtensions, Int32 framesInFlight, GpuPreference preference, Boolean enableVideoDecode, Boolean disallowFullscreenExclusive) [0x4F]
+    at Waylith.EngineApplication.OnMainSurfaceCreated(IWindow window, SurfaceHandle surfaceHandle) [0xA8]
+    at Waylith.Input.MainWindowHandler.Waylith.Windowing.IWindowHandler.OnSurfaceCreated(IWindow window, SurfaceHandle surface) [0x0]
+    at Waylith.Windowing.WindowHandlerDecorator.OnSurfaceCreated(IWindow window, SurfaceHandle surface) [0x0] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\WindowHandlerDecorator.cs:8
+    at Waylith.Windowing.Core.WindowBase.DeliverToHandler(EventRecord& e) [0xE3] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Dispatch.cs:155
+    at Waylith.Windowing.Core.WindowBase.Deliver(EventRecord& e) [0x22] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Dispatch.cs:121
+    at Waylith.Windowing.Core.WindowBase.RaiseNow(EventRecord& e, FollowUp followUp) [0x1B] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Dispatch.cs:24
+    at Waylith.Windowing.Core.WindowBase.Raise(EventRecord& e, FollowUp followUp) [0x25] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Dispatch.cs:15
+    at Waylith.Windowing.Core.WindowBase.Announce() [0x50] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Reports.cs:31
+    at Waylith.Windowing.Core.PlatformBase.AnnouncePending() [0x1A] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\PlatformBase.Loop.cs:257
+    at Waylith.Windowing.Core.PlatformBase.Iterate() [0x6] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\PlatformBase.Loop.cs:178
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:42:55.605  INFO [GraphicsDevice] Effective Vulkan version 1.2.0 (instance 1.2.0, device 1.4.357).
+    at Waylith.Graphics.GraphicsDevice..ctor(Instance instance, PhysicalDevice physicalDevice, DeviceEx device, Int32 graphicsFamilyIndex, Int32 presentFamilyIndex, Int32 videoDecodeFamilyIndex, HashSet`1 instanceEnabledExtensions, HashSet`1 instanceEnabledLayers, HashSet`1 deviceEnabledExtensions, Boolean dualSourceBlendEnabled, Boolean validationEnabled, Int32 framesInFlight, Boolean disallowFullscreenExclusive, Boolean timelineSemaphores) [0x19B]
+    at Waylith.Graphics.GraphicsDevice.Create(Instance instance, VkSurfaceKHR surface, IReadOnlyList`1 windowExtensions, Int32 framesInFlight, GpuPreference preference, Boolean enableVideoDecode, Boolean disallowFullscreenExclusive) [0x4F]
+    at Waylith.EngineApplication.OnMainSurfaceCreated(IWindow window, SurfaceHandle surfaceHandle) [0xA8]
+    at Waylith.Input.MainWindowHandler.Waylith.Windowing.IWindowHandler.OnSurfaceCreated(IWindow window, SurfaceHandle surface) [0x0]
+    at Waylith.Windowing.WindowHandlerDecorator.OnSurfaceCreated(IWindow window, SurfaceHandle surface) [0x0] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\WindowHandlerDecorator.cs:8
+    at Waylith.Windowing.Core.WindowBase.DeliverToHandler(EventRecord& e) [0xE3] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Dispatch.cs:155
+    at Waylith.Windowing.Core.WindowBase.Deliver(EventRecord& e) [0x22] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Dispatch.cs:121
+    at Waylith.Windowing.Core.WindowBase.RaiseNow(EventRecord& e, FollowUp followUp) [0x1B] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Dispatch.cs:24
+    at Waylith.Windowing.Core.WindowBase.Raise(EventRecord& e, FollowUp followUp) [0x25] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Dispatch.cs:15
+    at Waylith.Windowing.Core.WindowBase.Announce() [0x50] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Reports.cs:31
+    at Waylith.Windowing.Core.PlatformBase.AnnouncePending() [0x1A] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\PlatformBase.Loop.cs:257
+    at Waylith.Windowing.Core.PlatformBase.Iterate() [0x6] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\PlatformBase.Loop.cs:178
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:42:55.606  INFO [GraphicsDevice] Fullscreen exclusive disallowed, swapchains will be created with VK_FULL_SCREEN_EXCLUSIVE_DISALLOWED_EXT.
+    at Waylith.Graphics.GraphicsDevice..ctor(Instance instance, PhysicalDevice physicalDevice, DeviceEx device, Int32 graphicsFamilyIndex, Int32 presentFamilyIndex, Int32 videoDecodeFamilyIndex, HashSet`1 instanceEnabledExtensions, HashSet`1 instanceEnabledLayers, HashSet`1 deviceEnabledExtensions, Boolean dualSourceBlendEnabled, Boolean validationEnabled, Int32 framesInFlight, Boolean disallowFullscreenExclusive, Boolean timelineSemaphores) [0x2B9]
+    at Waylith.Graphics.GraphicsDevice.Create(Instance instance, VkSurfaceKHR surface, IReadOnlyList`1 windowExtensions, Int32 framesInFlight, GpuPreference preference, Boolean enableVideoDecode, Boolean disallowFullscreenExclusive) [0x4F]
+    at Waylith.EngineApplication.OnMainSurfaceCreated(IWindow window, SurfaceHandle surfaceHandle) [0xA8]
+    at Waylith.Input.MainWindowHandler.Waylith.Windowing.IWindowHandler.OnSurfaceCreated(IWindow window, SurfaceHandle surface) [0x0]
+    at Waylith.Windowing.WindowHandlerDecorator.OnSurfaceCreated(IWindow window, SurfaceHandle surface) [0x0] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\WindowHandlerDecorator.cs:8
+    at Waylith.Windowing.Core.WindowBase.DeliverToHandler(EventRecord& e) [0xE3] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Dispatch.cs:155
+    at Waylith.Windowing.Core.WindowBase.Deliver(EventRecord& e) [0x22] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Dispatch.cs:121
+    at Waylith.Windowing.Core.WindowBase.RaiseNow(EventRecord& e, FollowUp followUp) [0x1B] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Dispatch.cs:24
+    at Waylith.Windowing.Core.WindowBase.Raise(EventRecord& e, FollowUp followUp) [0x25] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Dispatch.cs:15
+    at Waylith.Windowing.Core.WindowBase.Announce() [0x50] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Reports.cs:31
+    at Waylith.Windowing.Core.PlatformBase.AnnouncePending() [0x1A] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\PlatformBase.Loop.cs:257
+    at Waylith.Windowing.Core.PlatformBase.Iterate() [0x6] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\PlatformBase.Loop.cs:178
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:42:55.624  INFO [GpuCrashDiagnostics] GPU crash diagnostics: submit tracking on, breadcrumbs BufferMarker, device fault reports on, address binding history on.
+    at Waylith.Graphics.GpuCrashDiagnostics.Configure(GraphicsDevice graphicsDevice, Boolean timelineSemaphores) [0x2A9]
+    at Waylith.Graphics.GraphicsDevice..ctor(Instance instance, PhysicalDevice physicalDevice, DeviceEx device, Int32 graphicsFamilyIndex, Int32 presentFamilyIndex, Int32 videoDecodeFamilyIndex, HashSet`1 instanceEnabledExtensions, HashSet`1 instanceEnabledLayers, HashSet`1 deviceEnabledExtensions, Boolean dualSourceBlendEnabled, Boolean validationEnabled, Int32 framesInFlight, Boolean disallowFullscreenExclusive, Boolean timelineSemaphores) [0x313]
+    at Waylith.Graphics.GraphicsDevice.Create(Instance instance, VkSurfaceKHR surface, IReadOnlyList`1 windowExtensions, Int32 framesInFlight, GpuPreference preference, Boolean enableVideoDecode, Boolean disallowFullscreenExclusive) [0x4F]
+    at Waylith.EngineApplication.OnMainSurfaceCreated(IWindow window, SurfaceHandle surfaceHandle) [0xA8]
+    at Waylith.Input.MainWindowHandler.Waylith.Windowing.IWindowHandler.OnSurfaceCreated(IWindow window, SurfaceHandle surface) [0x0]
+    at Waylith.Windowing.WindowHandlerDecorator.OnSurfaceCreated(IWindow window, SurfaceHandle surface) [0x0] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\WindowHandlerDecorator.cs:8
+    at Waylith.Windowing.Core.WindowBase.DeliverToHandler(EventRecord& e) [0xE3] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Dispatch.cs:155
+    at Waylith.Windowing.Core.WindowBase.Deliver(EventRecord& e) [0x22] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Dispatch.cs:121
+    at Waylith.Windowing.Core.WindowBase.RaiseNow(EventRecord& e, FollowUp followUp) [0x1B] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Dispatch.cs:24
+    at Waylith.Windowing.Core.WindowBase.Raise(EventRecord& e, FollowUp followUp) [0x25] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Dispatch.cs:15
+    at Waylith.Windowing.Core.WindowBase.Announce() [0x50] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Reports.cs:31
+    at Waylith.Windowing.Core.PlatformBase.AnnouncePending() [0x1A] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\PlatformBase.Loop.cs:257
+    at Waylith.Windowing.Core.PlatformBase.Iterate() [0x6] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\PlatformBase.Loop.cs:178
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:42:55.624  INFO [GraphicsDevice] VK_EXT_memory_budget enabled, VRAM budget figures are driver-reported.
+    at Waylith.Graphics.GraphicsDevice..ctor(Instance instance, PhysicalDevice physicalDevice, DeviceEx device, Int32 graphicsFamilyIndex, Int32 presentFamilyIndex, Int32 videoDecodeFamilyIndex, HashSet`1 instanceEnabledExtensions, HashSet`1 instanceEnabledLayers, HashSet`1 deviceEnabledExtensions, Boolean dualSourceBlendEnabled, Boolean validationEnabled, Int32 framesInFlight, Boolean disallowFullscreenExclusive, Boolean timelineSemaphores) [0x331]
+    at Waylith.Graphics.GraphicsDevice.Create(Instance instance, VkSurfaceKHR surface, IReadOnlyList`1 windowExtensions, Int32 framesInFlight, GpuPreference preference, Boolean enableVideoDecode, Boolean disallowFullscreenExclusive) [0x4F]
+    at Waylith.EngineApplication.OnMainSurfaceCreated(IWindow window, SurfaceHandle surfaceHandle) [0xA8]
+    at Waylith.Input.MainWindowHandler.Waylith.Windowing.IWindowHandler.OnSurfaceCreated(IWindow window, SurfaceHandle surface) [0x0]
+    at Waylith.Windowing.WindowHandlerDecorator.OnSurfaceCreated(IWindow window, SurfaceHandle surface) [0x0] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\WindowHandlerDecorator.cs:8
+    at Waylith.Windowing.Core.WindowBase.DeliverToHandler(EventRecord& e) [0xE3] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Dispatch.cs:155
+    at Waylith.Windowing.Core.WindowBase.Deliver(EventRecord& e) [0x22] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Dispatch.cs:121
+    at Waylith.Windowing.Core.WindowBase.RaiseNow(EventRecord& e, FollowUp followUp) [0x1B] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Dispatch.cs:24
+    at Waylith.Windowing.Core.WindowBase.Raise(EventRecord& e, FollowUp followUp) [0x25] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Dispatch.cs:15
+    at Waylith.Windowing.Core.WindowBase.Announce() [0x50] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Reports.cs:31
+    at Waylith.Windowing.Core.PlatformBase.AnnouncePending() [0x1A] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\PlatformBase.Loop.cs:257
+    at Waylith.Windowing.Core.PlatformBase.Iterate() [0x6] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\PlatformBase.Loop.cs:178
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:42:55.895  INFO [TextureResidency] Textures are uploaded to heap index 0 (7.85 GiB). Under pressure GameTextures get moved to memory type 0 (heap 1).
+    at Waylith.Rendering.TextureResidency.Configure(GraphicsDevice graphicsDevice) [0x3FF]
+    at Waylith.Rendering.GpuTextureService.Configure(GraphicsDevice graphicsDevice, Int32 framesInFlight) [0xD2]
+    at Waylith.EngineApplication.ConfigureGpuServices() [0x36]
+    at Waylith.EngineApplication.OnMainSurfaceCreated(IWindow window, SurfaceHandle surfaceHandle) [0x218]
+    at Waylith.Input.MainWindowHandler.Waylith.Windowing.IWindowHandler.OnSurfaceCreated(IWindow window, SurfaceHandle surface) [0x0]
+    at Waylith.Windowing.WindowHandlerDecorator.OnSurfaceCreated(IWindow window, SurfaceHandle surface) [0x0] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\WindowHandlerDecorator.cs:8
+    at Waylith.Windowing.Core.WindowBase.DeliverToHandler(EventRecord& e) [0xE3] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Dispatch.cs:155
+    at Waylith.Windowing.Core.WindowBase.Deliver(EventRecord& e) [0x22] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Dispatch.cs:121
+    at Waylith.Windowing.Core.WindowBase.RaiseNow(EventRecord& e, FollowUp followUp) [0x1B] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Dispatch.cs:24
+    at Waylith.Windowing.Core.WindowBase.Raise(EventRecord& e, FollowUp followUp) [0x25] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Dispatch.cs:15
+    at Waylith.Windowing.Core.WindowBase.Announce() [0x50] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\WindowBase.Reports.cs:31
+    at Waylith.Windowing.Core.PlatformBase.AnnouncePending() [0x1A] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\PlatformBase.Loop.cs:257
+    at Waylith.Windowing.Core.PlatformBase.Iterate() [0x6] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\PlatformBase.Loop.cs:178
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:42:55.996  INFO [TextureResidency] Textures are uploaded to heap index 0 (7.85 GiB) and upload on-demand. Under pressure, least-recently used ones are evicted to the disk cache, if possible, or get moved to memory type 0 (heap 1) if not.
+    at Waylith.Rendering.TextureResidency.Configure(GraphicsDevice graphicsDevice) [0x332]
+    at Waylith.Rendering.GpuTextureService.Configure(GraphicsDevice graphicsDevice, Int32 framesInFlight) [0xD2]
+    at RimWorldWaylith.Bootstrap.ConfigureTextureRuntime(EngineApplication app) [0x5B]
+    at RimWorldWaylith.Bootstrap.Initialize(EngineApplication app) [0x1A2]
+    at Waylith.EngineApplication.StartHost() [0x11]
+    at Waylith.EngineApplication.OnPlatformUpdate(IPlatform platform) [0x26]
+    at Waylith.EngineApplication+PlatformHandler.Waylith.Windowing.IApplicationHandler.OnUpdate(IPlatform platform) [0x0]
+    at Waylith.Windowing.Core.PlatformBase.DeliverUpdate() [0x6] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\PlatformBase.Loop.cs:143
+    at Waylith.Windowing.Core.PlatformBase.Iterate() [0x58] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\PlatformBase.Loop.cs:194
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:42:56.114  INFO [Vulkan] GpuProbe: completed in 87 ms. GPU probe: 7445 GFLOP/s (sat @ 262144 threads), 202.0 GB/s -> compute 7.19x, bandwidth 2.82x, overall 4.50x (Low)
+    at Waylith.Hardware.GpuProbe.Run(GraphicsDevice graphicsDevice) [0x335]
+    at Waylith.Hardware.HardwareProfile.ProbeJob(GraphicsDevice graphicsDevice) [0x4D]
+    at Waylith.Hardware.HardwareProfile+<>c__DisplayClass4_0.<BeginProbe>b__0() [0x0]
+    at Waylith.Jobs.WaylithJobRuntime+HandleState.ExecuteRun() [0x34]
+    at Waylith.Jobs.WaylithJobRuntime+HandleState.Execute() [0x8]
+    at Waylith.Jobs.WaylithJobRuntime.ExecuteFromBag(HandleState state) [0x0]
+    at Waylith.Jobs.WaylithJobRuntime.WorkerLoop(Int32 workerIndex) [0x34]
+    at Waylith.Jobs.WaylithJobRuntime+<>c__DisplayClass22_0.<.cctor>b__0() [0x0]
+    at System.Threading.Thread+StartHelper.Callback(Object state) [0x0]
+    at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state) [0x40]
+2026-12-15 03:42:56.247  INFO [Verse] Command line arguments: -savedatafolder=C:\Users\Kirill\Desktop\RimWorld Моды\VanillaResearchLayout\Tests\Base -quicktest -layoutprobe -logfile=C:\Users\Kirill\Desktop\RimWorld Моды\VanillaResearchLayout\Tests\Base\run.log
+    at Verse.Log.Message(String text) [0x19]
+    at Verse.Root.CheckGlobalInit() [0x17]
+    at Verse.Root.Start() [0xF]
+    at Verse.Root_Entry.Start() [0x0]
+    at .InvokeMessageMethod_Verse.Root_Entry.Start(Closure , Object ) [0xFFFFFFFF]
+    at Waylith.UnityCompat.UnityWorld.InvokeMessage(UnityComponentState component, UnityMessageType messageType) [0x2A]
+    at Waylith.UnityCompat.UnityWorld.FlushPendingStart() [0x9E]
+    at Waylith.UnityCompat.UnityWorld.Update(UnityFrame& frame) [0x17]
+    at Waylith.UnityCompat.UnityRuntime.Update(Single deltaTime, Single elapsedTime) [0x19]
+    at RimWorldWaylith.Bootstrap+<>c__DisplayClass21_0.<Initialize>b__4() [0x7A]
+    at Waylith.EngineApplication.RunFrame() [0x5DC]
+    at Waylith.EngineApplication.OnPlatformUpdate(IPlatform platform) [0x43]
+    at Waylith.EngineApplication+PlatformHandler.Waylith.Windowing.IApplicationHandler.OnUpdate(IPlatform platform) [0x0]
+    at Waylith.Windowing.Core.PlatformBase.DeliverUpdate() [0x6] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\PlatformBase.Loop.cs:143
+    at Waylith.Windowing.Core.PlatformBase.Iterate() [0x58] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\PlatformBase.Loop.cs:194
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:42:56.250  INFO [Verse] RimWorld 1.7.5028 rev893
+    at Verse.Log.Message(String text) [0x19]
+    at RimWorld.VersionControl.LogVersionNumber() [0x0]
+    at Verse.Root.CheckGlobalInit() [0x62]
+    at Verse.Root.Start() [0xF]
+    at Verse.Root_Entry.Start() [0x0]
+    at .InvokeMessageMethod_Verse.Root_Entry.Start(Closure , Object ) [0xFFFFFFFF]
+    at Waylith.UnityCompat.UnityWorld.InvokeMessage(UnityComponentState component, UnityMessageType messageType) [0x2A]
+    at Waylith.UnityCompat.UnityWorld.FlushPendingStart() [0x9E]
+    at Waylith.UnityCompat.UnityWorld.Update(UnityFrame& frame) [0x17]
+    at Waylith.UnityCompat.UnityRuntime.Update(Single deltaTime, Single elapsedTime) [0x19]
+    at RimWorldWaylith.Bootstrap+<>c__DisplayClass21_0.<Initialize>b__4() [0x7A]
+    at Waylith.EngineApplication.RunFrame() [0x5DC]
+    at Waylith.EngineApplication.OnPlatformUpdate(IPlatform platform) [0x43]
+    at Waylith.EngineApplication+PlatformHandler.Waylith.Windowing.IApplicationHandler.OnUpdate(IPlatform platform) [0x0]
+    at Waylith.Windowing.Core.PlatformBase.DeliverUpdate() [0x6] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\PlatformBase.Loop.cs:143
+    at Waylith.Windowing.Core.PlatformBase.Iterate() [0x58] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\PlatformBase.Loop.cs:194
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:42:56.252  INFO [Verse] Save data folder overridden to C:\Users\Kirill\Desktop\RimWorld Моды\VanillaResearchLayout\Tests\Base
+    at Verse.Log.Message(String text) [0x19]
+    at Verse.GenFilePaths.get_SaveDataFolderPath() [0x56]
+    at Verse.GenFilePaths.FolderUnderSaveData(String folderName) [0x0]
+    at Verse.GenFilePaths.get_ConfigFolderPath() [0x0]
+    at Verse.GenFilePaths.get_PrefsFilePath() [0x0]
+    at Verse.Prefs.Init() [0x0]
+    at Verse.Root.CheckGlobalInit() [0x67]
+    at Verse.Root.Start() [0xF]
+    at Verse.Root_Entry.Start() [0x0]
+    at .InvokeMessageMethod_Verse.Root_Entry.Start(Closure , Object ) [0xFFFFFFFF]
+    at Waylith.UnityCompat.UnityWorld.InvokeMessage(UnityComponentState component, UnityMessageType messageType) [0x2A]
+    at Waylith.UnityCompat.UnityWorld.FlushPendingStart() [0x9E]
+    at Waylith.UnityCompat.UnityWorld.Update(UnityFrame& frame) [0x17]
+    at Waylith.UnityCompat.UnityRuntime.Update(Single deltaTime, Single elapsedTime) [0x19]
+    at RimWorldWaylith.Bootstrap+<>c__DisplayClass21_0.<Initialize>b__4() [0x7A]
+    at Waylith.EngineApplication.RunFrame() [0x5DC]
+    at Waylith.EngineApplication.OnPlatformUpdate(IPlatform platform) [0x43]
+    at Waylith.EngineApplication+PlatformHandler.Waylith.Windowing.IApplicationHandler.OnUpdate(IPlatform platform) [0x0]
+    at Waylith.Windowing.Core.PlatformBase.DeliverUpdate() [0x6] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\PlatformBase.Loop.cs:143
+    at Waylith.Windowing.Core.PlatformBase.Iterate() [0x58] in D:\Workspaces\rimworld-builds\RimWorldWaylith\Engine\Waylith.Windowing\Core\PlatformBase.Loop.cs:194
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:42:57.423  WARN [Verse] Mod Progression - Русификатор has a dependency (brrainz.harmony) with empty display name.
+    at Verse.Log.Warning(String text) [0x19]
+    at Verse.ModMetaData+ModMetaDataInternal.ValidateDependencies(Boolean logIssues) [0x97]
+    at Verse.ModMetaData.Init() [0x116]
+    at Verse.ModMetaData..ctor(WorkshopItem workshopItem) [0x48]
+    at Verse.ModLister.RebuildModList() [0x1BE]
+    at Verse.ModLister..cctor() [0x28]
+    at Verse.ModLister.GetModWithIdentifier(String identifier, Boolean ignorePostfix) [0x0]
+    at Verse.ModsConfig..cctor() [0x19C]
+    at Verse.ModsConfig.get_ActiveModsInLoadOrder() [0x0]
+    at Verse.LoadedModManager.InitializeMods() [0x2]
+    at Verse.LoadedModManager.LoadAllActiveMods(Boolean hotReload) [0x24]
+    at Verse.PlayDataLoader.DoPlayLoad() [0x2B]
+    at Verse.PlayDataLoader.LoadAllPlayData(Boolean recovering) [0x1C]
+    at Verse.Root+<>c.<Start>b__10_1() [0x0]
+    at Verse.LongEventHandler.RunEventFromAnotherThread(Action action) [0x8]
+    at Verse.LongEventHandler+<>c.<UpdateCurrentAsynchronousEvent>b__28_0() [0x0]
+    at System.Threading.Thread+StartHelper.Callback(Object state) [0x0]
+    at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state) [0x40]
+2026-12-15 03:42:57.423  WARN [Verse] Mod Progression - Русификатор dependency (brrainz.harmony) needs to have <downloadUrl> and/or <steamWorkshopUrl> specified.
+    at Verse.Log.Warning(String text) [0x19]
+    at Verse.ModMetaData+ModMetaDataInternal.ValidateDependencies(Boolean logIssues) [0x107]
+    at Verse.ModMetaData.Init() [0x116]
+    at Verse.ModMetaData..ctor(WorkshopItem workshopItem) [0x48]
+    at Verse.ModLister.RebuildModList() [0x1BE]
+    at Verse.ModLister..cctor() [0x28]
+    at Verse.ModLister.GetModWithIdentifier(String identifier, Boolean ignorePostfix) [0x0]
+    at Verse.ModsConfig..cctor() [0x19C]
+    at Verse.ModsConfig.get_ActiveModsInLoadOrder() [0x0]
+    at Verse.LoadedModManager.InitializeMods() [0x2]
+    at Verse.LoadedModManager.LoadAllActiveMods(Boolean hotReload) [0x24]
+    at Verse.PlayDataLoader.DoPlayLoad() [0x2B]
+    at Verse.PlayDataLoader.LoadAllPlayData(Boolean recovering) [0x1C]
+    at Verse.Root+<>c.<Start>b__10_1() [0x0]
+    at Verse.LongEventHandler.RunEventFromAnotherThread(Action action) [0x8]
+    at Verse.LongEventHandler+<>c.<UpdateCurrentAsynchronousEvent>b__28_0() [0x0]
+    at System.Threading.Thread+StartHelper.Callback(Object state) [0x0]
+    at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state) [0x40]
+2026-12-15 03:42:58.209  INFO [Verse] Harmony Mod v3.0.5.0; Harmony library v3.0.0.0-rc.11
+    at Verse.Log.Message(String text) [0x19]
+    at HarmonyMod.Main..cctor() [0x224]
+    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args) [0x0]
+    at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr) [0x7E]
+    at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture) [0x98]
+    at System.Reflection.RuntimeConstructorInfo.Invoke(BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture) [0x5A]
+    at System.RuntimeType.CreateInstanceImpl(BindingFlags bindingAttr, Binder binder, Object[] args, CultureInfo culture) [0x196]
+    at System.Activator.CreateInstance(Type type, Object[] args) [0x0]
+    at Verse.LoadedModManager.CreateModClasses() [0x85]
+    at Verse.LoadedModManager.LoadAllActiveMods(Boolean hotReload) [0x8B]
+    at Verse.PlayDataLoader.DoPlayLoad() [0x2B]
+    at Verse.PlayDataLoader.LoadAllPlayData(Boolean recovering) [0x1C]
+    at Verse.Root+<>c.<Start>b__10_1() [0x0]
+    at Verse.LongEventHandler.RunEventFromAnotherThread(Action action) [0x8]
+    at Verse.LongEventHandler+<>c.<UpdateCurrentAsynchronousEvent>b__28_0() [0x0]
+    at System.Threading.Thread+StartHelper.Callback(Object state) [0x0]
+    at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state) [0x40]
+2026-12-15 03:42:58.211  INFO [Verse] Harmony runtime-body provider: priority=0, tracked=3, applied=3, detached=0, broken=0
+    at Verse.Log.Message(String text) [0x19]
+    at HarmonyMod.RuntimeILRegistration.Report() [0x7]
+    at HarmonyMod.Main..cctor() [0x22E]
+    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args) [0x0]
+    at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr) [0x7E]
+    at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture) [0x98]
+    at System.Reflection.RuntimeConstructorInfo.Invoke(BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture) [0x5A]
+    at System.RuntimeType.CreateInstanceImpl(BindingFlags bindingAttr, Binder binder, Object[] args, CultureInfo culture) [0x196]
+    at System.Activator.CreateInstance(Type type, Object[] args) [0x0]
+    at Verse.LoadedModManager.CreateModClasses() [0x85]
+    at Verse.LoadedModManager.LoadAllActiveMods(Boolean hotReload) [0x8B]
+    at Verse.PlayDataLoader.DoPlayLoad() [0x2B]
+    at Verse.PlayDataLoader.LoadAllPlayData(Boolean recovering) [0x1C]
+    at Verse.Root+<>c.<Start>b__10_1() [0x0]
+    at Verse.LongEventHandler.RunEventFromAnotherThread(Action action) [0x8]
+    at Verse.LongEventHandler+<>c.<UpdateCurrentAsynchronousEvent>b__28_0() [0x0]
+    at System.Threading.Thread+StartHelper.Callback(Object state) [0x0]
+    at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state) [0x40]
+2026-12-15 03:42:58.260  INFO [Verse] [Vanilla Research Layout] Enabled.
+    at Verse.Log.Message(String text) [0x19]
+    at VanillaResearchLayout.ResearchLayoutMod..ctor(ModContentPack pack) [0x3E]
+    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args) [0x0]
+    at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr) [0x7E]
+    at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture) [0x98]
+    at System.Reflection.RuntimeConstructorInfo.Invoke(BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture) [0x5A]
+    at System.RuntimeType.CreateInstanceImpl(BindingFlags bindingAttr, Binder binder, Object[] args, CultureInfo culture) [0x196]
+    at System.Activator.CreateInstance(Type type, Object[] args) [0x0]
+    at Verse.LoadedModManager.CreateModClasses() [0x85]
+    at Verse.LoadedModManager.LoadAllActiveMods(Boolean hotReload) [0x8B]
+    at Verse.PlayDataLoader.DoPlayLoad() [0x2B]
+    at Verse.PlayDataLoader.LoadAllPlayData(Boolean recovering) [0x1C]
+    at Verse.Root+<>c.<Start>b__10_1() [0x0]
+    at Verse.LongEventHandler.RunEventFromAnotherThread(Action action) [0x8]
+    at Verse.LongEventHandler+<>c.<UpdateCurrentAsynchronousEvent>b__28_0() [0x0]
+    at System.Threading.Thread+StartHelper.Callback(Object state) [0x0]
+    at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state) [0x40]
+2026-12-15 03:43:09.719  INFO [Verse] Initializing new game with mods:
+  - brrainz.harmony
+  - Ludeon.RimWorld
+  - kirillos.vanillaresearchlayout
+  - kirillos.layoutprobe
+    at Verse.Log.Message(String text) [0x19]
+    at Verse.Game.InitNewGame() [0x35]
+    at Verse.Root_Play+<>c.<Start>b__1_2() [0x20]
+    at Verse.LongEventHandler.RunEventFromAnotherThread(Action action) [0x8]
+    at Verse.LongEventHandler+<>c.<UpdateCurrentAsynchronousEvent>b__28_0() [0x0]
+    at System.Threading.Thread+StartHelper.Callback(Object state) [0x0]
+    at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state) [0x40]
+2026-12-15 03:43:13.940  INFO [Verse] [LayoutProbe] Coordinate check OK
+    at Verse.Log.Message(String text) [0x19]
+    at LayoutProbe.Drawn(MainTabWindow_Research __instance) [0xD6]
+    at RimWorld.MainTabWindow_Research.ListProjects(Rect rightInRect, Boolean& elementClicked) [0x908]
+    at RimWorld.MainTabWindow_Research.DrawRightRect(Rect rightOutRect, Single maxTabX) [0x342]
+    at RimWorld.MainTabWindow_Research.DoWindowContents(Rect inRect) [0xB4]
+    at Verse.Window.InnerWindowOnGUI(Int32 x) [0x19F]
+    at UnityEngine.GUI.RunPendingWindow(PendingWindow& window) [0xF1]
+    at UnityEngine.GUI.RunPendingWindows() [0x82]
+    at RimWorldWaylith.Imgui.ImguiDispatch.Dispatch(Vector2 physMouse, Boolean drawing) [0x143]
+    at RimWorldWaylith.Imgui.ImguiDispatch.Draw(ImGuiHost host) [0x1E]
+    at RimWorldWaylith.Imgui.ImGuiRenderFeature.Waylith.Rendering.IRenderFeature.CaptureFrame(FrameTiming& timing) [0x0]
+    at Waylith.Rendering.FrameRenderer.CaptureFrame(FrameTiming& timing, NativeList`1 clearValues, Boolean requestRenderContextRebuild, Boolean present) [0x4E]
+    at Waylith.EngineApplication.RunFrame() [0x6CB]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:14.070  INFO [Verse] [LayoutProbe] Main era 2 start 0, end 482.
+    at Verse.Log.Message(String text) [0x19]
+    at LayoutProbe.Check(Page page, String key) [0x9F]
+    at LayoutProbe.GameComponentUpdate() [0xFF]
+    at Verse.GameComponentUtility.GameComponentUpdate() [0x10]
+    at Verse.Game.UpdatePlay() [0x6B]
+    at Verse.Root_Play.Update() [0x2D]
+    at .InvokeMessageMethod_Verse.Root_Play.Update(Closure , Object ) [0xFFFFFFFF]
+    at Waylith.UnityCompat.UnityWorld.InvokeMessage(UnityComponentState component, UnityMessageType messageType) [0x2A]
+    at RimWorldWaylith.Bootstrap+<>c__DisplayClass21_0.<Initialize>b__4() [0x0]
+    at Waylith.EngineApplication.RunFrame() [0x5DC]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:14.070  INFO [Verse] [LayoutProbe] Main era 3 start 576, end 1058.
+    at Verse.Log.Message(String text) [0x19]
+    at LayoutProbe.Check(Page page, String key) [0x9F]
+    at LayoutProbe.GameComponentUpdate() [0xFF]
+    at Verse.GameComponentUtility.GameComponentUpdate() [0x10]
+    at Verse.Game.UpdatePlay() [0x6B]
+    at Verse.Root_Play.Update() [0x2D]
+    at .InvokeMessageMethod_Verse.Root_Play.Update(Closure , Object ) [0xFFFFFFFF]
+    at Waylith.UnityCompat.UnityWorld.InvokeMessage(UnityComponentState component, UnityMessageType messageType) [0x2A]
+    at RimWorldWaylith.Bootstrap+<>c__DisplayClass21_0.<Initialize>b__4() [0x0]
+    at Waylith.EngineApplication.RunFrame() [0x5DC]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:14.070  INFO [Verse] [LayoutProbe] Main era 4 start 1152, end 3794.
+    at Verse.Log.Message(String text) [0x19]
+    at LayoutProbe.Check(Page page, String key) [0x9F]
+    at LayoutProbe.GameComponentUpdate() [0xFF]
+    at Verse.GameComponentUtility.GameComponentUpdate() [0x10]
+    at Verse.Game.UpdatePlay() [0x6B]
+    at Verse.Root_Play.Update() [0x2D]
+    at .InvokeMessageMethod_Verse.Root_Play.Update(Closure , Object ) [0xFFFFFFFF]
+    at Waylith.UnityCompat.UnityWorld.InvokeMessage(UnityComponentState component, UnityMessageType messageType) [0x2A]
+    at RimWorldWaylith.Bootstrap+<>c__DisplayClass21_0.<Initialize>b__4() [0x0]
+    at Waylith.EngineApplication.RunFrame() [0x5DC]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:14.070  INFO [Verse] [LayoutProbe] Main era 5 start 3888, end 4370.
+    at Verse.Log.Message(String text) [0x19]
+    at LayoutProbe.Check(Page page, String key) [0x9F]
+    at LayoutProbe.GameComponentUpdate() [0xFF]
+    at Verse.GameComponentUtility.GameComponentUpdate() [0x10]
+    at Verse.Game.UpdatePlay() [0x6B]
+    at Verse.Root_Play.Update() [0x2D]
+    at .InvokeMessageMethod_Verse.Root_Play.Update(Closure , Object ) [0xFFFFFFFF]
+    at Waylith.UnityCompat.UnityWorld.InvokeMessage(UnityComponentState component, UnityMessageType messageType) [0x2A]
+    at RimWorldWaylith.Bootstrap+<>c__DisplayClass21_0.<Initialize>b__4() [0x0]
+    at Waylith.EngineApplication.RunFrame() [0x5DC]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:14.073  INFO [Verse] [LayoutProbe] Book fallback Main 
+    at Verse.Log.Message(String text) [0x19]
+    at LayoutProbe.Check(Page page, String key) [0x364]
+    at LayoutProbe.GameComponentUpdate() [0xFF]
+    at Verse.GameComponentUtility.GameComponentUpdate() [0x10]
+    at Verse.Game.UpdatePlay() [0x6B]
+    at Verse.Root_Play.Update() [0x2D]
+    at .InvokeMessageMethod_Verse.Root_Play.Update(Closure , Object ) [0xFFFFFFFF]
+    at Waylith.UnityCompat.UnityWorld.InvokeMessage(UnityComponentState component, UnityMessageType messageType) [0x2A]
+    at RimWorldWaylith.Bootstrap+<>c__DisplayClass21_0.<Initialize>b__4() [0x0]
+    at Waylith.EngineApplication.RunFrame() [0x5DC]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:14.073  INFO [Verse] [LayoutProbe] Main 77 cards, 4370x487, min gap 22, 71 paths, divider 830.
+    at Verse.Log.Message(String text) [0x19]
+    at LayoutProbe.Check(Page page, String key) [0x47A]
+    at LayoutProbe.GameComponentUpdate() [0xFF]
+    at Verse.GameComponentUtility.GameComponentUpdate() [0x10]
+    at Verse.Game.UpdatePlay() [0x6B]
+    at Verse.Root_Play.Update() [0x2D]
+    at .InvokeMessageMethod_Verse.Root_Play.Update(Closure , Object ) [0xFFFFFFFF]
+    at Waylith.UnityCompat.UnityWorld.InvokeMessage(UnityComponentState component, UnityMessageType messageType) [0x2A]
+    at RimWorldWaylith.Bootstrap+<>c__DisplayClass21_0.<Initialize>b__4() [0x0]
+    at Waylith.EngineApplication.RunFrame() [0x5DC]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:14.266  INFO [Verse] [LayoutProbe] Focus ShipReactor at 5508,238
+    at Verse.Log.Message(String text) [0x19]
+    at LayoutProbe.GameComponentUpdate() [0x2F0]
+    at Verse.GameComponentUtility.GameComponentUpdate() [0x10]
+    at Verse.Game.UpdatePlay() [0x6B]
+    at Verse.Root_Play.Update() [0x2D]
+    at .InvokeMessageMethod_Verse.Root_Play.Update(Closure , Object ) [0xFFFFFFFF]
+    at Waylith.UnityCompat.UnityWorld.InvokeMessage(UnityComponentState component, UnityMessageType messageType) [0x2A]
+    at RimWorldWaylith.Bootstrap+<>c__DisplayClass21_0.<Initialize>b__4() [0x0]
+    at Waylith.EngineApplication.RunFrame() [0x5DC]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:14.430  INFO [Verse] [LayoutProbe] Scroll (5073.68, 0) draws 134
+    at Verse.Log.Message(String text) [0x19]
+    at LayoutProbe.GameComponentUpdate() [0x34E]
+    at Verse.GameComponentUtility.GameComponentUpdate() [0x10]
+    at Verse.Game.UpdatePlay() [0x6B]
+    at Verse.Root_Play.Update() [0x2D]
+    at .InvokeMessageMethod_Verse.Root_Play.Update(Closure , Object ) [0xFFFFFFFF]
+    at Waylith.UnityCompat.UnityWorld.InvokeMessage(UnityComponentState component, UnityMessageType messageType) [0x2A]
+    at RimWorldWaylith.Bootstrap+<>c__DisplayClass21_0.<Initialize>b__4() [0x0]
+    at Waylith.EngineApplication.RunFrame() [0x5DC]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:14.430  INFO [Verse] [LayoutProbe] Reduced height era 2 start 0, end 482.
+    at Verse.Log.Message(String text) [0x19]
+    at LayoutProbe.Check(Page page, String key) [0x9F]
+    at LayoutProbe.GameComponentUpdate() [0x37C]
+    at Verse.GameComponentUtility.GameComponentUpdate() [0x10]
+    at Verse.Game.UpdatePlay() [0x6B]
+    at Verse.Root_Play.Update() [0x2D]
+    at .InvokeMessageMethod_Verse.Root_Play.Update(Closure , Object ) [0xFFFFFFFF]
+    at Waylith.UnityCompat.UnityWorld.InvokeMessage(UnityComponentState component, UnityMessageType messageType) [0x2A]
+    at RimWorldWaylith.Bootstrap+<>c__DisplayClass21_0.<Initialize>b__4() [0x0]
+    at Waylith.EngineApplication.RunFrame() [0x5DC]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:14.430  INFO [Verse] [LayoutProbe] Reduced height era 3 start 576, end 1328.
+    at Verse.Log.Message(String text) [0x19]
+    at LayoutProbe.Check(Page page, String key) [0x9F]
+    at LayoutProbe.GameComponentUpdate() [0x37C]
+    at Verse.GameComponentUtility.GameComponentUpdate() [0x10]
+    at Verse.Game.UpdatePlay() [0x6B]
+    at Verse.Root_Play.Update() [0x2D]
+    at .InvokeMessageMethod_Verse.Root_Play.Update(Closure , Object ) [0xFFFFFFFF]
+    at Waylith.UnityCompat.UnityWorld.InvokeMessage(UnityComponentState component, UnityMessageType messageType) [0x2A]
+    at RimWorldWaylith.Bootstrap+<>c__DisplayClass21_0.<Initialize>b__4() [0x0]
+    at Waylith.EngineApplication.RunFrame() [0x5DC]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:14.430  INFO [Verse] [LayoutProbe] Reduced height era 4 start 1422, end 4874.
+    at Verse.Log.Message(String text) [0x19]
+    at LayoutProbe.Check(Page page, String key) [0x9F]
+    at LayoutProbe.GameComponentUpdate() [0x37C]
+    at Verse.GameComponentUtility.GameComponentUpdate() [0x10]
+    at Verse.Game.UpdatePlay() [0x6B]
+    at Verse.Root_Play.Update() [0x2D]
+    at .InvokeMessageMethod_Verse.Root_Play.Update(Closure , Object ) [0xFFFFFFFF]
+    at Waylith.UnityCompat.UnityWorld.InvokeMessage(UnityComponentState component, UnityMessageType messageType) [0x2A]
+    at RimWorldWaylith.Bootstrap+<>c__DisplayClass21_0.<Initialize>b__4() [0x0]
+    at Waylith.EngineApplication.RunFrame() [0x5DC]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:14.430  INFO [Verse] [LayoutProbe] Reduced height era 5 start 4968, end 5990.
+    at Verse.Log.Message(String text) [0x19]
+    at LayoutProbe.Check(Page page, String key) [0x9F]
+    at LayoutProbe.GameComponentUpdate() [0x37C]
+    at Verse.GameComponentUtility.GameComponentUpdate() [0x10]
+    at Verse.Game.UpdatePlay() [0x6B]
+    at Verse.Root_Play.Update() [0x2D]
+    at .InvokeMessageMethod_Verse.Root_Play.Update(Closure , Object ) [0xFFFFFFFF]
+    at Waylith.UnityCompat.UnityWorld.InvokeMessage(UnityComponentState component, UnityMessageType messageType) [0x2A]
+    at RimWorldWaylith.Bootstrap+<>c__DisplayClass21_0.<Initialize>b__4() [0x0]
+    at Waylith.EngineApplication.RunFrame() [0x5DC]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:14.430  INFO [Verse] [LayoutProbe] Book fallback Reduced height 
+    at Verse.Log.Message(String text) [0x19]
+    at LayoutProbe.Check(Page page, String key) [0x364]
+    at LayoutProbe.GameComponentUpdate() [0x37C]
+    at Verse.GameComponentUtility.GameComponentUpdate() [0x10]
+    at Verse.Game.UpdatePlay() [0x6B]
+    at Verse.Root_Play.Update() [0x2D]
+    at .InvokeMessageMethod_Verse.Root_Play.Update(Closure , Object ) [0xFFFFFFFF]
+    at Waylith.UnityCompat.UnityWorld.InvokeMessage(UnityComponentState component, UnityMessageType messageType) [0x2A]
+    at RimWorldWaylith.Bootstrap+<>c__DisplayClass21_0.<Initialize>b__4() [0x0]
+    at Waylith.EngineApplication.RunFrame() [0x5DC]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:14.430  INFO [Verse] [LayoutProbe] Reduced height 77 cards, 5990x317, min gap 22, 71 paths, divider 830.
+    at Verse.Log.Message(String text) [0x19]
+    at LayoutProbe.Check(Page page, String key) [0x47A]
+    at LayoutProbe.GameComponentUpdate() [0x37C]
+    at Verse.GameComponentUtility.GameComponentUpdate() [0x10]
+    at Verse.Game.UpdatePlay() [0x6B]
+    at Verse.Root_Play.Update() [0x2D]
+    at .InvokeMessageMethod_Verse.Root_Play.Update(Closure , Object ) [0xFFFFFFFF]
+    at Waylith.UnityCompat.UnityWorld.InvokeMessage(UnityComponentState component, UnityMessageType messageType) [0x2A]
+    at RimWorldWaylith.Bootstrap+<>c__DisplayClass21_0.<Initialize>b__4() [0x0]
+    at Waylith.EngineApplication.RunFrame() [0x5DC]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:14.831  INFO [Verse] [LayoutProbe] Wheel tests OK
+    at Verse.Log.Message(String text) [0x19]
+    at LayoutProbe.Stress() [0xE0]
+    at LayoutProbe.GameComponentUpdate() [0x53E]
+    at Verse.GameComponentUtility.GameComponentUpdate() [0x10]
+    at Verse.Game.UpdatePlay() [0x6B]
+    at Verse.Root_Play.Update() [0x2D]
+    at .InvokeMessageMethod_Verse.Root_Play.Update(Closure , Object ) [0xFFFFFFFF]
+    at Waylith.UnityCompat.UnityWorld.InvokeMessage(UnityComponentState component, UnityMessageType messageType) [0x2A]
+    at RimWorldWaylith.Bootstrap+<>c__DisplayClass21_0.<Initialize>b__4() [0x0]
+    at Waylith.EngineApplication.RunFrame() [0x5DC]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:14.977  INFO [Verse] [LayoutProbe] 24 synthetic trees OK
+    at Verse.Log.Message(String text) [0x19]
+    at LayoutProbe.Stress() [0x327]
+    at LayoutProbe.GameComponentUpdate() [0x53E]
+    at Verse.GameComponentUtility.GameComponentUpdate() [0x10]
+    at Verse.Game.UpdatePlay() [0x6B]
+    at Verse.Root_Play.Update() [0x2D]
+    at .InvokeMessageMethod_Verse.Root_Play.Update(Closure , Object ) [0xFFFFFFFF]
+    at Waylith.UnityCompat.UnityWorld.InvokeMessage(UnityComponentState component, UnityMessageType messageType) [0x2A]
+    at RimWorldWaylith.Bootstrap+<>c__DisplayClass21_0.<Initialize>b__4() [0x0]
+    at Waylith.EngineApplication.RunFrame() [0x5DC]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.144  INFO [Verse] [LayoutProbe] Done.
+    at Verse.Log.Message(String text) [0x19]
+    at LayoutProbe.GameComponentUpdate() [0x550]
+    at Verse.GameComponentUtility.GameComponentUpdate() [0x10]
+    at Verse.Game.UpdatePlay() [0x6B]
+    at Verse.Root_Play.Update() [0x2D]
+    at .InvokeMessageMethod_Verse.Root_Play.Update(Closure , Object ) [0xFFFFFFFF]
+    at Waylith.UnityCompat.UnityWorld.InvokeMessage(UnityComponentState component, UnityMessageType messageType) [0x2A]
+    at RimWorldWaylith.Bootstrap+<>c__DisplayClass21_0.<Initialize>b__4() [0x0]
+    at Waylith.EngineApplication.RunFrame() [0x5DC]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.315  WARN [NativeAllocationRuntime] Persistent allocation 0x2159BA16728 (125000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.315  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E1713A8 (400 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.315  WARN [NativeAllocationRuntime] Persistent allocation 0x215AA112048 (8633076 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.315  WARN [NativeAllocationRuntime] Persistent allocation 0x21576C6C048 (3357312 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.315  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E171708 (400 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.315  WARN [NativeAllocationRuntime] Persistent allocation 0x215AA958048 (5737232 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.316  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E621E68 (479616 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.316  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E5ABCE8 (479616 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.316  WARN [NativeAllocationRuntime] Persistent allocation 0x2159CD93048 (2877696 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.316  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E697008 (479616 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.316  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E70C1A8 (479616 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.316  WARN [NativeAllocationRuntime] Persistent allocation 0x204B5EAB9C8 (4 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.316  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E522DC8 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.316  WARN [NativeAllocationRuntime] Persistent allocation 0x21596DC00A8 (7816 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.316  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E5230C8 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.316  WARN [NativeAllocationRuntime] Persistent allocation 0x21596DC1F48 (294912 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.316  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E522BE8 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.316  WARN [NativeAllocationRuntime] Persistent allocation 0x2158FF3B428 (7816 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.316  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E5225E8 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.316  WARN [NativeAllocationRuntime] Persistent allocation 0x204AB633038 (7816 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.316  WARN [NativeAllocationRuntime] Persistent allocation 0x21596E09F68 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.316  WARN [NativeAllocationRuntime] Persistent allocation 0x21596E47018 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E522D68 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x21596E840C8 (163840 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x2158FA53A18 (728 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x204AF9AEDA8 (128 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E4DFE78 (5184 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E509028 (1296 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x204AFA10C58 (65536 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E522E58 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E520D88 (8 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x204AF9AF988 (128 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x21596EAC0E8 (5184 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E4D9D78 (1296 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x204A60F24B8 (65536 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E523128 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E5220A8 (8 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x204AF9A30E8 (128 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x21596EAD548 (5184 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x204B6470098 (1296 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x204B61B8838 (65536 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E522FA8 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E5221E8 (8 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x204AF9A14C8 (128 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x21596EAE9A8 (5184 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E621698 (1296 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x21596EAFE08 (65536 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E522678 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E522488 (8 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x204AF9A1428 (128 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x204B61C8858 (5184 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x204B603E398 (1296 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x21596EBFE28 (65536 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E522BB8 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E5224A8 (8 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x204AF9A1108 (128 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.317  WARN [NativeAllocationRuntime] Persistent allocation 0x21596ECFE48 (5184 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.318  WARN [NativeAllocationRuntime] Persistent allocation 0x204B603E8C8 (1296 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.318  WARN [NativeAllocationRuntime] Persistent allocation 0x21596ED12A8 (65536 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.318  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E522A08 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.318  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E522128 (8 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.318  WARN [NativeAllocationRuntime] Persistent allocation 0x204AF9A1D88 (128 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.318  WARN [NativeAllocationRuntime] Persistent allocation 0x21596EE12C8 (5184 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.318  WARN [NativeAllocationRuntime] Persistent allocation 0x21596EE2728 (1296 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.318  WARN [NativeAllocationRuntime] Persistent allocation 0x21596EE2C58 (65536 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.318  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E522C18 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.318  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E522168 (8 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.318  WARN [NativeAllocationRuntime] Persistent allocation 0x204AF9A1BA8 (128 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.318  WARN [NativeAllocationRuntime] Persistent allocation 0x204AB634ED8 (5184 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.318  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E524538 (1296 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.318  WARN [NativeAllocationRuntime] Persistent allocation 0x21596EF2C78 (65536 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.318  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E523158 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.318  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E522188 (8 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.318  WARN [NativeAllocationRuntime] Persistent allocation 0x204AF9A2D28 (128 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.318  WARN [NativeAllocationRuntime] Persistent allocation 0x21596F02C98 (5184 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.318  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E524A68 (1296 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.318  WARN [NativeAllocationRuntime] Persistent allocation 0x21596F040F8 (65536 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.318  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E522A68 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.318  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E5224C8 (8 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.318  WARN [NativeAllocationRuntime] Persistent allocation 0x204AF9A1568 (128 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.318  WARN [NativeAllocationRuntime] Persistent allocation 0x21596F14118 (5184 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.318  WARN [NativeAllocationRuntime] Persistent allocation 0x21596F15578 (1296 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.318  WARN [NativeAllocationRuntime] Persistent allocation 0x21596F15AA8 (65536 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.318  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E522708 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.318  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E521D88 (8 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.318  WARN [NativeAllocationRuntime] Persistent allocation 0x204AF9A0C08 (128 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.318  WARN [NativeAllocationRuntime] Persistent allocation 0x21596F25AC8 (5184 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.318  WARN [NativeAllocationRuntime] Persistent allocation 0x2158FF3D2C8 (1296 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.318  WARN [NativeAllocationRuntime] Persistent allocation 0x21596F26F28 (65536 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.318  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E522DF8 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.318  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E521F08 (8 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.319  WARN [NativeAllocationRuntime] Persistent allocation 0x204AF9A26E8 (128 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.319  WARN [NativeAllocationRuntime] Persistent allocation 0x204AB636338 (5184 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.319  WARN [NativeAllocationRuntime] Persistent allocation 0x2158FF3D7F8 (1296 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.319  WARN [NativeAllocationRuntime] Persistent allocation 0x21596F36F48 (65536 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.319  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E522828 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.319  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E5221A8 (8 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.319  WARN [NativeAllocationRuntime] Persistent allocation 0x204AF9A0AC8 (128 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.319  WARN [NativeAllocationRuntime] Persistent allocation 0x21596F46F68 (5184 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.319  WARN [NativeAllocationRuntime] Persistent allocation 0x2158FF3DD28 (1296 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.319  WARN [NativeAllocationRuntime] Persistent allocation 0x21596F483C8 (65536 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.319  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E522C78 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.319  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E5221C8 (8 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.319  WARN [NativeAllocationRuntime] Persistent allocation 0x21596F583E8 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.319  WARN [NativeAllocationRuntime] Persistent allocation 0x21596F95498 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.319  WARN [NativeAllocationRuntime] Persistent allocation 0x21596FD2548 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.319  WARN [NativeAllocationRuntime] Persistent allocation 0x2159700F5F8 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.319  WARN [NativeAllocationRuntime] Persistent allocation 0x204B63A06B8 (62500 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.319  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E523578 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.319  WARN [NativeAllocationRuntime] Persistent allocation 0x2159704C6A8 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.319  WARN [NativeAllocationRuntime] Persistent allocation 0x21597089758 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.319  WARN [NativeAllocationRuntime] Persistent allocation 0x215970C6808 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.319  WARN [NativeAllocationRuntime] Persistent allocation 0x215971038B8 (125000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.319  WARN [NativeAllocationRuntime] Persistent allocation 0x21597122118 (125000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.319  WARN [NativeAllocationRuntime] Persistent allocation 0x204A60A0088 (62500 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.319  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E523488 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.320  WARN [NativeAllocationRuntime] Persistent allocation 0x204AB637798 (7816 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.320  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E5232A8 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.320  WARN [NativeAllocationRuntime] Persistent allocation 0x204AB639638 (7816 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.320  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E523A28 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.320  WARN [NativeAllocationRuntime] Persistent allocation 0x204AB63B4D8 (7816 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.320  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E523728 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.320  WARN [NativeAllocationRuntime] Persistent allocation 0x21597140978 (7816 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.320  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E523C68 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.320  WARN [NativeAllocationRuntime] Persistent allocation 0x21597142818 (7816 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.320  WARN [NativeAllocationRuntime] Persistent allocation 0x215971446B8 (125000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.320  WARN [NativeAllocationRuntime] Persistent allocation 0x21597162F18 (125000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.320  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E523CC8 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.320  WARN [NativeAllocationRuntime] Persistent allocation 0x21597181778 (7816 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.320  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E523CF8 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.320  WARN [NativeAllocationRuntime] Persistent allocation 0x21597183618 (7816 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.320  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E523758 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.320  WARN [NativeAllocationRuntime] Persistent allocation 0x215971854B8 (7816 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.320  WARN [NativeAllocationRuntime] Persistent allocation 0x21576FD6048 (1250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.321  WARN [NativeAllocationRuntime] Persistent allocation 0x21597187358 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.321  WARN [NativeAllocationRuntime] Persistent allocation 0x215971C4408 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.321  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E5223C8 (4 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.321  WARN [NativeAllocationRuntime] Persistent allocation 0x21597D67048 (1250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.321  WARN [NativeAllocationRuntime] Persistent allocation 0x215972014B8 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.321  WARN [NativeAllocationRuntime] Persistent allocation 0x2159723E568 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.321  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E520AE8 (4 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.321  WARN [NativeAllocationRuntime] Persistent allocation 0x21597EA7048 (1250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.321  WARN [NativeAllocationRuntime] Persistent allocation 0x2159727B618 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.321  WARN [NativeAllocationRuntime] Persistent allocation 0x215972B86C8 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.321  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E5209E8 (4 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.321  WARN [NativeAllocationRuntime] Persistent allocation 0x21597FE7048 (1250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.321  WARN [NativeAllocationRuntime] Persistent allocation 0x215972F5778 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.321  WARN [NativeAllocationRuntime] Persistent allocation 0x21597332828 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.321  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E5208E8 (4 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.321  WARN [NativeAllocationRuntime] Persistent allocation 0x21598129048 (1250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.321  WARN [NativeAllocationRuntime] Persistent allocation 0x2159736F8D8 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.321  WARN [NativeAllocationRuntime] Persistent allocation 0x215973AC988 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.321  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E520908 (4 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.321  WARN [NativeAllocationRuntime] Persistent allocation 0x21598268048 (1250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.321  WARN [NativeAllocationRuntime] Persistent allocation 0x215973E9A38 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.321  WARN [NativeAllocationRuntime] Persistent allocation 0x21597426AE8 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.321  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E520A68 (4 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.321  WARN [NativeAllocationRuntime] Persistent allocation 0x215983A9048 (1250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.321  WARN [NativeAllocationRuntime] Persistent allocation 0x21597463B98 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.322  WARN [NativeAllocationRuntime] Persistent allocation 0x215974A0C48 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.322  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E520BC8 (4 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.322  WARN [NativeAllocationRuntime] Persistent allocation 0x215984E1048 (1250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.322  WARN [NativeAllocationRuntime] Persistent allocation 0x215974DDCF8 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.322  WARN [NativeAllocationRuntime] Persistent allocation 0x2159751ADA8 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.322  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E520B28 (4 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.322  WARN [NativeAllocationRuntime] Persistent allocation 0x21598624048 (1250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.322  WARN [NativeAllocationRuntime] Persistent allocation 0x21597557E58 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.322  WARN [NativeAllocationRuntime] Persistent allocation 0x21597594F08 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.322  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E520988 (4 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.322  WARN [NativeAllocationRuntime] Persistent allocation 0x2159876F048 (1250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.322  WARN [NativeAllocationRuntime] Persistent allocation 0x215975D1FB8 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.322  WARN [NativeAllocationRuntime] Persistent allocation 0x2159760F068 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.322  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E520BE8 (4 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.322  WARN [NativeAllocationRuntime] Persistent allocation 0x215988B1048 (1250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.322  WARN [NativeAllocationRuntime] Persistent allocation 0x2159764C118 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.322  WARN [NativeAllocationRuntime] Persistent allocation 0x215976891C8 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.322  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E520A08 (4 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.327  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E3C3A88 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.327  WARN [NativeAllocationRuntime] Persistent allocation 0x2159B65B898 (62500 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.327  WARN [NativeAllocationRuntime] Persistent allocation 0x2159B99C5C8 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.327  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E3C3A28 (16 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.327  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E3C3D28 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.327  WARN [NativeAllocationRuntime] Persistent allocation 0x2159B9D9678 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.327  WARN [NativeAllocationRuntime] Persistent allocation 0x2159B6A4D58 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.327  WARN [NativeAllocationRuntime] Persistent allocation 0x2159B6E24C8 (7816 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.327  WARN [NativeAllocationRuntime] Persistent allocation 0x2159B6B90A8 (125000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.327  WARN [NativeAllocationRuntime] Persistent allocation 0x2159B6A5B38 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.327  WARN [NativeAllocationRuntime] Persistent allocation 0x2159B6DC1C8 (7816 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.327  WARN [NativeAllocationRuntime] Persistent allocation 0x2159B6A58F8 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.327  WARN [NativeAllocationRuntime] Persistent allocation 0x2159B6DE068 (7816 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.327  WARN [NativeAllocationRuntime] Persistent allocation 0x2159B6A5958 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.327  WARN [NativeAllocationRuntime] Persistent allocation 0x2159B6F8FC8 (7816 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.327  WARN [NativeAllocationRuntime] Persistent allocation 0x2159B6A5868 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.327  WARN [NativeAllocationRuntime] Persistent allocation 0x2159B6FECF8 (7816 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.327  WARN [NativeAllocationRuntime] Persistent allocation 0x2159B750FB8 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.327  WARN [NativeAllocationRuntime] Persistent allocation 0x2159B78E068 (250000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.327  WARN [NativeAllocationRuntime] Persistent allocation 0x204AF8966C8 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.327  WARN [NativeAllocationRuntime] Persistent allocation 0x204AF896788 (16 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.327  WARN [NativeAllocationRuntime] Persistent allocation 0x2159B730FA8 (125000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.327  WARN [NativeAllocationRuntime] Persistent allocation 0x2159B7CB118 (62500 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.327  WARN [NativeAllocationRuntime] Persistent allocation 0x204AF896668 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.327  WARN [NativeAllocationRuntime] Persistent allocation 0x2159B7FA568 (786432 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.327  WARN [NativeAllocationRuntime] Persistent allocation 0x2159B6A3C88 (4 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.328  WARN [NativeAllocationRuntime] Persistent allocation 0x204AF896AE8 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.328  WARN [NativeAllocationRuntime] Persistent allocation 0x204AF897418 (16 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.328  WARN [NativeAllocationRuntime] Persistent allocation 0x2159B8BA588 (125000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.328  WARN [NativeAllocationRuntime] Persistent allocation 0x2159B7DA558 (62500 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.328  WARN [NativeAllocationRuntime] Persistent allocation 0x204AF897478 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.328  WARN [NativeAllocationRuntime] Persistent allocation 0x2159B8DC5A8 (786432 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.328  WARN [NativeAllocationRuntime] Persistent allocation 0x2159B6A3DC8 (4 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.328  WARN [NativeAllocationRuntime] Persistent allocation 0x215ACEE0088 (786432 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.328  WARN [NativeAllocationRuntime] Persistent allocation 0x2154C290398 (4 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.328  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E3C4148 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.328  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E3C4268 (16 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.328  WARN [NativeAllocationRuntime] Persistent allocation 0x2159BA34F88 (125000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.328  WARN [NativeAllocationRuntime] Persistent allocation 0x2159BA537E8 (62500 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.328  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E3C3DB8 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.328  WARN [NativeAllocationRuntime] Persistent allocation 0x215ACFA00A8 (786432 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.328  WARN [NativeAllocationRuntime] Persistent allocation 0x2154C2902D8 (4 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.328  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E3C4178 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.328  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E3C3E48 (16 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.328  WARN [NativeAllocationRuntime] Persistent allocation 0x215AD0600C8 (125000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.328  WARN [NativeAllocationRuntime] Persistent allocation 0x2159BA62C28 (62500 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.328  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E3C3EA8 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.328  WARN [NativeAllocationRuntime] Persistent allocation 0x215AD07E928 (786432 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.328  WARN [NativeAllocationRuntime] Persistent allocation 0x2154C28FFD8 (4 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.328  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E3C5EE8 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.328  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E3C6308 (16 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.328  WARN [NativeAllocationRuntime] Persistent allocation 0x215AD14E958 (125000 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.328  WARN [NativeAllocationRuntime] Persistent allocation 0x215AD16D1B8 (62500 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.328  WARN [NativeAllocationRuntime] Persistent allocation 0x2156E3C5DC8 (24 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.328  WARN [NativeAllocationRuntime] Persistent allocation 0x215AD17C5F8 (786432 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.328  WARN [NativeAllocationRuntime] Persistent allocation 0x2154C290138 (4 bytes, align 8) was not freed before shutdown.
+    at Waylith.Runtime.NativeAllocationRuntime.Shutdown() [0x107]
+    at Waylith.EngineApplication.Dispose() [0x4D]
+    at RimWorldWaylith.Program.Main(String[] args) [0x216]
+2026-12-15 03:43:15.408  INFO Log closed.

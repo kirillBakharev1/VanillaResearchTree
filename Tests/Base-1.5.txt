@@ -1,0 +1,45 @@
+2026-12-15 14:23:23.704  INFO [Verse] [Vanilla Research Layout] Enabled.
+2026-12-15 14:23:37.517  INFO [Verse] [LayoutProbe] Coordinate check OK
+2026-12-15 14:23:37.670  INFO [Verse] [LayoutProbe] Main 8 straight divider crossings OK
+2026-12-15 14:23:37.671  INFO [Verse] [LayoutProbe] Main boundary 2->3 at 551: 1 links OK
+2026-12-15 14:23:37.671  INFO [Verse] [LayoutProbe] Main boundary 3->4 at 1171: 1 links OK
+2026-12-15 14:23:37.671  INFO [Verse] [LayoutProbe] Main boundary 4->5 at 3951: 6 links OK
+2026-12-15 14:23:37.671  INFO [Verse] [LayoutProbe] Main era 2 start 0, end 482.
+2026-12-15 14:23:37.671  INFO [Verse] [LayoutProbe] Main era 3 start 620, end 1102.
+2026-12-15 14:23:37.672  INFO [Verse] [LayoutProbe] Main era 4 start 1240, end 3882.
+2026-12-15 14:23:37.672  INFO [Verse] [LayoutProbe] Main era 5 start 4020, end 4502.
+2026-12-15 14:23:37.674  INFO [Verse] [LayoutProbe] Book fallback Main 
+2026-12-15 14:23:37.674  INFO [Verse] [LayoutProbe] Main 77 cards, 4502x475, min gap 22, 71 paths, divider 830.
+2026-12-15 14:23:37.714  INFO [Verse] [LayoutProbe] Era jump easing OK
+2026-12-15 14:23:37.970  INFO [Verse] [LayoutProbe] Focus ShipReactor at 5640,238
+2026-12-15 14:23:38.095  INFO [Verse] [LayoutProbe] Scroll (5205.68, 0) draws 134
+2026-12-15 14:23:38.095  INFO [Verse] [LayoutProbe] Reduced height 8 straight divider crossings OK
+2026-12-15 14:23:38.095  INFO [Verse] [LayoutProbe] Reduced height boundary 2->3 at 551: 1 links OK
+2026-12-15 14:23:38.095  INFO [Verse] [LayoutProbe] Reduced height boundary 3->4 at 1441: 1 links OK
+2026-12-15 14:23:38.095  INFO [Verse] [LayoutProbe] Reduced height boundary 4->5 at 5031: 6 links OK
+2026-12-15 14:23:38.095  INFO [Verse] [LayoutProbe] Reduced height era 2 start 0, end 482.
+2026-12-15 14:23:38.095  INFO [Verse] [LayoutProbe] Reduced height era 3 start 620, end 1372.
+2026-12-15 14:23:38.095  INFO [Verse] [LayoutProbe] Reduced height era 4 start 1510, end 4962.
+2026-12-15 14:23:38.095  INFO [Verse] [LayoutProbe] Reduced height era 5 start 5100, end 6122.
+2026-12-15 14:23:38.096  INFO [Verse] [LayoutProbe] Book fallback Reduced height 
+2026-12-15 14:23:38.096  INFO [Verse] [LayoutProbe] Reduced height 77 cards, 6122x305, min gap 22, 71 paths, divider 830.
+2026-12-15 14:23:38.507  INFO [Verse] [LayoutProbe] Header art and wheel tests OK
+2026-12-15 14:23:38.716  INFO [Verse] [LayoutProbe] 24 synthetic trees OK, 7680 straight crossings OK
+2026-12-15 14:23:38.932  INFO [Verse] [LayoutProbe] Settings roundtrip OK
+2026-12-15 14:23:39.002  INFO [Verse] [LayoutProbe] Settings changed 8 straight divider crossings OK
+2026-12-15 14:23:39.002  INFO [Verse] [LayoutProbe] Settings changed boundary 2->3 at 508: 1 links OK
+2026-12-15 14:23:39.002  INFO [Verse] [LayoutProbe] Settings changed boundary 3->4 at 1350: 1 links OK
+2026-12-15 14:23:39.002  INFO [Verse] [LayoutProbe] Settings changed boundary 4->5 at 4224: 6 links OK
+2026-12-15 14:23:39.002  INFO [Verse] [LayoutProbe] Settings changed era 2 start 0, end 428.
+2026-12-15 14:23:39.002  INFO [Verse] [LayoutProbe] Settings changed era 3 start 588, end 1270.
+2026-12-15 14:23:39.002  INFO [Verse] [LayoutProbe] Settings changed era 4 start 1430, end 4144.
+2026-12-15 14:23:39.002  INFO [Verse] [LayoutProbe] Settings changed era 5 start 4304, end 4986.
+2026-12-15 14:23:39.002  INFO [Verse] [LayoutProbe] Book fallback Settings changed 
+2026-12-15 14:23:39.002  INFO [Verse] [LayoutProbe] Settings changed 77 cards, 4986x475, min gap 36, 71 paths, divider 830.
+2026-12-15 14:23:39.052  INFO [Verse] [LayoutProbe] Restore defaults OK
+2026-12-15 14:23:39.148  INFO [Verse] [LayoutProbe] Search OK
+2026-12-15 14:23:39.181  INFO [Verse] [LayoutProbe] Main chain OK for 77 projects, longest pending list 6
+2026-12-15 14:23:39.181  INFO [Verse] [LayoutProbe] Chain OK for 77 projects, PrecisionRifling has 6 pending
+2026-12-15 14:23:39.576  INFO [Verse] [LayoutProbe] Prerequisite menu, wrap, focus, return and unchanged selection OK
+2026-12-15 14:23:39.624  INFO [Verse] [LayoutProbe] Done.
+2026-12-15 14:23:39.872  INFO Log closed.
