@@ -67,12 +67,13 @@ internal sealed partial class Page
             var projects = Cards.Where(p=>p.Value.Era == b.Era).Select(pair=>pair.Key).ToArray();
             bands.Add(new Band {Left=b.Left,Right=b.Right,Title=title,Tint=Tint(b.Era),Projects=projects,Badge=Art(key)});
         }
-        // Keep the card geometry intact. Only the header fills the routing gutters.
+        // Keep the card geometry intact. Era washes fill the routing gutters
+        // up to the 1px separator so neighbouring eras meet without empty gaps.
         for (int i=0;i<bands.Count;i++)
         {
             var band=bands[i];
-            band.HeaderLeft=i==0 ? band.Left : Graph.Separators[band.Left]+8;
-            band.HeaderRight=i==bands.Count-1 ? band.Right : Graph.Separators[bands[i+1].Left]-8;
+            band.HeaderLeft=i==0 ? band.Left : Graph.Separators[band.Left]+1;
+            band.HeaderRight=i==bands.Count-1 ? band.Right : Graph.Separators[bands[i+1].Left];
         }
     }
 
@@ -80,6 +81,42 @@ internal sealed partial class Page
     {
         c.a = alpha;
         Widgets.DrawBoxSolid(new Rect(x,y,width,height),c);
+    }
+
+    // Soft vertical wash for era headers: opaque at the top edge, fading to
+    // transparent above the first row of cards, instead of a hard-edged bar.
+    private const int FadeHeight=58;
+    private const float WashPeak=.27f;
+    private static Texture2D wash;
+    private static Texture2D Wash()
+    {
+        if (wash != null) return wash;
+        const int steps=64;
+        var pixels=new Color32[steps];
+        for (int i=0;i<steps;i++)
+        {
+            float t=i/(float)(steps-1);
+            pixels[i]=new Color32(255,255,255,(byte)Math.Round(Math.Pow(t,1.85f)*255f));
+        }
+        wash=new Texture2D(1,steps,TextureFormat.RGBA32,false)
+        {
+            name="VRL_EraWash",
+            filterMode=FilterMode.Bilinear,
+            wrapMode=TextureWrapMode.Clamp,
+            hideFlags=HideFlags.HideAndDontSave
+        };
+        wash.SetPixels32(pixels);
+        wash.Apply(false,true);
+        return wash;
+    }
+
+    private static void DrawWash(float x,float width,Color c,float peak)
+    {
+        if (width<=0 || Event.current.type!=EventType.Repaint) return;
+        var old=GUI.color;
+        GUI.color=new Color(c.r,c.g,c.b,peak);
+        GUI.DrawTexture(new Rect(x,0,width,FadeHeight),Wash(),ScaleMode.StretchToFill,true);
+        GUI.color=old;
     }
 
     internal static Texture2D Art(string key) => ContentFinder<Texture2D>.Get("VRL/Badges/"+key);
@@ -175,11 +212,10 @@ internal sealed partial class Page
                 b.Counter=done+" / "+b.Projects.Length;
             }
         }
-        var region=new Rect(start,0,width,40);
+        var region=new Rect(start,0,width,FadeHeight);
         bool over=Mouse.IsOver(region);
         bool canJump=Graph.Width>ViewWidth && width>=40;
-        Box(b.HeaderLeft,0,b.HeaderRight-b.HeaderLeft,39,c,canJump && over ? .10f : .048f);
-        Box(b.HeaderLeft,39,b.HeaderRight-b.HeaderLeft,1,c,canJump && over ? .65f : .29f);
+        DrawWash(b.HeaderLeft,b.HeaderRight-b.HeaderLeft,c,WashPeak*(over && canJump ? 1.55f : 1f));
         if (over)
         {
             string tip=canJump ? "VRL_Jump".Translate(b.Title).ToString() : b.Title;

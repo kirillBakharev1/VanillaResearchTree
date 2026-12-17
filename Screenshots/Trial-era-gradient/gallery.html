@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Vanilla Research Tree — пробная версия: градиент эпох</title>
+<style>
+  body { background:#1b1d21; color:#e6e8eb; font-family:Segoe UI, Arial, sans-serif; margin:0; padding:24px 32px 64px; }
+  h1 { font-size:22px; margin:0 0 6px; }
+  h2 { font-size:17px; margin:32px 0 12px; color:#fff; }
+  p.lead { color:#aab0b8; margin:0 0 24px; max-width:920px; line-height:1.5; }
+  nav { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 24px; }
+  nav a { color:#9fd8ff; background:#262a30; border:1px solid #343a42; border-radius:6px; padding:4px 10px; font-size:13px; text-decoration:none; }
+  nav a:hover { background:#30363e; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:0 0 28px; }
+  figure { margin:0; background:#23272c; border:1px solid #343a42; border-radius:8px; padding:12px; }
+  figcaption { font-size:14px; color:#cfd4da; margin:0 0 10px; }
+  figcaption b { color:#fff; }
+  .tag { display:inline-block; font-size:12px; border-radius:4px; padding:1px 7px; margin-right:6px; }
+  .before .tag { background:#4a2b2b; color:#ffb4b4; }
+  .after .tag { background:#1f4034; color:#9df0c9; }
+  img { display:block; width:100%; height:auto; border-radius:4px; border:1px solid #3a414a; }
+  @media (max-width:900px) { .pair { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<h1>Vanilla Research Tree — пробная версия: градиент эпох</h1>
+<p class="lead">Изменения: шапка каждой эпохи теперь мягкий вертикальный градиент от цвета эпохи сверху к прозрачному низу (без жёсткой плашки и нижней линии), а соседние эпохи смыкаются вплотную у разделителя — пустых промежутков между ними нет. Снято в RimWorld 1.7.5041 (окно 1280×720, русский язык, Harmony, Stepping Stones, Semi-Random Research и др.).</p>
+<nav>
+  <a href="#main">Основная вкладка</a>
+  <a href="#eras">Стык Неолит → Средневековье</a>
+  <a href="#industrial">Стык Средневековье → Промышленная</a>
+  <a href="#spacer">Стык Промышленная → Космическая</a>
+  <a href="#more">Другие вкладки</a>
+</nav>
+
+<h2 id="main">Основная вкладка: Неолит</h2>
+<div class="pair">
+  <figure class="before"><figcaption><span class="tag">До</span> плоская плашка с нижней линией</figcaption><img src="Before-Main.png" alt="До: основная вкладка"></figure>
+  <figure class="after"><figcaption><span class="tag">После</span> плавный градиент сверху</figcaption><img src="After-Main.png" alt="После: основная вкладка"></figure>
+</div>
+
+<h2 id="eras">Стык эпох: Неолит → Средневековье</h2>
+<div class="pair">
+  <figure class="before"><figcaption><span class="tag">До</span> между шапками эпох был пустой промежуток</figcaption><img src="Before-Eras.png" alt="До: стык эпох"></figure>
+  <figure class="after"><figcaption><span class="tag">После</span> эпохи смыкаются: зелёный градиент переходит в янтарный</figcaption><img src="After-Eras.png" alt="После: стык эпох"></figure>
+</div>
+
+<h2 id="industrial">Стык эпох: Средневековье → Промышленная</h2>
+<div class="pair">
+  <figure class="before"><figcaption><span class="tag">До</span> разрыв между шапками</figcaption><img src="Before-IndustrialBorder.png" alt="До: Средневековье и Промышленная"></figure>
+  <figure class="after"><figcaption><span class="tag">После</span> без разрыва, мягкий переход цвета</figcaption><img src="After-IndustrialBorder.png" alt="После: Средневековье и Промышленная"></figure>
+</div>
+
+<h2 id="spacer">Стык эпох: Промышленная → Космическая</h2>
+<div class="pair">
+  <figure class="before"><figcaption><span class="tag">До</span> разрыв между шапками</figcaption><img src="Before-Spacer.png" alt="До: Промышленная и Космическая"></figure>
+  <figure class="after"><figcaption><span class="tag">После</span> без разрыва</figcaption><img src="After-Spacer.png" alt="После: Промышленная и Космическая"></figure>
+</div>
+
+<h2 id="more">Другие вкладки и состояния</h2>
+<div class="pair">
+  <figure class="after"><figcaption><span class="tag">После</span> Ультратехнологии</figcaption><img src="After-Ultra.png" alt="После: Ультратехнологии"></figure>
+  <figure class="after"><figcaption><span class="tag">После</span> Аномалия</figcaption><img src="After-Anomaly.png" alt="После: Аномалия"></figure>
+</div>
+<div class="pair">
+  <figure class="after"><figcaption><span class="tag">После</span> Выбранный проект «Огонь»</figcaption><img src="After-Flow.png" alt="После: выбран проект"></figure>
+  <figure class="after"><figcaption><span class="tag">После</span> Дерево после изменения настроек (цвета и значки отключены)</figcaption><img src="After-Custom.png" alt="После: изменённые настройки"></figure>
+</div>
+</body>
+</html>

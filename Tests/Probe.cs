@@ -468,7 +468,18 @@ public sealed class LayoutProbe : GameComponent
             if (frame == 40)
             {
                 if (draws == 0 || ProjectPatch.Active != null) throw new Exception("Scope error: "+draws);
-                Check(Pages.Get(w,ResearchTabDefOf.Main),"Main");
+                var mainPage=Pages.Get(w,ResearchTabDefOf.Main);
+                Check(mainPage,"Main");
+                int prevRight=0;
+                foreach (var band in (System.Collections.IEnumerable)AccessTools.Field(typeof(VanillaResearchLayout.Page),"bands").GetValue(mainPage))
+                {
+                    int left=(int)AccessTools.Field(band.GetType(),"HeaderLeft").GetValue(band);
+                    int right=(int)AccessTools.Field(band.GetType(),"HeaderRight").GetValue(band);
+                    if (right<=left) throw new Exception("Empty era header");
+                    if (prevRight>0 && left!=prevRight+1) throw new Exception("Gap between era headers: "+prevRight+" -> "+left);
+                    prevRight=right;
+                }
+                Log.Message("[LayoutProbe] Era headers contiguous");
                 Shot("LayoutMain");
             }
             if (frame == 41)
@@ -490,7 +501,7 @@ public sealed class LayoutProbe : GameComponent
                 AccessTools.FieldRefAccess<Window,ResearchProjectDef>("selectedProject")(w) = null;
                 if (page.Graph.Bands.Count>2)
                 {
-                    float goal=Math.Min(page.Graph.Width-page.ViewWidth,page.Graph.Separators[page.Graph.Bands[2].Left]+8);
+                    float goal=Math.Min(page.Graph.Width-page.ViewWidth,page.Graph.Separators[page.Graph.Bands[2].Left]+1);
                     var slide=Traverse.Create(page);
                     Offset(w)=Vector2.zero;
                     page.JumpTo(w,2);
