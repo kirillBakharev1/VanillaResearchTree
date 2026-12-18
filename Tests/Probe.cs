@@ -481,6 +481,22 @@ public sealed class LayoutProbe : GameComponent
                 }
                 if (prevRight!=mainPage.Graph.Width) throw new Exception("Era header does not reach the graph edge");
                 Log.Message("[LayoutProbe] Era headers flush and contiguous");
+                {
+                    int total=0, readable=0, trimmed=0, missing=0;
+                    foreach (var p in mainPage.Cards.Keys)
+                    {
+                        if (p.IsHidden) continue;
+                        var icon=VanillaResearchLayout.Page.Resolve(p);
+                        Texture2D tex=icon as Texture2D ?? (icon as BuildableDef)?.uiIcon;
+                        total++;
+                        if (tex==null) { missing++; Log.Message("[IconProbe] missing "+p.defName); continue; }
+                        if (tex.isReadable) readable++;
+                        var uv=VanillaResearchLayout.Page.IconBounds(tex);
+                        if (uv.width<.999f || uv.height<.999f) trimmed++;
+                        Log.Message($"[IconProbe] {p.defName} -> {(icon is Texture2D ? "tex:"+tex.name : ((BuildableDef)icon).defName)} {tex.width}x{tex.height} readable={tex.isReadable} uv={uv.x:F3},{uv.y:F3},{uv.width:F3},{uv.height:F3}");
+                    }
+                    Log.Message($"[IconProbe] total={total} readable={readable} trimmed={trimmed} missing={missing}");
+                }
                 Shot("LayoutMain");
             }
             if (frame == 41)

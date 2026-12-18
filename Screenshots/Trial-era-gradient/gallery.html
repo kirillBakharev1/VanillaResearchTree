@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vanilla Research Tree — пробная версия: полировка эпох (шаг 2)</title>
+<title>Vanilla Research Tree — пробная версия: полировка эпох (шаг 3)</title>
 <style>
   body { background:#1b1d21; color:#e6e8eb; font-family:"Segoe UI", Arial, sans-serif; margin:0; padding:24px 32px 72px; }
   h1 { font-size:23px; margin:0 0 8px; color:#fff; }
@@ -19,12 +19,15 @@
   .pair { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:0 0 28px; }
   .four { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:0 0 28px; }
   figure { margin:0; background:#23272c; border:1px solid #343a42; border-radius:8px; padding:12px; }
+  figure.full { margin:0 0 28px; }
+  figure.full img { max-width:820px; }
   figcaption { font-size:14px; color:#cfd4da; margin:0 0 10px; line-height:1.4; }
   figcaption b { color:#fff; }
   .tag { display:inline-block; font-size:11.5px; border-radius:4px; padding:1px 7px; margin-right:6px; vertical-align:1px; }
   .orig .tag { background:#403a52; color:#d9ccff; }
   .step1 .tag { background:#4a2b2b; color:#ffb4b4; }
   .step2 .tag { background:#1f4034; color:#9df0c9; }
+  .step3 .tag { background:#1f3a4f; color:#9fdcff; }
   .note { font-size:12px; color:#8f98a3; margin-top:6px; }
   a.shot { display:block; }
   img { display:block; width:100%; height:auto; border-radius:4px; border:1px solid #3a414a; }
@@ -32,57 +35,63 @@
 </style>
 </head>
 <body>
-<h1>Vanilla Research Tree — пробная версия: полировка (шаг 2)</h1>
-<p class="lead">Продолжение в ветке <code>feature/era-gradient</code>. В прошлом шаге появился градиент эпох, но внутри панели оставались пустые 20px сверху и слева. Теперь дерево заполняет панель от самой рамки, градиент льётся от верхней кромки, а у каждой эпохи появилась тонкая цветная лента сверху. Снято в RimWorld 1.7.5041 (1280×720, русский язык, Harmony, Stepping Stones, Semi-Random Research и др.).</p>
+<h1>Vanilla Research Tree — пробная версия: полировка эпох (шаг 3)</h1>
+<p class="lead">Продолжение в ветке <code>feature/era-gradient</code>. В третьем шаге стыки эпох стали плавным градиентом, названия эпох подняты выше, а иконки технологий приведены к единому аккуратному виду в ванильной стилистике. Снято в RimWorld 1.7.5041 (1280×720, русский язык, Harmony, Stepping Stones, Semi-Random Research и др.).</p>
 <ul class="changes">
-  <li><b>Нет верхнего и левого отступов.</b> Ванильное сжатие области дерева на 20px заменено: список начинается вплотную к внутренней рамке панели, заливка эпох доходит до левого и верхнего края.</li>
-  <li><b>Градиент от кромки.</b> Мягкое затухание вниз стало чуть выше (70px) и стартует прямо под верхней рамкой, а не с отступом.</li>
-  <li><b>Акцентная лента эпохи.</b> По верху каждой эпохи проходит тонкая 2px линия её цветом; при наведении на заголовок она и градиент становятся ярче.</li>
-  <li><b>Заголовки не спорят с Dev-режимом.</b> Иконка, название, прогресс и счётчик опущены на 14px — они больше не пересекаются с кнопками Edit / X / копирования в правом верхнем углу.</li>
-  <li><b>Больше полезной высоты.</b> Освободившиеся сверху и снизу пиксели отданы дереву: область карточек выросла примерно на 38px по вертикали и заканчивается чуть выше полосы прокрутки.</li>
-  <li><b>Слева оставлено 6px</b> только для рамок выделения/подсветки карточек; фоновые заливки и разделители идут от самого края.</li>
-  <li><b>Проверка:</b> probe пройден — 139 карточек, 7564×525, 172 пути, 7680 прямых пересечений, настройки сохраняются и сбрасываются, новая проверка «Era headers flush and contiguous» подтверждает, что шапки эпох идут вплотную от края до края без разрывов.</li>
+  <li><b>Стыки эпох — плавный градиент.</b> Жёсткая 1px вертикальная линия между эпохами убрана. В промежутке между колонками соседние эпохи перетекают друг в друга на ширине 72px — и в верхней заливке, и в 2px акцентной ленте. При наведении яркость тоже меняется плавно, без ступеньки на стыке.</li>
+  <li><b>Заголовки эпох выше на 8px.</b> Названия, значки, прогресс и счётчики подняты с 14px до 6px от верхней кромки. Зона наведения и клика начинается ниже кнопок Dev-режима (Edit / X / копирование), поэтому они не мешают друг другу.</li>
+  <li><b>Единый вид иконок.</b> У ванильных иконок обрезаются прозрачные поля, и рисунок вписывается в общий бокс 28×28 по центру. Каждая иконка лежит в тёмной скруглённой «ванночке» 34×34 с тонкой рамкой в цвет эпохи; при наведении рамка подсвечивается. Цвета и спрайты остаются ванильными; если иконки нет — книга в цвете эпохи.</li>
+  <li><b>Проверка:</b> probe пройден — 139 карточек, 7564×525, 172 пути, 7680 пересечений, настройки сохраняются и сбрасываются, «Era headers flush and contiguous» подтверждает непрерывность шапок. Диагностика иконок: 139 из 139 текстур прочитаны, 110 обрезаны по прозрачным полям, 0 пропущено. На стыке цвета меняются плавно, без скачка, а ниже 70px шов отсутствует.</li>
 </ul>
 <nav>
   <a href="#evolution">Эволюция главного экрана</a>
+  <a href="#details">Шаг 3 крупным планом</a>
   <a href="#eras">Стык Неолит → Средневековье</a>
   <a href="#industrial">Стык Средневековье → Промышленная</a>
   <a href="#spacer">Стык Промышленная → Космическая</a>
   <a href="#more">Другие вкладки и состояния</a>
 </nav>
 
-<h2 id="evolution">Главный экран: три состояния</h2>
-<div class="three">
+<h2 id="evolution">Главный экран: четыре состояния</h2>
+<div class="four">
   <figure class="orig"><figcaption><span class="tag">Исходно</span> плоская плашка и отступы 20px сверху и слева</figcaption><a class="shot" href="Before-Main.png"><img src="Before-Main.png" alt="Исходный главный экран"></a></figure>
-  <figure class="step1"><figcaption><span class="tag">Шаг 1</span> градиент появился, но отступы сверху и слева остались</figcaption><a class="shot" href="After-Main.png"><img src="After-Main.png" alt="Первый шаг: градиент с отступами"></a></figure>
-  <figure class="step2"><figcaption><span class="tag">Шаг 2</span> без отступов: градиент и лента от верхней кромки, карточки у левой рамки</figcaption><a class="shot" href="Polish-Main.png"><img src="Polish-Main.png" alt="Полировка: главный экран"></a></figure>
+  <figure class="step1"><figcaption><span class="tag">Шаг 1</span> градиент появился, но отступы сверху и слева остались</figcaption><a class="shot" href="After-Main.png"><img src="After-Main.png" alt="Шаг 1: градиент с отступами"></a></figure>
+  <figure class="step2"><figcaption><span class="tag">Шаг 2</span> без отступов: градиент и лента от верхней кромки, шапки под Dev-кнопками</figcaption><a class="shot" href="Polish-Main.png"><img src="Polish-Main.png" alt="Шаг 2: полировка отступов"></a></figure>
+  <figure class="step3"><figcaption><span class="tag">Шаг 3</span> стыки-градиенты, заголовки выше, иконки в единых гнёздах</figcaption><a class="shot" href="Step3-Main.png"><img src="Step3-Main.png" alt="Шаг 3: финальная полировка"></a></figure>
 </div>
 <p class="note">Клик по любому скриншоту открывает полноразмерный PNG.</p>
+
+<h2 id="details">Шаг 3 крупным планом</h2>
+<div class="pair">
+  <figure class="step3"><figcaption><span class="tag">Стык</span> Увеличенный фрагмент: зелёная заливка Неолита плавно переходит в золотистую заливку Средневековья, 2px лента сверху — без шва</figcaption><a class="shot" href="Step3-Seam.png"><img src="Step3-Seam.png" alt="Увеличенный стык эпох с градиентом"></a></figure>
+  <figure class="step3"><figcaption><span class="tag">Шапка</span> Правый верхний угол: кнопки Dev-режима Edit / X / копирование остаются выше, а поднятый счётчик 2 / 11 и прогресс — ниже них</figcaption><a class="shot" href="Step3-Header.png"><img src="Step3-Header.png" alt="Кнопки Dev-режима и поднятая шапка"></a></figure>
+</div>
+<figure class="step3 full"><figcaption><span class="tag">Иконки</span> Увеличенный фрагмент Промышленной эпохи: обрезанные ванильные иконки в одном боксе, тёмные скруглённые «ванночки» и тонкая рамка в цвет эпохи — на тёмных и цветных карточках, в активных и закрытых проектах</figcaption><a class="shot" href="Step3-Icons.png"><img src="Step3-Icons.png" alt="Иконки технологий в единых гнёздах"></a></figure>
 
 <h2 id="eras">Стык эпох: Неолит → Средневековье</h2>
 <div class="pair">
   <figure class="orig"><figcaption><span class="tag">Исходно</span> плоские шапки и пустой промежуток между эпохами</figcaption><a class="shot" href="Before-Eras.png"><img src="Before-Eras.png" alt="Исходно: стык Неолит — Средневековье"></a></figure>
-  <figure class="step2"><figcaption><span class="tag">Шаг 2</span> общая кромка, градиенты смыкаются у разделителя, сверху — цветные ленты эпох</figcaption><a class="shot" href="Polish-Eras.png"><img src="Polish-Eras.png" alt="Полировка: стык Неолит — Средневековье"></a></figure>
+  <figure class="step3"><figcaption><span class="tag">Шаг 3</span> градиентная заливка и лента перетекают между эпохами; заголовки подняты; иконки в единых гнёздах</figcaption><a class="shot" href="Step3-Eras.png"><img src="Step3-Eras.png" alt="Шаг 3: стык Неолит — Средневековье"></a></figure>
 </div>
 
 <h2 id="industrial">Стык эпох: Средневековье → Промышленная</h2>
 <div class="pair">
   <figure class="orig"><figcaption><span class="tag">Исходно</span> разрыв между шапками</figcaption><a class="shot" href="Before-IndustrialBorder.png"><img src="Before-IndustrialBorder.png" alt="Исходно: стык Средневековье — Промышленная"></a></figure>
-  <figure class="step2"><figcaption><span class="tag">Шаг 2</span> без разрыва; заголовки ниже кнопок Dev-режима, прогресс и счётчик читаются</figcaption><a class="shot" href="Polish-IndustrialBorder.png"><img src="Polish-IndustrialBorder.png" alt="Полировка: стык Средневековье — Промышленная"></a></figure>
+  <figure class="step3"><figcaption><span class="tag">Шаг 3</span> золотистая заливка перетекает в бирюзовую; справа видны карточки с иконками в рамках своего цвета</figcaption><a class="shot" href="Step3-IndustrialBorder.png"><img src="Step3-IndustrialBorder.png" alt="Шаг 3: стык Средневековье — Промышленная"></a></figure>
 </div>
 
 <h2 id="spacer">Стык эпох: Промышленная → Космическая</h2>
 <div class="pair">
   <figure class="orig"><figcaption><span class="tag">Исходно</span> разрыв между шапками</figcaption><a class="shot" href="Before-Spacer.png"><img src="Before-Spacer.png" alt="Исходно: стык Промышленная — Космическая"></a></figure>
-  <figure class="step2"><figcaption><span class="tag">Шаг 2</span> без разрыва, полоса прокрутки внизу, дерево использует всю высоту</figcaption><a class="shot" href="Polish-Spacer.png"><img src="Polish-Spacer.png" alt="Полировка: стык Промышленная — Космическая"></a></figure>
+  <figure class="step3"><figcaption><span class="tag">Шаг 3</span> бирюзовая заливка переходит в синюю, полоса прокрутки внизу, дерево использует всю высоту</figcaption><a class="shot" href="Step3-Spacer.png"><img src="Step3-Spacer.png" alt="Шаг 3: стык Промышленная — Космическая"></a></figure>
 </div>
 
 <h2 id="more">Другие вкладки и состояния</h2>
 <div class="four">
-  <figure class="step2"><figcaption><span class="tag">Шаг 2</span> Ультратехнологии: фиолетовая лента и градиент от кромки</figcaption><a class="shot" href="Polish-Ultra.png"><img src="Polish-Ultra.png" alt="Полировка: Ультратехнологии"></a></figure>
-  <figure class="step2"><figcaption><span class="tag">Шаг 2</span> Аномалия: своя палитра и градиент</figcaption><a class="shot" href="Polish-Anomaly.png"><img src="Polish-Anomaly.png" alt="Полировка: Аномалия"></a></figure>
-  <figure class="step2"><figcaption><span class="tag">Шаг 2</span> Выбран проект «Огонь»: подсветка и связи</figcaption><a class="shot" href="Polish-Flow.png"><img src="Polish-Flow.png" alt="Полировка: выбран проект Огонь"></a></figure>
-  <figure class="step2"><figcaption><span class="tag">Шаг 2</span> Нестандартные настройки (цвета, значки и прогресс отключены)</figcaption><a class="shot" href="Polish-Custom.png"><img src="Polish-Custom.png" alt="Полировка: изменённые настройки"></a></figure>
+  <figure class="step3"><figcaption><span class="tag">Шаг 3</span> Космическая → Ультратехнологии: синяя и фиолетовая заливки сливаются градиентом</figcaption><a class="shot" href="Step3-Ultra.png"><img src="Step3-Ultra.png" alt="Шаг 3: Ультратехнологии"></a></figure>
+  <figure class="step3"><figcaption><span class="tag">Шаг 3</span> Аномалия: своя палитра, поднятый заголовок и градиент от кромки (скрытые проекты Аномалии показаны как «(неизвестно)»)</figcaption><a class="shot" href="Step3-Anomaly.png"><img src="Step3-Anomaly.png" alt="Шаг 3: Аномалия"></a></figure>
+  <figure class="step3"><figcaption><span class="tag">Шаг 3</span> Выбран проект «Огонь»: подсветка, связи, подсказка и единые иконки в карточках</figcaption><a class="shot" href="Step3-Flow.png"><img src="Step3-Flow.png" alt="Шаг 3: выбран проект Огонь"></a></figure>
+  <figure class="step3"><figcaption><span class="tag">Шаг 3</span> Нестандартные настройки (цвета, значки и иконки проектов отключены): отступов нет, заголовки подняты</figcaption><a class="shot" href="Step3-Custom.png"><img src="Step3-Custom.png" alt="Шаг 3: изменённые настройки"></a></figure>
 </div>
 </body>
 </html>
