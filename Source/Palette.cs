@@ -67,13 +67,13 @@ internal sealed partial class Page
             var projects = Cards.Where(p=>p.Value.Era == b.Era).Select(pair=>pair.Key).ToArray();
             bands.Add(new Band {Left=b.Left,Right=b.Right,Title=title,Tint=Tint(b.Era),Projects=projects,Badge=Art(key)});
         }
-        // Keep the card geometry intact. Era washes fill the routing gutters
-        // up to the 1px separator so neighbouring eras meet without empty gaps.
+        // Keep the card geometry intact. Era washes run from the pane edge to
+        // the 1px separator so neighbouring eras meet without empty gaps.
         for (int i=0;i<bands.Count;i++)
         {
             var band=bands[i];
-            band.HeaderLeft=i==0 ? band.Left : Graph.Separators[band.Left]+1;
-            band.HeaderRight=i==bands.Count-1 ? band.Right : Graph.Separators[bands[i+1].Left];
+            band.HeaderLeft=i==0 ? 0 : Graph.Separators[band.Left]+1;
+            band.HeaderRight=i==bands.Count-1 ? Graph.Width : Graph.Separators[bands[i+1].Left];
         }
     }
 
@@ -83,9 +83,10 @@ internal sealed partial class Page
         Widgets.DrawBoxSolid(new Rect(x,y,width,height),c);
     }
 
-    // Soft vertical wash for era headers: opaque at the top edge, fading to
-    // transparent above the first row of cards, instead of a hard-edged bar.
-    private const int FadeHeight=58;
+    // Soft vertical wash for era headers: tinted at the very top edge of the
+    // pane and fading above the first row of cards, instead of a hard-edged bar.
+    // Text sits lower so it also clears the dev-mode controls in the corner.
+    private const int FadeHeight=70, HeaderInset=14;
     private const float WashPeak=.27f;
     private static Texture2D wash;
     private static Texture2D Wash()
@@ -212,10 +213,12 @@ internal sealed partial class Page
                 b.Counter=done+" / "+b.Projects.Length;
             }
         }
-        var region=new Rect(start,0,width,FadeHeight);
+        // Keep hit testing below the dev-mode buttons in the pane's top-right corner.
+        var region=new Rect(start,HeaderInset+6,width,FadeHeight-HeaderInset-6);
         bool over=Mouse.IsOver(region);
         bool canJump=Graph.Width>ViewWidth && width>=40;
         DrawWash(b.HeaderLeft,b.HeaderRight-b.HeaderLeft,c,WashPeak*(over && canJump ? 1.55f : 1f));
+        Box(b.HeaderLeft,0,b.HeaderRight-b.HeaderLeft,2,c,over && canJump ? .9f : .5f);
         if (over)
         {
             string tip=canJump ? "VRL_Jump".Translate(b.Title).ToString() : b.Title;
@@ -226,14 +229,14 @@ internal sealed partial class Page
         if (width<40 || (width<94 && !s.badges)) return;
         if (width<94)
         {
-            Paint(b.Badge,new Rect((float)Math.Round(region.center.x)-11,9,22,22),c);
+            Paint(b.Badge,new Rect((float)Math.Round(region.center.x)-11,HeaderInset+9,22,22),c);
             return;
         }
         float inset=width>=240 ? 15 : 10;
         float left=start+inset,right=end-inset;
         if (s.badges)
         {
-            Paint(b.Badge,new Rect((float)Math.Round(left),7,25,25),c);
+            Paint(b.Badge,new Rect((float)Math.Round(left),HeaderInset+7,25,25),c);
             left+=33;
         }
         Text.Font=GameFont.Small;
@@ -245,15 +248,15 @@ internal sealed partial class Page
         {
             GUI.color=Color.Lerp(c,Color.white,.45f);
             Text.Anchor=TextAnchor.MiddleRight;
-            Widgets.Label(new Rect(right-counter,0,counter,39),b.Counter);
+            Widgets.Label(new Rect(right-counter,HeaderInset,counter,39),b.Counter);
             textEnd=right-counter-12;
             GUI.color=Color.white;
             float meter=Math.Min(128,(float)Math.Floor(textEnd-left-labelWidth-20));
             if (meter>=40)
             {
-                Box(textEnd-meter,18,meter,4,c,.18f);
+                Box(textEnd-meter,HeaderInset+18,meter,4,c,.18f);
                 if (b.Done>0)
-                    Box(textEnd-meter,18,Math.Max(1,(float)Math.Round(meter*b.Done/b.Projects.Length)),4,c,.95f);
+                    Box(textEnd-meter,HeaderInset+18,Math.Max(1,(float)Math.Round(meter*b.Done/b.Projects.Length)),4,c,.95f);
                 textEnd-=meter+10;
             }
         }
@@ -261,7 +264,7 @@ internal sealed partial class Page
         Text.Anchor=TextAnchor.MiddleLeft;
         GUI.color=c;
         if (space<labelWidth) Text.Font=GameFont.Tiny;
-        Widgets.Label(new Rect(left,0,space,39),space<labelWidth ? b.Title.Truncate(space) : b.Title);
+        Widgets.Label(new Rect(left,HeaderInset,space,39),space<labelWidth ? b.Title.Truncate(space) : b.Title);
         Text.Font=GameFont.Small;
         GUI.color=Color.white;
     }

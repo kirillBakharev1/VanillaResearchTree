@@ -18,7 +18,7 @@ internal static class ScrollPatch
     {
         var code = instructions.ToList();
         var output = new List<CodeInstruction>();
-        bool resized = false, wheel = false, focus = false;
+        bool resized = false, framed = false, wheel = false, focus = false;
         CodeInstruction address = null;
         foreach (var op in code)
         {
@@ -34,6 +34,16 @@ internal static class ScrollPatch
                 output.Add(CodeInstruction.Call(typeof(ScrollPatch),nameof(Resize)));
                 address = null;
                 resized = true;
+                continue;
+            }
+            // The vanilla window shrinks the list area by 20px on every side.
+            // Replace that contraction so the tree starts at the pane's top-left
+            // corner and only keeps clear of the horizontal scrollbar.
+            if (resized && !framed && op.operand is MethodInfo inset && inset.DeclaringType == typeof(GenUI) &&
+                inset.Name == "ContractedBy" && inset.GetParameters().Length == 2)
+            {
+                output.Add(CodeInstruction.Call(typeof(ScrollPatch),nameof(Frame)));
+                framed = true;
                 continue;
             }
             if (op.operand is MethodInfo m)
@@ -66,20 +76,27 @@ internal static class ScrollPatch
                 output.Add(CodeInstruction.Call(typeof(ScrollPatch),nameof(Divider)));
             }
         }
-        if (!resized || !wheel || !focus) throw new InvalidOperationException("Unknown DrawRightRect structure");
+        if (!resized || !framed || !wheel || !focus) throw new InvalidOperationException("Unknown DrawRightRect structure");
         return output;
+    }
+
+    private static Rect Frame(Rect content, float contraction)
+    {
+        // Full pane width; the 2px difference keeps the bottom edge just above
+        // the original horizontal scrollbar (content.height already reserves 16).
+        return new Rect(0f,0f,content.width,content.height-2f);
     }
 
     private static void Resize(ref Rect content, Window window, Rect outer)
     {
         // Use the *actual* inner height, after tab wrapping and game UI scaling.
-        // Leave room for the original horizontal scrollbar and the two group margins.
-        var page = Pages.Get(window,window.CurTab,(int)content.height - 42);
+        // The horizontal scrollbar is already excluded by the content height.
+        var page = Pages.Get(window,window.CurTab,(int)content.height - 4);
         if (page == null) return;
-        page.ViewWidth = (int)outer.width - 42;
+        page.ViewWidth = (int)outer.width - 2;
         Pages.FocusVisit(window,page);
         page.AnimateScroll(window);
-        content.width = Math.Max(outer.width - 2,page.Graph.Width + 42);
+        content.width = Math.Max(outer.width - 2,page.Graph.Width);
     }
 
     private static float Divider(float original, Window w) => Pages.Get(w,w.CurTab)?.Graph.Divider ?? original;

@@ -35,6 +35,9 @@ internal sealed class Layout
 {
     internal static int Gap => ResearchLayoutMod.Options.gap;
     internal static int Gutter => ResearchLayoutMod.Options.gutter;
+    // A small breathing room for card outlines, markers and the first column;
+    // the era washes themselves are drawn from the very edge of the pane.
+    internal const int SidePad = 6;
     // Reserve room on the new era's side for a short lead-in and a full bend.
     private static int Boundary => Gutter + 80;
     internal readonly Dictionary<int,int> Separators = new(); // first column X -> divider X
@@ -49,6 +52,7 @@ internal sealed class Layout
     {
         if (nodes.Count == 0) return;
         maxHeight = Math.Max(1,availableHeight);
+        Width = SidePad;
         foreach (var era in nodes.Select(n => n.Era).Distinct().OrderBy(x => x)) Assign(nodes,era);
         AddLanes(nodes);
         OrderColumns();
@@ -76,6 +80,7 @@ internal sealed class Layout
             Width += width + Gutter;
         }
         Width -= Gutter;
+        Width += SidePad;
         if (anomalous && Bands.Count == 1) Divider = Bands[0].Era == 0 ? Width + 40 : 0;
     }
 

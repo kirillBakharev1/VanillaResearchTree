@@ -470,16 +470,17 @@ public sealed class LayoutProbe : GameComponent
                 if (draws == 0 || ProjectPatch.Active != null) throw new Exception("Scope error: "+draws);
                 var mainPage=Pages.Get(w,ResearchTabDefOf.Main);
                 Check(mainPage,"Main");
-                int prevRight=0;
+                int prevRight=-1;
                 foreach (var band in (System.Collections.IEnumerable)AccessTools.Field(typeof(VanillaResearchLayout.Page),"bands").GetValue(mainPage))
                 {
                     int left=(int)AccessTools.Field(band.GetType(),"HeaderLeft").GetValue(band);
                     int right=(int)AccessTools.Field(band.GetType(),"HeaderRight").GetValue(band);
                     if (right<=left) throw new Exception("Empty era header");
-                    if (prevRight>0 && left!=prevRight+1) throw new Exception("Gap between era headers: "+prevRight+" -> "+left);
+                    if (prevRight<0 ? left!=0 : left!=prevRight+1) throw new Exception("Gap between era headers: "+prevRight+" -> "+left);
                     prevRight=right;
                 }
-                Log.Message("[LayoutProbe] Era headers contiguous");
+                if (prevRight!=mainPage.Graph.Width) throw new Exception("Era header does not reach the graph edge");
+                Log.Message("[LayoutProbe] Era headers flush and contiguous");
                 Shot("LayoutMain");
             }
             if (frame == 41)
