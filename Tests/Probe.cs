@@ -74,7 +74,7 @@ public sealed class LayoutProbe : GameComponent
             mod.WriteSettings();
             var defaults=LoadedModManager.ReadModSettings<LayoutSettings>(mod.Content.FolderName,mod.GetType().Name);
             if(!defaults.badges || !defaults.projectIcons || !defaults.progress || !defaults.colors || !defaults.smooth || !defaults.styledTabs || !defaults.chain ||
-                !defaults.hover || !defaults.pulses || defaults.gap!=22 || defaults.gutter!=58 || defaults.pulseSpeed!=100 ||
+                !defaults.hover || !defaults.pulses || defaults.gap!=28 || defaults.gutter!=90 || defaults.pulseSpeed!=100 ||
                 defaults.scrollSpeed!=100 || defaults.brightness!=100) throw new Exception("Defaults failed.");
             Log.Message("[LayoutProbe] Restore defaults OK");
         }
@@ -268,7 +268,7 @@ public sealed class LayoutProbe : GameComponent
         int previous=ResearchLayoutMod.Options.gutter;
         for (int seed = 0; seed < 24; seed++)
         {
-            ResearchLayoutMod.Options.gutter=(seed%3) switch {0=>40,1=>58,_=>100};
+            ResearchLayoutMod.Options.gutter=(seed%3) switch {0=>40,1=>90,_=>140};
             var random = new System.Random(seed);
             var nodes = new List<Node>();
             for (int i = 0; i < 180; i++)

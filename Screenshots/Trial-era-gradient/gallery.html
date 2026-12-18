@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vanilla Research Tree — пробная версия: динамические стыки и иконки (шаг 4)</title>
+<title>Vanilla Research Tree — пробная версия: плавные линии и простор между технологиями (шаг 5)</title>
 <style>
   body { background:#1b1d21; color:#e6e8eb; font-family:"Segoe UI", Arial, sans-serif; margin:0; padding:24px 32px 72px; }
   h1 { font-size:23px; margin:0 0 8px; color:#fff; }
@@ -27,6 +27,7 @@
   .step2 .tag { background:#1f4034; color:#9df0c9; }
   .step3 .tag { background:#1f3a4f; color:#9fdcff; }
   .step4 .tag { background:#4a3618; color:#ffd58f; }
+  .step5 .tag { background:#4a2a45; color:#ffb8ee; }
   .note { font-size:12px; color:#8f98a3; margin-top:6px; }
   a.shot { display:block; }
   img { display:block; width:100%; height:auto; border-radius:4px; border:1px solid #3a414a; }
@@ -34,19 +35,21 @@
 </style>
 </head>
 <body>
-<h1>Vanilla Research Tree — пробная версия: динамические стыки и иконки (шаг 4)</h1>
-<p class="lead">Продолжение в ветке <code>feature/era-gradient</code>. В четвёртом шаге стыки эпох перестали быть фиксированными: ширина цветового перехода теперь зависит от количества технологий и ширины самих эпох. Рамки иконок тоже стали динамическими — скруглённая «ванночка» подстраивается под форму каждого ванильного спрайта. Снято в RimWorld 1.7.5041 (1280×720, русский язык, Harmony, Stepping Stones, Semi-Random Research и др.).</p>
+<h1>Vanilla Research Tree — пробная версия: плавные линии и простор между технологиями (шаг 5)</h1>
+<p class="lead">Продолжение в ветке <code>feature/era-gradient</code> (в <code>main</code> пока не сливаем). В пятом шаге между карточками и колонками стало больше воздуха, а связи между технологиями получили широкий плавный изгиб. Всё из шага 4 — динамические стыки эпох и рамки иконок по форме спрайта — сохранено. Снято в RimWorld 1.7.5041 (1280×720, русский язык, Harmony, Stepping Stones, Semi-Random Research и др.).</p>
 <ul class="changes">
-  <li><b>Стыки эпох — свой переход для каждой пары.</b> Ширина кроссфейда считается для каждого стыка отдельно: по меньшему числу технологий из двух соседних эпох и по ширине эпох, от 43 до 300px в каждую сторону (86–600px всего), но не больше 24% ширины более узкой эпохи. У каждой эпохи остаётся плотное цветное ядро, а соседние переходы не могут пересечься. В тесте: Неолит→Средневековье ~307px, Средневековье→Промышленная ~307px, Промышленная→Космическая ~425px, Космическая→Ультратехнологии ~317px (вместо прежних фиксированных 72px).</li>
-  <li><b>Плавно на всём протяжении.</b> Горизонтальный переход сглажен кривой smoothstep — на обоих краях градиента наклон нулевой, поэтому у перехода нет читаемой «ступеньки». Текстуры перехода 256px по ширине; совпадающие границы ядра и градиента привязаны к целым пикселям, так что между ними не остаётся 1px-щелей. Верхняя 2px лента и заливка используют один и тот же переход, подсветка при наведении тоже перетекает между эпохами.</li>
-  <li><b>Рамка иконки по форме спрайта.</b> Прозрачные поля обрезаются, по видимым пикселям считается соотношение сторон (ограничено 0.55–1.9). Скруглённая «ванночка» получает размер по этому соотношению: квадратные спрайты — 34×34, широкие — до 34×18, узкие — от 19 до 34px в ширину при высоте 34px. Рамка выпекается в реальном размере (радиус 4.5–5px, сглаженные края) и больше не растягивается из квадрата. Сам спрайт, как и раньше, вписывается длинной стороной в 28px с отступом 3px по центру; рамка — в цвет эпохи, при наведении ярче; если иконки нет — книга в цвете эпохи.</li>
-  <li><b>Проверка:</b> probe пройден — <code>Main 139 cards, 7564×525</code>, 172 пути, 7680 пересечений, <code>Era headers flush and contiguous</code>, настройки сохраняются и сбрасываются, поиск работает, <code>Done.</code> Ошибок и исключений в логе нет. Диагностика иконок: <code>total=139 readable=139 trimmed=110 missing=0</code>. По пикселям на стыках: изменение цвета плавное (внутри градиента шаг ≤2/255 на пиксель), колонок фона внутри зоны перехода нет.</li>
+  <li><b>Простор между технологиями.</b> Зазор между карточками в колонке по умолчанию увеличен с 22 до 28 ед., между колонками — с 58 до 90 ед. (диапазоны ползунков расширены до 16–48 и 40–140). Карточки больше не сжаты в плотную стопку, а между колонками достаточно места для изгиба связей. Дополнительный отступ между эпохами вырос со 138 до 170 ед.</li>
+  <li><b>Плавный изгиб связей.</b> Кривая Безье между колонками стала шире: контрольные точки остаются внутри середины промежутка (0.44–0.5 ширины, а не до 0.56 с пересечением), поэтому S-образный поворот ровный, без почти вертикального «колена» у края карточки. Кривая сэмплируется плотнее (до 36 сегментов вместо 26), чтобы на больших масштабах интерфейса не было заметно гранёности.</li>
+  <li><b>Проверка шага 5:</b> probe пройден — <code>Main 139 cards, 8698×525</code>, <code>min gap 28</code>, 172 пути, 7680 пересечений, <code>Era headers flush and contiguous</code>, настройки сохраняются и сбрасываются, поиск работает, <code>Done.</code> Ошибок и исключений в логе нет. Диагностика иконок: <code>total=139 readable=139 trimmed=110 missing=0</code>. Граф стал шире (8698 против 7564 в шаге 4) именно из-за увеличенных зазоров; вертикальная высота та же — 525.</li>
+  <li><b>Сохранено из шага 4 — стыки эпох.</b> Ширина кроссфейда считается для каждого стыка отдельно: по меньшему числу технологий из соседних эпох и ширине эпох, от 43 до 300px в каждую сторону (86–600px всего), но не больше 24% ширины более узкой эпохи. Переход сглажен smoothstep, привязан к целым пикселям и одинаков для заливки, верхней 2px ленты и подсветки.</li>
+  <li><b>Сохранено из шага 4 — иконки.</b> Прозрачные поля спрайтов обрезаются, рамка-«ванночка» печётся в реальном размере по соотношению сторон видимых пикселей (0.55–1.9): квадратные — 34×34, широкие — до 34×18, узкие — от 19×34. Сам спрайт вписывается длинной стороной в 28px с отступом 3px; рамка в цвет эпохи, при наведении ярче.</li>
 </ul>
 <nav>
+  <a href="#spacing">Шаг 5: линии и интервалы</a>
   <a href="#evolution">Эволюция главного экрана</a>
-  <a href="#seams">Стыки: было → стало</a>
+  <a href="#seams">Стыки: шаг 3 → шаг 4</a>
   <a href="#details">Стыки крупным планом</a>
-  <a href="#icons">Иконки: было → стало</a>
+  <a href="#icons">Иконки: шаг 3 → шаг 4</a>
   <a href="#more">Другие вкладки и состояния</a>
 </nav>
 
@@ -56,8 +59,32 @@
   <figure class="step1"><figcaption><span class="tag">Шаг 1</span> градиент появился, но отступы сверху и слева остались</figcaption><a class="shot" href="After-Main.png"><img src="After-Main.png" alt="Шаг 1: градиент с отступами"></a></figure>
   <figure class="step2"><figcaption><span class="tag">Шаг 2</span> без отступов: градиент и лента от верхней кромки, шапки под Dev-кнопками</figcaption><a class="shot" href="Polish-Main.png"><img src="Polish-Main.png" alt="Шаг 2: полировка отступов"></a></figure>
   <figure class="step4"><figcaption><span class="tag">Шаг 4</span> динамические стыки эпох и рамки иконок по форме каждого спрайта</figcaption><a class="shot" href="Step4-Main.png"><img src="Step4-Main.png" alt="Шаг 4: динамические стыки и иконки"></a></figure>
+  <figure class="step5"><figcaption><span class="tag">Шаг 5</span> больше воздуха между карточками и колонками, плавные широкие изгибы связей</figcaption><a class="shot" href="Step5-Main.png"><img src="Step5-Main.png" alt="Шаг 5: плавные линии и просторные интервалы"></a></figure>
 </div>
 <p class="note">Клик по любому скриншоту открывает полноразмерный PNG.</p>
+
+<h2 id="spacing">Шаг 5: линии и расстояние между технологиями</h2>
+<p class="lead">Карточки в колонках больше не прижаты друг к другу (зазор 22 → 28), а промежуток между колонками вырос с 58 до 90 ед. В нём кривые успевают плавно развернуться, поэтому даже плотные пучки связей у границ эпох выглядят спокойнее и не сливаются в вертикальную «стену».</p>
+<div class="pair">
+  <figure class="step4"><figcaption><span class="tag">Шаг 4</span> Зазоры 22 / 58: карточки и связи сжаты, колонки стоят близко</figcaption><a class="shot" href="Step4-Main.png"><img src="Step4-Main.png" alt="Шаг 4: главный экран с зазорами 22 и 58"></a></figure>
+  <figure class="step5"><figcaption><span class="tag">Шаг 5</span> Зазоры 28 / 90: карточки дышат, линии расходятся шире и плавнее</figcaption><a class="shot" href="Step5-Main.png"><img src="Step5-Main.png" alt="Шаг 5: главный экран с зазорами 28 и 90"></a></figure>
+</div>
+<div class="pair">
+  <figure class="step4"><figcaption><span class="tag">Шаг 4</span> Увеличено: веер связей от «Организации труда» в 58px-промежутке — почти вертикальные линии у края</figcaption><a class="shot" href="Step5-ZoomLinesOld.png"><img src="Step5-ZoomLinesOld.png" alt="Шаг 4 крупно: веер связей в узком промежутке"></a></figure>
+  <figure class="step5"><figcaption><span class="tag">Шаг 5</span> Увеличено: тот же узел в 90px-промежутке — широкие плавные S-изгибы и больше воздуха между строками</figcaption><a class="shot" href="Step5-ZoomLinesNew.png"><img src="Step5-ZoomLinesNew.png" alt="Шаг 5 крупно: тот же узел в широком промежутке"></a></figure>
+</div>
+<div class="pair">
+  <figure class="step4"><figcaption><span class="tag">Шаг 4</span> Увеличено: плотный пучок связей у границы Промышленной и Космической эпох</figcaption><a class="shot" href="Step5-ZoomSpacerOld.png"><img src="Step5-ZoomSpacerOld.png" alt="Шаг 4 крупно: плотный пучок связей у границы эпох"></a></figure>
+  <figure class="step5"><figcaption><span class="tag">Шаг 5</span> Увеличено: пучок разведён по большей ширине, карточки не прижаты друг к другу</figcaption><a class="shot" href="Step5-ZoomSpacerNew.png"><img src="Step5-ZoomSpacerNew.png" alt="Шаг 5 крупно: разведённый пучок связей"></a></figure>
+</div>
+<div class="pair">
+  <figure class="step4"><figcaption><span class="tag">Шаг 4</span> Средневековье → Промышленная: 22 / 58, линии жмутся к краям карточек</figcaption><a class="shot" href="Step4-IndustrialBorder.png"><img src="Step4-IndustrialBorder.png" alt="Шаг 4: граница Средневековья и Промышленной эпохи"></a></figure>
+  <figure class="step5"><figcaption><span class="tag">Шаг 5</span> Средневековье → Промышленная: 28 / 90, те же связи идут мягче и свободнее</figcaption><a class="shot" href="Step5-IndustrialBorder.png"><img src="Step5-IndustrialBorder.png" alt="Шаг 5: граница Средневековья и Промышленной эпохи"></a></figure>
+</div>
+<div class="pair">
+  <figure class="step5"><figcaption><span class="tag">Шаг 5</span> Промышленная эпоха: плавные веера связей и ровные интервалы между карточками</figcaption><a class="shot" href="Step5-Industry.png"><img src="Step5-Industry.png" alt="Шаг 5: Промышленная эпоха"></a></figure>
+  <figure class="step5"><figcaption><span class="tag">Шаг 5</span> Настройки по умолчанию: 28 по вертикали и 90 по горизонтали; ползунки позволяют выбрать до 48 и 140</figcaption><a class="shot" href="Step5-Settings.png"><img src="Step5-Settings.png" alt="Шаг 5: настройки по умолчанию"></a></figure>
+</div>
 
 <h2 id="seams">Стыки эпох: было (шаг 3) → стало (шаг 4)</h2>
 <div class="pair">
@@ -93,10 +120,10 @@
 
 <h2 id="more">Другие вкладки и состояния</h2>
 <div class="four">
-  <figure class="step4"><figcaption><span class="tag">Шаг 4</span> Космическая → Ультратехнологии: ~317px перехода, поднятые заголовки и рамки иконок по форме</figcaption><a class="shot" href="Step4-Ultra.png"><img src="Step4-Ultra.png" alt="Шаг 4: Ультратехнологии"></a></figure>
-  <figure class="step4"><figcaption><span class="tag">Шаг 4</span> Аномалия: своя палитра и градиент; скрытые проекты показаны как «(неизвестно)»</figcaption><a class="shot" href="Step4-Anomaly.png"><img src="Step4-Anomaly.png" alt="Шаг 4: Аномалия"></a></figure>
-  <figure class="step4"><figcaption><span class="tag">Шаг 4</span> Выбран проект «Огонь»: подсветка, связи, подсказка и динамические рамки иконок</figcaption><a class="shot" href="Step4-Flow.png"><img src="Step4-Flow.png" alt="Шаг 4: выбран проект Огонь"></a></figure>
-  <figure class="step4"><figcaption><span class="tag">Шаг 4</span> Нестандартные настройки (цвета, значки и иконки проектов отключены): отступов нет, заголовки подняты</figcaption><a class="shot" href="Step4-Custom.png"><img src="Step4-Custom.png" alt="Шаг 4: изменённые настройки"></a></figure>
+  <figure class="step5"><figcaption><span class="tag">Шаг 5</span> Космическая → Ультратехнологии: динамический стык, просторные колонки и плавные связи</figcaption><a class="shot" href="Step5-Ultra.png"><img src="Step5-Ultra.png" alt="Шаг 5: Ультратехнологии"></a></figure>
+  <figure class="step5"><figcaption><span class="tag">Шаг 5</span> Аномалия: своя палитра и градиент; скрытые проекты показаны как «(неизвестно)»</figcaption><a class="shot" href="Step5-Anomaly.png"><img src="Step5-Anomaly.png" alt="Шаг 5: Аномалия"></a></figure>
+  <figure class="step5"><figcaption><span class="tag">Шаг 5</span> Выбран проект «Огонь»: подсветка, связи, подсказка и динамические рамки иконок</figcaption><a class="shot" href="Step5-Flow.png"><img src="Step5-Flow.png" alt="Шаг 5: выбран проект Огонь"></a></figure>
+  <figure class="step5"><figcaption><span class="tag">Шаг 5</span> Нестандартные настройки (36 / 80, цвета и иконки проектов отключены): отступов нет, заголовки подняты</figcaption><a class="shot" href="Step5-Custom.png"><img src="Step5-Custom.png" alt="Шаг 5: изменённые настройки"></a></figure>
 </div>
 </body>
 </html>

@@ -14,7 +14,7 @@ public sealed class LayoutSettings : ModSettings
     internal void Reset()
     {
         badges=colors=progress=projectIcons=hover=pulses=smooth=styledTabs=chain=true;
-        gap=22; gutter=58;
+        gap=28; gutter=90;
         brightness=pulseSpeed=scrollSpeed=100;
     }
 
@@ -30,13 +30,13 @@ public sealed class LayoutSettings : ModSettings
         Scribe_Values.Look(ref smooth,"smoothNavigation",true);
         Scribe_Values.Look(ref styledTabs,"styledTabs",true);
         Scribe_Values.Look(ref chain,"requirementChain",true);
-        Scribe_Values.Look(ref gap,"rowGap",22);
-        Scribe_Values.Look(ref gutter,"columnGap",58);
+        Scribe_Values.Look(ref gap,"rowGap",28);
+        Scribe_Values.Look(ref gutter,"columnGap",90);
         Scribe_Values.Look(ref brightness,"linkBrightness",100);
         Scribe_Values.Look(ref pulseSpeed,"pulseSpeed",100);
         Scribe_Values.Look(ref scrollSpeed,"scrollSpeed",100);
-        gap=Math.Clamp(gap,16,42);
-        gutter=Math.Clamp(gutter,40,100);
+        gap=Math.Clamp(gap,16,48);
+        gutter=Math.Clamp(gutter,40,140);
         brightness=Math.Clamp(brightness,30,200);
         pulseSpeed=Math.Clamp(pulseSpeed,40,200);
         scrollSpeed=Math.Clamp(scrollSpeed,40,240);
@@ -111,8 +111,8 @@ public sealed partial class ResearchLayoutMod
             Slider(right,254,col,"Brightness",ref s.brightness,30,200,10,true);
 
             Section(0,317,col,"Layout");
-            Slider(0,355,col,"Gap",ref s.gap,16,42,2,false);
-            Slider(0,412,col,"Gutter",ref s.gutter,40,100,2,false);
+            Slider(0,355,col,"Gap",ref s.gap,16,48,2,false);
+            Slider(0,412,col,"Gutter",ref s.gutter,40,140,2,false);
 
             Section(right,317,col,"Navigation");
             Toggle(right,353,col,"Smooth",ref s.smooth);
