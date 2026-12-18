@@ -68,13 +68,34 @@ internal sealed partial class Page
             bands.Add(new Band {Left=b.Left,Right=b.Right,Title=title,Tint=Tint(b.Era),Projects=projects,Badge=Art(key)});
         }
         // Keep the card geometry intact. Era washes run from the pane edge
-        // across the gap to the next era; headers stay contiguous.
+        // across the gap to the next era; headers stay contiguous. The seam
+        // cross-fade grows with both adjacent eras (more technologies and
+        // columns give more room for the colour to turn over) yet never eats
+        // more than 24% of either era's span, so a narrow era still keeps a
+        // solid core and neighbouring blends can never collide.
         for (int i=0;i<bands.Count;i++)
         {
             var band=bands[i];
             band.HeaderLeft=i==0 ? 0 : Graph.Separators[band.Left]+1;
             band.HeaderRight=i==bands.Count-1 ? Graph.Width : Graph.Separators[bands[i+1].Left];
         }
+        seamHalf.Clear();
+        for (int i=0;i+1<bands.Count;i++) seamHalf.Add(SeamHalf(bands[i],bands[i+1]));
+    }
+
+    // The colour cross-fade around a seam is earned by the eras that meet
+    // there: eras with more technologies (more columns, wider spans) turn the
+    // wash over gradually instead of switching at one fixed line. Both sides
+    // keep a solid tinted core and the fade stays under a quarter of the
+    // narrower era, so neighbouring blends can never collide.
+    private static float SeamHalf(Band a,Band b)
+    {
+        float span=Mathf.Min(a.Right-a.Left,b.Right-b.Left);
+        if (span<=0) return MinBlendHalf;
+        float tech=Mathf.Min(a.Projects.Length,b.Projects.Length);
+        float byTech=Mathf.Lerp(44f,MaxBlendHalf,Mathf.Sqrt(Mathf.Clamp01(tech/60f)));
+        float bySpan=span*.24f;
+        return Mathf.Clamp(Mathf.Min(byTech,bySpan),MinBlendHalf,MaxBlendHalf);
     }
 
     private static void Box(float x,float y,float width,float height,Color c,float alpha)
@@ -88,10 +109,13 @@ internal sealed partial class Page
     // Text sits lower so it also clears the dev-mode controls in the corner.
     private const int FadeHeight=70, HeaderInset=6, HeaderHitTop=18, HeaderHeight=39;
     private const float WashPeak=.27f;
-    // Room between era card columns lets neighbouring washes cross-fade.
-    private const int BlendHalf=36;
     private static Texture2D wash;
     private static readonly Dictionary<(long,int),Texture2D> washBlends=new(), railBlends=new();
+    // Width of the colour cross-fade on each side of an era seam. The minimum
+    // covers the column gutter; wider, tech-heavy eras stretch the fade so a
+    // large tree dissolves gradually instead of snapping at one line.
+    private const float MinBlendHalf=43f, MaxBlendHalf=300f;
+    private readonly List<float> seamHalf=new();
     private static Texture2D Wash()
     {
         if (wash != null) return wash;
@@ -145,24 +169,27 @@ internal sealed partial class Page
     {
         var key=(PairKey(a,b),PeakKey(peakLeft,peakRight));
         if (washBlends.TryGetValue(key,out var texture)) return texture;
-        const int size=64;
+        const int width=256, height=64;
         Color32 ca=a,cb=b;
-        var pixels=new Color32[size*size];
-        for (int y=0;y<size;y++)
+        var pixels=new Color32[width*height];
+        for (int y=0;y<height;y++)
         {
-            float profile=(float)Math.Pow(y/(float)(size-1),1.85f);
-            for (int x=0;x<size;x++)
+            float profile=(float)Math.Pow(y/(float)(height-1),1.85f);
+            for (int x=0;x<width;x++)
             {
-                float t=x/(float)(size-1);
+                float t=x/(float)(width-1);
+                // Smoothstep eases both ends of the fade so its edges never
+                // read as a second, softer seam inside the tinted core.
+                t=t*t*(3f-2f*t);
                 float alpha=profile*(peakLeft+(peakRight-peakLeft)*t);
-                pixels[y*size+x]=new Color32(
+                pixels[y*width+x]=new Color32(
                     (byte)Math.Round(ca.r+(cb.r-ca.r)*t),
                     (byte)Math.Round(ca.g+(cb.g-ca.g)*t),
                     (byte)Math.Round(ca.b+(cb.b-ca.b)*t),
                     (byte)Math.Round(Mathf.Clamp01(alpha)*255f));
             }
         }
-        texture=MakeTexture("VRL_EraWashBlend",size,size,pixels);
+        texture=MakeTexture("VRL_EraWashBlend",width,height,pixels);
         washBlends[key]=texture;
         return texture;
     }
@@ -171,19 +198,20 @@ internal sealed partial class Page
     {
         var key=(PairKey(a,b),PeakKey(alphaLeft,alphaRight));
         if (railBlends.TryGetValue(key,out var texture)) return texture;
-        const int size=64;
+        const int width=256;
         Color32 ca=a,cb=b;
-        var pixels=new Color32[size];
-        for (int x=0;x<size;x++)
+        var pixels=new Color32[width];
+        for (int x=0;x<width;x++)
         {
-            float t=x/(float)(size-1);
+            float t=x/(float)(width-1);
+            t=t*t*(3f-2f*t);
             pixels[x]=new Color32(
                 (byte)Math.Round(ca.r+(cb.r-ca.r)*t),
                 (byte)Math.Round(ca.g+(cb.g-ca.g)*t),
                 (byte)Math.Round(ca.b+(cb.b-ca.b)*t),
                 (byte)Math.Round(Mathf.Clamp01(alphaLeft+(alphaRight-alphaLeft)*t)*255f));
         }
-        texture=MakeTexture("VRL_EraRailBlend",size,1,pixels);
+        texture=MakeTexture("VRL_EraRailBlend",width,1,pixels);
         railBlends[key]=texture;
         return texture;
     }
@@ -305,8 +333,10 @@ internal sealed partial class Page
                 {
                     if (!visible[i]) continue;
                     var b=bands[i];
-                    float coreLeft=i==0 ? 0 : b.HeaderLeft-1+BlendHalf;
-                    float coreRight=i==count-1 ? Graph.Width : b.HeaderRight-BlendHalf;
+                    // Snap shared edges to whole pixels so a seam never leaves
+                    // a one-pixel unpainted column between blend and core.
+                    float coreLeft=i==0 ? 0 : Mathf.Round(b.HeaderLeft-1+seamHalf[i-1]);
+                    float coreRight=i==count-1 ? Graph.Width : Mathf.Round(b.HeaderRight-seamHalf[i]);
                     if (coreRight<=coreLeft) continue;
                     float width=coreRight-coreLeft;
                     DrawWash(coreLeft,width,b.Tint,peaks[i]);
@@ -315,11 +345,13 @@ internal sealed partial class Page
                 for (int i=0;i+1<count;i++)
                 {
                     float seam=bands[i].HeaderRight; // == bands[i+1].HeaderLeft - 1
-                    if (seam+BlendHalf<scroll || seam-BlendHalf>scroll+ViewWidth) continue;
-                    float width=BlendHalf*2;
-                    DrawWashBlend(seam-BlendHalf,width,bands[i].Tint,bands[i+1].Tint,
+                    float left=Mathf.Round(seam-seamHalf[i]);
+                    float right=Mathf.Round(seam+seamHalf[i]);
+                    if (right<=left || right<scroll || left>scroll+ViewWidth) continue;
+                    float width=right-left;
+                    DrawWashBlend(left,width,bands[i].Tint,bands[i+1].Tint,
                         peaks[i],peaks[i+1]);
-                    DrawRailBlend(seam-BlendHalf,width,bands[i].Tint,bands[i+1].Tint,
+                    DrawRailBlend(left,width,bands[i].Tint,bands[i+1].Tint,
                         rails[i],rails[i+1]);
                 }
             }
@@ -440,19 +472,20 @@ internal sealed partial class Page
                 float x = n.X + n.Width - 43;
                 float cy = y + n.Height * .5f;
                 // The icon column reads as a recessed vanilla-style tile: a tinted
-                // strip, then a dark rounded well with an era-tinted rim.
+                // strip, a vertical rule, and a rounded well shaped like the icon
+                // it holds so wide and tall sprites do not swim in empty frames.
                 Box(x,y+1,42,n.Height-2,c,p == Hover ? .16f : .065f);
                 Box(x,y+7,1,n.Height-14,c,.18f);
-                var well = new Rect(x+4,Mathf.Round(cy-17f),34,34);
-                DrawWell(well,c,p==Hover);
                 if (!Icons.TryGetValue(p,out var icon))
                     Icons[p]=icon=Resolve(p);
                 Texture2D texture = icon as Texture2D ?? (icon as BuildableDef)?.uiIcon;
-                if (texture != null)
+                bool usable = texture != null && texture != BaseContent.BadTex;
+                var well = WellRect(usable ? texture : null,x+21f,cy);
+                DrawWell(well,c,p==Hover);
+                if (usable)
                 {
                     try
                     {
-                        if (texture == BaseContent.BadTex) throw new InvalidOperationException("Missing icon texture");
                         DrawIcon(texture,well.ContractedBy(3));
                         continue;
                     }
@@ -463,36 +496,37 @@ internal sealed partial class Page
                     }
                 }
                 GUI.color=c;
-                Widgets.DrawTextureFitted(well.ContractedBy(7),TexButton.IconBook,1f);
+                float pad=Mathf.Min(7f,Mathf.Min(well.width,well.height)*.22f);
+                Widgets.DrawTextureFitted(well.ContractedBy(pad),TexButton.IconBook,1f);
                 GUI.color=Color.white;
             }
         }
         finally { GUI.color=old; }
     }
 
-    // Rounded dark tile behind every icon keeps differently shaped vanilla
-    // sprites in one visual rhythm. Textures are generated once at runtime.
-    private static Texture2D wellFill, wellRim;
-    private static Texture2D WellTile(bool rim)
+    // Rounded dark tiles behind the icons keep differently shaped vanilla
+    // sprites in one visual rhythm. Each tile is baked at its real pixel size
+    // (the well follows the trimmed sprite's aspect) and cached by shape.
+    private static readonly Dictionary<(int,int,bool),Texture2D> wellTiles=new();
+    private const float WellSize=34f, WellMinSide=18f, WellAspectMin=.55f, WellAspectMax=1.9f;
+    private static Texture2D WellTile(int width,int height,bool rim)
     {
-        var cached = rim ? wellRim : wellFill;
-        if (cached != null) return cached;
-        const int size=34;
-        const float radius=4f;
-        float half=(size-1)*.5f;
-        var pixels=new Color32[size*size];
-        for (int y=0;y<size;y++)
-        for (int x=0;x<size;x++)
+        if (wellTiles.TryGetValue((width,height,rim),out var cached)) return cached;
+        float radius=Mathf.Min(5f,Mathf.Min(width,height)*.25f);
+        var pixels=new Color32[width*height];
+        for (int y=0;y<height;y++)
+        for (int x=0;x<width;x++)
         {
-            float dx=Math.Abs(x-half)-(half-radius), dy=Math.Abs(y-half)-(half-radius);
+            float dx=Math.Abs(x+.5f-width*.5f)-(width*.5f-radius);
+            float dy=Math.Abs(y+.5f-height*.5f)-(height*.5f-radius);
             float outside=(float)Math.Sqrt(Math.Max(dx,0)*Math.Max(dx,0)+Math.Max(dy,0)*Math.Max(dy,0));
             float dist=outside+Math.Min(Math.Max(dx,dy),0)-radius;
             float cover=Mathf.Clamp01(.5f-dist);
             float inner=Mathf.Clamp01(.5f-(dist+1f));
             float alpha=rim ? Math.Max(0f,cover-inner) : cover;
-            pixels[y*size+x]=new Color32(255,255,255,(byte)Math.Round(alpha*255f));
+            pixels[y*width+x]=new Color32(255,255,255,(byte)Math.Round(alpha*255f));
         }
-        var texture=new Texture2D(size,size,TextureFormat.RGBA32,false)
+        var texture=new Texture2D(width,height,TextureFormat.RGBA32,false)
         {
             name=rim ? "VRL_WellRim" : "VRL_WellFill",
             filterMode=FilterMode.Bilinear,
@@ -501,18 +535,53 @@ internal sealed partial class Page
         };
         texture.SetPixels32(pixels);
         texture.Apply(false,true);
-        if (rim) wellRim=texture; else wellFill=texture;
+        wellTiles[(width,height,rim)]=texture;
         return texture;
+    }
+
+    // Aspect of the visible sprite pixels, clamped so an accidental one-pixel
+    // line can never collapse the well into a sliver.
+    internal static float IconAspect(Texture2D tex)
+    {
+        if (tex==null) return 1f;
+        try
+        {
+            var uv=IconBounds(tex);
+            float w=uv.width*tex.width,h=uv.height*tex.height;
+            if (w<=0f || h<=0f) return 1f;
+            return Mathf.Clamp(w/h,WellAspectMin,WellAspectMax);
+        }
+        catch (Exception) { return 1f; }
+    }
+
+    // A square well for square sprites, a wide one for wide sprites and a
+    // narrow one for tall sprites, always centred in the 42px icon strip.
+    private static Rect WellRect(Texture2D tex,float cx,float cy)
+    {
+        float aspect=IconAspect(tex);
+        float w,h;
+        if (aspect>=1f)
+        {
+            w=WellSize;
+            h=Mathf.Clamp(Mathf.Round(WellSize/aspect),WellMinSide,WellSize);
+        }
+        else
+        {
+            h=WellSize;
+            w=Mathf.Clamp(Mathf.Round(WellSize*aspect),WellMinSide,WellSize);
+        }
+        return new Rect(Mathf.Round(cx-w*.5f),Mathf.Round(cy-h*.5f),w,h);
     }
 
     private static void DrawWell(Rect rect,Color tint,bool hover)
     {
         if (Event.current.type!=EventType.Repaint) return;
         var old=GUI.color;
+        int w=Mathf.Max(1,Mathf.RoundToInt(rect.width)),h=Mathf.Max(1,Mathf.RoundToInt(rect.height));
         GUI.color=new Color(.02f,.03f,.04f,.34f);
-        GUI.DrawTexture(rect,WellTile(false),ScaleMode.StretchToFill,true);
+        GUI.DrawTexture(rect,WellTile(w,h,false),ScaleMode.StretchToFill,true);
         GUI.color=new Color(tint.r,tint.g,tint.b,hover ? .58f : .32f);
-        GUI.DrawTexture(rect,WellTile(true),ScaleMode.StretchToFill,true);
+        GUI.DrawTexture(rect,WellTile(w,h,true),ScaleMode.StretchToFill,true);
         GUI.color=old;
     }
 

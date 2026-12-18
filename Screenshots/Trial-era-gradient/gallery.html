@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vanilla Research Tree — пробная версия: полировка эпох (шаг 3)</title>
+<title>Vanilla Research Tree — пробная версия: динамические стыки и иконки (шаг 4)</title>
 <style>
   body { background:#1b1d21; color:#e6e8eb; font-family:"Segoe UI", Arial, sans-serif; margin:0; padding:24px 32px 72px; }
   h1 { font-size:23px; margin:0 0 8px; color:#fff; }
@@ -15,83 +15,88 @@
   nav { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 24px; }
   nav a { color:#9fd8ff; background:#262a30; border:1px solid #343a42; border-radius:6px; padding:4px 10px; font-size:13px; text-decoration:none; }
   nav a:hover { background:#30363e; }
-  .three { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:0 0 28px; }
   .pair { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:0 0 28px; }
   .four { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:0 0 28px; }
   figure { margin:0; background:#23272c; border:1px solid #343a42; border-radius:8px; padding:12px; }
-  figure.full { margin:0 0 28px; }
-  figure.full img { max-width:820px; }
-  figcaption { font-size:14px; color:#cfd4da; margin:0 0 10px; line-height:1.4; }
+  figure.wide { margin:0 0 28px; }
+  figcaption { font-size:14px; color:#cfd4da; margin:0 0 10px; line-height:1.45; }
   figcaption b { color:#fff; }
   .tag { display:inline-block; font-size:11.5px; border-radius:4px; padding:1px 7px; margin-right:6px; vertical-align:1px; }
   .orig .tag { background:#403a52; color:#d9ccff; }
   .step1 .tag { background:#4a2b2b; color:#ffb4b4; }
   .step2 .tag { background:#1f4034; color:#9df0c9; }
   .step3 .tag { background:#1f3a4f; color:#9fdcff; }
+  .step4 .tag { background:#4a3618; color:#ffd58f; }
   .note { font-size:12px; color:#8f98a3; margin-top:6px; }
   a.shot { display:block; }
   img { display:block; width:100%; height:auto; border-radius:4px; border:1px solid #3a414a; }
-  @media (max-width:1000px) { .three, .pair, .four { grid-template-columns:1fr; } }
+  @media (max-width:1000px) { .pair, .four { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
-<h1>Vanilla Research Tree — пробная версия: полировка эпох (шаг 3)</h1>
-<p class="lead">Продолжение в ветке <code>feature/era-gradient</code>. В третьем шаге стыки эпох стали плавным градиентом, названия эпох подняты выше, а иконки технологий приведены к единому аккуратному виду в ванильной стилистике. Снято в RimWorld 1.7.5041 (1280×720, русский язык, Harmony, Stepping Stones, Semi-Random Research и др.).</p>
+<h1>Vanilla Research Tree — пробная версия: динамические стыки и иконки (шаг 4)</h1>
+<p class="lead">Продолжение в ветке <code>feature/era-gradient</code>. В четвёртом шаге стыки эпох перестали быть фиксированными: ширина цветового перехода теперь зависит от количества технологий и ширины самих эпох. Рамки иконок тоже стали динамическими — скруглённая «ванночка» подстраивается под форму каждого ванильного спрайта. Снято в RimWorld 1.7.5041 (1280×720, русский язык, Harmony, Stepping Stones, Semi-Random Research и др.).</p>
 <ul class="changes">
-  <li><b>Стыки эпох — плавный градиент.</b> Жёсткая 1px вертикальная линия между эпохами убрана. В промежутке между колонками соседние эпохи перетекают друг в друга на ширине 72px — и в верхней заливке, и в 2px акцентной ленте. При наведении яркость тоже меняется плавно, без ступеньки на стыке.</li>
-  <li><b>Заголовки эпох выше на 8px.</b> Названия, значки, прогресс и счётчики подняты с 14px до 6px от верхней кромки. Зона наведения и клика начинается ниже кнопок Dev-режима (Edit / X / копирование), поэтому они не мешают друг другу.</li>
-  <li><b>Единый вид иконок.</b> У ванильных иконок обрезаются прозрачные поля, и рисунок вписывается в общий бокс 28×28 по центру. Каждая иконка лежит в тёмной скруглённой «ванночке» 34×34 с тонкой рамкой в цвет эпохи; при наведении рамка подсвечивается. Цвета и спрайты остаются ванильными; если иконки нет — книга в цвете эпохи.</li>
-  <li><b>Проверка:</b> probe пройден — 139 карточек, 7564×525, 172 пути, 7680 пересечений, настройки сохраняются и сбрасываются, «Era headers flush and contiguous» подтверждает непрерывность шапок. Диагностика иконок: 139 из 139 текстур прочитаны, 110 обрезаны по прозрачным полям, 0 пропущено. На стыке цвета меняются плавно, без скачка, а ниже 70px шов отсутствует.</li>
+  <li><b>Стыки эпох — свой переход для каждой пары.</b> Ширина кроссфейда считается для каждого стыка отдельно: по меньшему числу технологий из двух соседних эпох и по ширине эпох, от 43 до 300px в каждую сторону (86–600px всего), но не больше 24% ширины более узкой эпохи. У каждой эпохи остаётся плотное цветное ядро, а соседние переходы не могут пересечься. В тесте: Неолит→Средневековье ~307px, Средневековье→Промышленная ~307px, Промышленная→Космическая ~425px, Космическая→Ультратехнологии ~317px (вместо прежних фиксированных 72px).</li>
+  <li><b>Плавно на всём протяжении.</b> Горизонтальный переход сглажен кривой smoothstep — на обоих краях градиента наклон нулевой, поэтому у перехода нет читаемой «ступеньки». Текстуры перехода 256px по ширине; совпадающие границы ядра и градиента привязаны к целым пикселям, так что между ними не остаётся 1px-щелей. Верхняя 2px лента и заливка используют один и тот же переход, подсветка при наведении тоже перетекает между эпохами.</li>
+  <li><b>Рамка иконки по форме спрайта.</b> Прозрачные поля обрезаются, по видимым пикселям считается соотношение сторон (ограничено 0.55–1.9). Скруглённая «ванночка» получает размер по этому соотношению: квадратные спрайты — 34×34, широкие — до 34×18, узкие — от 19 до 34px в ширину при высоте 34px. Рамка выпекается в реальном размере (радиус 4.5–5px, сглаженные края) и больше не растягивается из квадрата. Сам спрайт, как и раньше, вписывается длинной стороной в 28px с отступом 3px по центру; рамка — в цвет эпохи, при наведении ярче; если иконки нет — книга в цвете эпохи.</li>
+  <li><b>Проверка:</b> probe пройден — <code>Main 139 cards, 7564×525</code>, 172 пути, 7680 пересечений, <code>Era headers flush and contiguous</code>, настройки сохраняются и сбрасываются, поиск работает, <code>Done.</code> Ошибок и исключений в логе нет. Диагностика иконок: <code>total=139 readable=139 trimmed=110 missing=0</code>. По пикселям на стыках: изменение цвета плавное (внутри градиента шаг ≤2/255 на пиксель), колонок фона внутри зоны перехода нет.</li>
 </ul>
 <nav>
   <a href="#evolution">Эволюция главного экрана</a>
-  <a href="#details">Шаг 3 крупным планом</a>
-  <a href="#eras">Стык Неолит → Средневековье</a>
-  <a href="#industrial">Стык Средневековье → Промышленная</a>
-  <a href="#spacer">Стык Промышленная → Космическая</a>
+  <a href="#seams">Стыки: было → стало</a>
+  <a href="#details">Стыки крупным планом</a>
+  <a href="#icons">Иконки: было → стало</a>
   <a href="#more">Другие вкладки и состояния</a>
 </nav>
 
-<h2 id="evolution">Главный экран: четыре состояния</h2>
+<h2 id="evolution">Эволюция главного экрана</h2>
 <div class="four">
   <figure class="orig"><figcaption><span class="tag">Исходно</span> плоская плашка и отступы 20px сверху и слева</figcaption><a class="shot" href="Before-Main.png"><img src="Before-Main.png" alt="Исходный главный экран"></a></figure>
   <figure class="step1"><figcaption><span class="tag">Шаг 1</span> градиент появился, но отступы сверху и слева остались</figcaption><a class="shot" href="After-Main.png"><img src="After-Main.png" alt="Шаг 1: градиент с отступами"></a></figure>
   <figure class="step2"><figcaption><span class="tag">Шаг 2</span> без отступов: градиент и лента от верхней кромки, шапки под Dev-кнопками</figcaption><a class="shot" href="Polish-Main.png"><img src="Polish-Main.png" alt="Шаг 2: полировка отступов"></a></figure>
-  <figure class="step3"><figcaption><span class="tag">Шаг 3</span> стыки-градиенты, заголовки выше, иконки в единых гнёздах</figcaption><a class="shot" href="Step3-Main.png"><img src="Step3-Main.png" alt="Шаг 3: финальная полировка"></a></figure>
+  <figure class="step4"><figcaption><span class="tag">Шаг 4</span> динамические стыки эпох и рамки иконок по форме каждого спрайта</figcaption><a class="shot" href="Step4-Main.png"><img src="Step4-Main.png" alt="Шаг 4: динамические стыки и иконки"></a></figure>
 </div>
 <p class="note">Клик по любому скриншоту открывает полноразмерный PNG.</p>
 
-<h2 id="details">Шаг 3 крупным планом</h2>
+<h2 id="seams">Стыки эпох: было (шаг 3) → стало (шаг 4)</h2>
 <div class="pair">
-  <figure class="step3"><figcaption><span class="tag">Стык</span> Увеличенный фрагмент: зелёная заливка Неолита плавно переходит в золотистую заливку Средневековья, 2px лента сверху — без шва</figcaption><a class="shot" href="Step3-Seam.png"><img src="Step3-Seam.png" alt="Увеличенный стык эпох с градиентом"></a></figure>
-  <figure class="step3"><figcaption><span class="tag">Шапка</span> Правый верхний угол: кнопки Dev-режима Edit / X / копирование остаются выше, а поднятый счётчик 2 / 11 и прогресс — ниже них</figcaption><a class="shot" href="Step3-Header.png"><img src="Step3-Header.png" alt="Кнопки Dev-режима и поднятая шапка"></a></figure>
+  <figure class="step3"><figcaption><span class="tag">Шаг 3</span> Неолит → Средневековье: фиксированный кроссфейд 72px</figcaption><a class="shot" href="Step3-Eras.png"><img src="Step3-Eras.png" alt="Шаг 3: стык Неолит — Средневековье"></a></figure>
+  <figure class="step4"><figcaption><span class="tag">Шаг 4</span> Неолит → Средневековье: переход ~307px, плавные края и никаких щелей</figcaption><a class="shot" href="Step4-Eras.png"><img src="Step4-Eras.png" alt="Шаг 4: стык Неолит — Средневековье"></a></figure>
 </div>
-<figure class="step3 full"><figcaption><span class="tag">Иконки</span> Увеличенный фрагмент Промышленной эпохи: обрезанные ванильные иконки в одном боксе, тёмные скруглённые «ванночки» и тонкая рамка в цвет эпохи — на тёмных и цветных карточках, в активных и закрытых проектах</figcaption><a class="shot" href="Step3-Icons.png"><img src="Step3-Icons.png" alt="Иконки технологий в единых гнёздах"></a></figure>
-
-<h2 id="eras">Стык эпох: Неолит → Средневековье</h2>
 <div class="pair">
-  <figure class="orig"><figcaption><span class="tag">Исходно</span> плоские шапки и пустой промежуток между эпохами</figcaption><a class="shot" href="Before-Eras.png"><img src="Before-Eras.png" alt="Исходно: стык Неолит — Средневековье"></a></figure>
-  <figure class="step3"><figcaption><span class="tag">Шаг 3</span> градиентная заливка и лента перетекают между эпохами; заголовки подняты; иконки в единых гнёздах</figcaption><a class="shot" href="Step3-Eras.png"><img src="Step3-Eras.png" alt="Шаг 3: стык Неолит — Средневековье"></a></figure>
+  <figure class="step3"><figcaption><span class="tag">Шаг 3</span> Средневековье → Промышленная: тот же фиксированный переход 72px</figcaption><a class="shot" href="Step3-IndustrialBorder.png"><img src="Step3-IndustrialBorder.png" alt="Шаг 3: стык Средневековье — Промышленная"></a></figure>
+  <figure class="step4"><figcaption><span class="tag">Шаг 4</span> Средневековье → Промышленная: ~307px, золотистый перетекает в бирюзовый задолго до карточек</figcaption><a class="shot" href="Step4-IndustrialBorder.png"><img src="Step4-IndustrialBorder.png" alt="Шаг 4: стык Средневековье — Промышленная"></a></figure>
 </div>
-
-<h2 id="industrial">Стык эпох: Средневековье → Промышленная</h2>
 <div class="pair">
-  <figure class="orig"><figcaption><span class="tag">Исходно</span> разрыв между шапками</figcaption><a class="shot" href="Before-IndustrialBorder.png"><img src="Before-IndustrialBorder.png" alt="Исходно: стык Средневековье — Промышленная"></a></figure>
-  <figure class="step3"><figcaption><span class="tag">Шаг 3</span> золотистая заливка перетекает в бирюзовую; справа видны карточки с иконками в рамках своего цвета</figcaption><a class="shot" href="Step3-IndustrialBorder.png"><img src="Step3-IndustrialBorder.png" alt="Шаг 3: стык Средневековье — Промышленная"></a></figure>
+  <figure class="step3"><figcaption><span class="tag">Шаг 3</span> Промышленная → Космическая: 72px на границе двух больших эпох</figcaption><a class="shot" href="Step3-Spacer.png"><img src="Step3-Spacer.png" alt="Шаг 3: стык Промышленная — Космическая"></a></figure>
+  <figure class="step4"><figcaption><span class="tag">Шаг 4</span> Промышленная (66) → Космическая (26): самый широкий переход ~425px</figcaption><a class="shot" href="Step4-Spacer.png"><img src="Step4-Spacer.png" alt="Шаг 4: стык Промышленная — Космическая"></a></figure>
 </div>
 
-<h2 id="spacer">Стык эпох: Промышленная → Космическая</h2>
+<h2 id="details">Стыки крупным планом</h2>
+<div class="four">
+  <figure class="step4"><figcaption><span class="tag">Стык</span> Неолит (24) → Средневековье (11): ~307px, зелёный перетекает в золотистый, вверху так же плавно меняется 2px лента</figcaption><a class="shot" href="Step4-SeamEras.png"><img src="Step4-SeamEras.png" alt="Крупно: стык Неолит — Средневековье"></a></figure>
+  <figure class="step4"><figcaption><span class="tag">Стык</span> Средневековье (11) → Промышленная (66): ~307px, золотистый → бирюзовый</figcaption><a class="shot" href="Step4-SeamIndustrial.png"><img src="Step4-SeamIndustrial.png" alt="Крупно: стык Средневековье — Промышленная"></a></figure>
+  <figure class="step4"><figcaption><span class="tag">Стык</span> Промышленная (66) → Космическая (26): ~425px, бирюзовый → синий</figcaption><a class="shot" href="Step4-SeamSpacer.png"><img src="Step4-SeamSpacer.png" alt="Крупно: стык Промышленная — Космическая"></a></figure>
+  <figure class="step4"><figcaption><span class="tag">Стык</span> Космическая (26) → Ультратехнологии (12): ~317px, синий → фиолетовый</figcaption><a class="shot" href="Step4-SeamUltra.png"><img src="Step4-SeamUltra.png" alt="Крупно: стык Космическая — Ультратехнологии"></a></figure>
+</div>
+
+<h2 id="icons">Иконки: было (шаг 3) → стало (шаг 4)</h2>
 <div class="pair">
-  <figure class="orig"><figcaption><span class="tag">Исходно</span> разрыв между шапками</figcaption><a class="shot" href="Before-Spacer.png"><img src="Before-Spacer.png" alt="Исходно: стык Промышленная — Космическая"></a></figure>
-  <figure class="step3"><figcaption><span class="tag">Шаг 3</span> бирюзовая заливка переходит в синюю, полоса прокрутки внизу, дерево использует всю высоту</figcaption><a class="shot" href="Step3-Spacer.png"><img src="Step3-Spacer.png" alt="Шаг 3: стык Промышленная — Космическая"></a></figure>
+  <figure class="step3"><figcaption><span class="tag">Шаг 3</span> Промышленная эпоха: у всех иконок одинаковая квадратная рамка 34×34, широкие и узкие спрайты плавают в пустых полях</figcaption><a class="shot" href="Step3-Icons.png"><img src="Step3-Icons.png" alt="Шаг 3: одинаковые квадратные рамки иконок"></a></figure>
+  <figure class="step4"><figcaption><span class="tag">Шаг 4</span> Тот же участок: рамка повторяет форму спрайта — у нагревателя и лампы узкая, у препаратов и бодрина широкая</figcaption><a class="shot" href="Step4-Icons.png"><img src="Step4-Icons.png" alt="Шаг 4: рамки иконок по форме спрайта"></a></figure>
+</div>
+<div class="pair">
+  <figure class="step4"><figcaption><span class="tag">Иконки</span> Неолит и Средневековье: широкие «ванночки» у стола, повозки и еды, узкие — у луков и стрел; рамка в цвет эпохи, при наведении ярче</figcaption><a class="shot" href="Step4-IconsMain.png"><img src="Step4-IconsMain.png" alt="Шаг 4: иконки Неолита и Средневековья"></a></figure>
+  <figure class="step4"><figcaption><span class="tag">Иконки</span> Космическая эпоха: инкубаторы и генераторы щита получили широкие рамки, узкие и квадратные спрайты — свои пропорции</figcaption><a class="shot" href="Step4-IconsSpacer.png"><img src="Step4-IconsSpacer.png" alt="Шаг 4: иконки Космической эпохи"></a></figure>
 </div>
 
 <h2 id="more">Другие вкладки и состояния</h2>
 <div class="four">
-  <figure class="step3"><figcaption><span class="tag">Шаг 3</span> Космическая → Ультратехнологии: синяя и фиолетовая заливки сливаются градиентом</figcaption><a class="shot" href="Step3-Ultra.png"><img src="Step3-Ultra.png" alt="Шаг 3: Ультратехнологии"></a></figure>
-  <figure class="step3"><figcaption><span class="tag">Шаг 3</span> Аномалия: своя палитра, поднятый заголовок и градиент от кромки (скрытые проекты Аномалии показаны как «(неизвестно)»)</figcaption><a class="shot" href="Step3-Anomaly.png"><img src="Step3-Anomaly.png" alt="Шаг 3: Аномалия"></a></figure>
-  <figure class="step3"><figcaption><span class="tag">Шаг 3</span> Выбран проект «Огонь»: подсветка, связи, подсказка и единые иконки в карточках</figcaption><a class="shot" href="Step3-Flow.png"><img src="Step3-Flow.png" alt="Шаг 3: выбран проект Огонь"></a></figure>
-  <figure class="step3"><figcaption><span class="tag">Шаг 3</span> Нестандартные настройки (цвета, значки и иконки проектов отключены): отступов нет, заголовки подняты</figcaption><a class="shot" href="Step3-Custom.png"><img src="Step3-Custom.png" alt="Шаг 3: изменённые настройки"></a></figure>
+  <figure class="step4"><figcaption><span class="tag">Шаг 4</span> Космическая → Ультратехнологии: ~317px перехода, поднятые заголовки и рамки иконок по форме</figcaption><a class="shot" href="Step4-Ultra.png"><img src="Step4-Ultra.png" alt="Шаг 4: Ультратехнологии"></a></figure>
+  <figure class="step4"><figcaption><span class="tag">Шаг 4</span> Аномалия: своя палитра и градиент; скрытые проекты показаны как «(неизвестно)»</figcaption><a class="shot" href="Step4-Anomaly.png"><img src="Step4-Anomaly.png" alt="Шаг 4: Аномалия"></a></figure>
+  <figure class="step4"><figcaption><span class="tag">Шаг 4</span> Выбран проект «Огонь»: подсветка, связи, подсказка и динамические рамки иконок</figcaption><a class="shot" href="Step4-Flow.png"><img src="Step4-Flow.png" alt="Шаг 4: выбран проект Огонь"></a></figure>
+  <figure class="step4"><figcaption><span class="tag">Шаг 4</span> Нестандартные настройки (цвета, значки и иконки проектов отключены): отступов нет, заголовки подняты</figcaption><a class="shot" href="Step4-Custom.png"><img src="Step4-Custom.png" alt="Шаг 4: изменённые настройки"></a></figure>
 </div>
 </body>
 </html>
