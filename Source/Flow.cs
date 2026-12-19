@@ -29,7 +29,7 @@ internal sealed partial class Page
                 // horizontal stroke through the divider, including long links.
                 if (layout.Separators.TryGetValue(target.X,out int divider))
                 {
-                    points.Add(new Vector2(divider+6,points[^1].y));
+                    points.Add(new Vector2(divider+Layout.LeadIn,points[^1].y));
                     Ends.Add(points.Count-1);
                 }
                 Bend(points,new Vector2(target.X,target.Mid+Header));
@@ -59,10 +59,9 @@ internal sealed partial class Page
             float dy=Math.Abs(end.y-start.y);
             if (dy < 1) { points.Add(end); return; }
             float dx=end.x-start.x;
-            // Keep the control points inside the widened gutter (never past
-            // its midpoint) so the turn is a broad, even S instead of a
-            // near-vertical kink squeezed against the column edge.
-            float handle=dx * Math.Clamp(.44f+dy*.0003f,.44f,.5f);
+            // Shorter handles on tall bends spread the climb over more of
+            // the gutter. All routes retain horizontal tangents at each end.
+            float handle=dx * Math.Clamp(.46f-.07f*dy/dx,.34f,.46f);
             int steps=Math.Clamp(6+(int)Math.Sqrt(dy*2.2f),8,36);
             for (int i=1; i<steps; i++)
             {

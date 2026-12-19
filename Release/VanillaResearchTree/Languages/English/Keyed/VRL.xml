@@ -39,7 +39,7 @@
   <VRL_Gap>Vertical gap</VRL_Gap>
   <VRL_GapTip>Minimum gap between cards in UI units. Larger gaps may move some projects to the next column.</VRL_GapTip>
   <VRL_Gutter>Horizontal gap</VRL_Gutter>
-  <VRL_GutterTip>Space between columns in UI units. Era boundaries have extra space.</VRL_GutterTip>
+  <VRL_GutterTip>Minimum space between columns. Branches, steep bends and era boundaries get extra room automatically.</VRL_GutterTip>
   <VRL_Reset>Restore defaults</VRL_Reset>
   <VRL_SaveHint>Changes are saved when you close this window.</VRL_SaveHint>
   <VRL_Conflict>Disable Clean Research Sort to activate this layout.</VRL_Conflict>

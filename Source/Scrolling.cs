@@ -40,9 +40,12 @@ internal static class ScrollPatch
             // Replace that contraction so the tree starts at the pane's top-left
             // corner and only keeps clear of the horizontal scrollbar.
             if (resized && !framed && op.operand is MethodInfo inset && inset.DeclaringType == typeof(GenUI) &&
-                inset.Name == "ContractedBy" && inset.GetParameters().Length == 2)
+                inset.Name == "ContractedBy" && inset.GetParameters().Length == 2 &&
+                inset.GetParameters()[1].ParameterType == typeof(float))
             {
-                output.Add(CodeInstruction.Call(typeof(ScrollPatch),nameof(Frame)));
+                output.Add(new CodeInstruction(OpCodes.Ldarg_0).MoveLabelsFrom(op));
+                op.operand=AccessTools.Method(typeof(ScrollPatch),nameof(Frame));
+                output.Add(op);
                 framed = true;
                 continue;
             }
@@ -80,8 +83,9 @@ internal static class ScrollPatch
         return output;
     }
 
-    private static Rect Frame(Rect content, float contraction)
+    private static Rect Frame(Rect content, float contraction, Window window)
     {
+        if (Pages.Measured(window)==null) return content.ContractedBy(contraction);
         // Full pane width; the 2px difference keeps the bottom edge just above
         // the original horizontal scrollbar (content.height already reserves 16).
         return new Rect(0f,0f,content.width,content.height-2f);

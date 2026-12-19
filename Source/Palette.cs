@@ -42,6 +42,9 @@ internal sealed partial class Page
         internal Project[] Projects;
         internal int Done = -1;
         internal string Counter;
+        internal Rect Hit;
+        internal bool Over,CanJump;
+        internal float Peak,Rail;
     }
 
     internal static Color Accent(int level) => !ResearchLayoutMod.Options.colors ? new Color(.82f,.84f,.85f) : level switch
@@ -108,6 +111,8 @@ internal sealed partial class Page
     // pane and fading above the first row of cards, instead of a hard-edged bar.
     // Text sits lower so it also clears the dev-mode controls in the corner.
     private const int FadeHeight=70, HeaderInset=6, HeaderHitTop=18, HeaderHeight=39;
+    internal static Rect HeaderHit(float start,float width) =>
+        new Rect(start,HeaderHitTop,width,Header-HeaderHitTop);
     private const float WashPeak=.27f;
     private static Texture2D wash;
     private static readonly Dictionary<(long,int),Texture2D> washBlends=new(), railBlends=new();
@@ -126,15 +131,7 @@ internal sealed partial class Page
             float t=i/(float)(steps-1);
             pixels[i]=new Color32(255,255,255,(byte)Math.Round(Math.Pow(t,1.85f)*255f));
         }
-        wash=new Texture2D(1,steps,TextureFormat.RGBA32,false)
-        {
-            name="VRL_EraWash",
-            filterMode=FilterMode.Bilinear,
-            wrapMode=TextureWrapMode.Clamp,
-            hideFlags=HideFlags.HideAndDontSave
-        };
-        wash.SetPixels32(pixels);
-        wash.Apply(false,true);
+        wash=MakeTexture("VRL_EraWash",1,steps,pixels);
         return wash;
     }
 
@@ -151,8 +148,7 @@ internal sealed partial class Page
         {
             name=name,
             filterMode=FilterMode.Bilinear,
-            wrapMode=TextureWrapMode.Clamp,
-            hideFlags=HideFlags.HideAndDontSave
+            wrapMode=TextureWrapMode.Clamp
         };
         texture.SetPixels32(pixels);
         texture.Apply(false,true);
@@ -292,13 +288,6 @@ internal sealed partial class Page
         Hover = null;
         var settings=ResearchLayoutMod.Options;
         int count=bands.Count;
-        var over=new bool[count];
-        var jump=new bool[count];
-        var visible=new bool[count];
-        var starts=new float[count];
-        var ends=new float[count];
-        var peaks=new float[count];
-        var rails=new float[count];
         try
         {
             Text.Font = GameFont.Small;
@@ -309,20 +298,15 @@ internal sealed partial class Page
                 var b=bands[i];
                 float start=Math.Max(b.HeaderLeft,scroll);
                 float end=Math.Min(b.HeaderRight,scroll + ViewWidth);
-                starts[i]=start;
-                ends[i]=end;
                 float width=Math.Max(0f,end-start);
-                bool canJump=Graph.Width>ViewWidth && width>=40;
-                var region=new Rect(start,HeaderHitTop,width,FadeHeight-HeaderHitTop);
-                over[i]=width>0 && Mouse.IsOver(region);
-                jump[i]=canJump;
-                bool bright=over[i] && canJump;
+                b.Hit=HeaderHit(start,width);
+                b.Over=width>0 && Mouse.IsOver(b.Hit);
+                b.CanJump=Graph.Width>ViewWidth && width>=40;
+                bool bright=b.Over && b.CanJump;
                 // Seam tiles interpolate between full-band peaks, so keep the
                 // base values even for bands currently outside the viewport.
-                peaks[i]=WashPeak*(bright ? 1.55f : 1f);
-                rails[i]=bright ? .9f : .5f;
-                if (end<=start) continue;
-                visible[i]=true;
+                b.Peak=WashPeak*(bright ? 1.55f : 1f);
+                b.Rail=bright ? .9f : .5f;
             }
 
             if (Event.current.type==EventType.Repaint)
@@ -331,16 +315,16 @@ internal sealed partial class Page
                 // their tint across the gap instead of meeting at a hard seam.
                 for (int i=0;i<count;i++)
                 {
-                    if (!visible[i]) continue;
                     var b=bands[i];
+                    if (b.Hit.width<=0) continue;
                     // Snap shared edges to whole pixels so a seam never leaves
                     // a one-pixel unpainted column between blend and core.
                     float coreLeft=i==0 ? 0 : Mathf.Round(b.HeaderLeft-1+seamHalf[i-1]);
                     float coreRight=i==count-1 ? Graph.Width : Mathf.Round(b.HeaderRight-seamHalf[i]);
                     if (coreRight<=coreLeft) continue;
                     float width=coreRight-coreLeft;
-                    DrawWash(coreLeft,width,b.Tint,peaks[i]);
-                    DrawRail(coreLeft,width,b.Tint,rails[i]);
+                    DrawWash(coreLeft,width,b.Tint,b.Peak);
+                    DrawRail(coreLeft,width,b.Tint,b.Rail);
                 }
                 for (int i=0;i+1<count;i++)
                 {
@@ -350,16 +334,17 @@ internal sealed partial class Page
                     if (right<=left || right<scroll || left>scroll+ViewWidth) continue;
                     float width=right-left;
                     DrawWashBlend(left,width,bands[i].Tint,bands[i+1].Tint,
-                        peaks[i],peaks[i+1]);
+                        bands[i].Peak,bands[i+1].Peak);
                     DrawRailBlend(left,width,bands[i].Tint,bands[i+1].Tint,
-                        rails[i],rails[i+1]);
+                        bands[i].Rail,bands[i+1].Rail);
                 }
             }
 
             for (int i=0;i<count;i++)
             {
-                if (!visible[i]) continue;
-                DrawBand(window,i,bands[i],starts[i],ends[i],settings,over[i],jump[i]);
+                var b=bands[i];
+                if (b.Hit.width<=0) continue;
+                DrawBand(window,i,b,b.Hit.x,b.Hit.xMax,settings,b.Over,b.CanJump);
             }
 
             if (!settings.hover) return;
@@ -394,7 +379,7 @@ internal sealed partial class Page
             }
         }
         // Keep hit testing below the dev-mode buttons in the pane's top-right corner.
-        var region=new Rect(start,HeaderHitTop,width,FadeHeight-HeaderHitTop);
+        var region=b.Hit;
         if (over)
         {
             string tip=canJump ? "VRL_Jump".Translate(b.Title).ToString() : b.Title;
@@ -526,15 +511,7 @@ internal sealed partial class Page
             float alpha=rim ? Math.Max(0f,cover-inner) : cover;
             pixels[y*width+x]=new Color32(255,255,255,(byte)Math.Round(alpha*255f));
         }
-        var texture=new Texture2D(width,height,TextureFormat.RGBA32,false)
-        {
-            name=rim ? "VRL_WellRim" : "VRL_WellFill",
-            filterMode=FilterMode.Bilinear,
-            wrapMode=TextureWrapMode.Clamp,
-            hideFlags=HideFlags.HideAndDontSave
-        };
-        texture.SetPixels32(pixels);
-        texture.Apply(false,true);
+        var texture=MakeTexture(rim ? "VRL_WellRim" : "VRL_WellFill",width,height,pixels);
         wellTiles[(width,height,rim)]=texture;
         return texture;
     }

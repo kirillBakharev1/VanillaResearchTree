@@ -9,12 +9,13 @@ public sealed class LayoutSettings : ModSettings
 {
     internal bool badges,colors,progress,projectIcons,hover,pulses,smooth,styledTabs,chain;
     internal int gap,gutter,brightness,pulseSpeed,scrollSpeed;
+    internal const int DefaultGap=32, DefaultGutter=104;
 
     public LayoutSettings() => Reset();
     internal void Reset()
     {
         badges=colors=progress=projectIcons=hover=pulses=smooth=styledTabs=chain=true;
-        gap=28; gutter=90;
+        gap=DefaultGap; gutter=DefaultGutter;
         brightness=pulseSpeed=scrollSpeed=100;
     }
 
@@ -30,8 +31,8 @@ public sealed class LayoutSettings : ModSettings
         Scribe_Values.Look(ref smooth,"smoothNavigation",true);
         Scribe_Values.Look(ref styledTabs,"styledTabs",true);
         Scribe_Values.Look(ref chain,"requirementChain",true);
-        Scribe_Values.Look(ref gap,"rowGap",28);
-        Scribe_Values.Look(ref gutter,"columnGap",90);
+        Scribe_Values.Look(ref gap,"rowGap",DefaultGap);
+        Scribe_Values.Look(ref gutter,"columnGap",DefaultGutter);
         Scribe_Values.Look(ref brightness,"linkBrightness",100);
         Scribe_Values.Look(ref pulseSpeed,"pulseSpeed",100);
         Scribe_Values.Look(ref scrollSpeed,"scrollSpeed",100);

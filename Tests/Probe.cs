@@ -74,7 +74,7 @@ public sealed class LayoutProbe : GameComponent
             mod.WriteSettings();
             var defaults=LoadedModManager.ReadModSettings<LayoutSettings>(mod.Content.FolderName,mod.GetType().Name);
             if(!defaults.badges || !defaults.projectIcons || !defaults.progress || !defaults.colors || !defaults.smooth || !defaults.styledTabs || !defaults.chain ||
-                !defaults.hover || !defaults.pulses || defaults.gap!=28 || defaults.gutter!=90 || defaults.pulseSpeed!=100 ||
+                !defaults.hover || !defaults.pulses || defaults.gap!=32 || defaults.gutter!=104 || defaults.pulseSpeed!=100 ||
                 defaults.scrollSpeed!=100 || defaults.brightness!=100) throw new Exception("Defaults failed.");
             Log.Message("[LayoutProbe] Restore defaults OK");
         }
@@ -181,7 +181,7 @@ public sealed class LayoutProbe : GameComponent
                 var p=route.Points[start];
                 var q=route.Points[end];
                 if (p.x>=x || q.x<x+6 || p.y!=q.y || end!=start+1 ||
-                    route.Points[route.Ends[index+1]].x!=band.Left || band.Left-q.x<54)
+                    route.Points[route.Ends[index+1]].x!=band.Left || band.Left-q.x<Math.Max(54,Layout.Gutter))
                     throw new Exception("Early split or short turn at "+x+" from "+p+" to "+q);
                 if (Math.Abs(route.At(route.Distance[start]+x-p.x).y-p.y)>.01f)
                     throw new Exception("Pulse left the line");
@@ -194,12 +194,15 @@ public sealed class LayoutProbe : GameComponent
     static void Check(VanillaResearchLayout.Page page,string key)
     {
         var g = page.Graph;
+        if (VanillaResearchLayout.Page.HeaderHit(0,100).yMax>VanillaResearchLayout.Page.Header)
+            throw new Exception("Era header intercepts first row clicks");
         Log.Message($"[LayoutProbe] {key} {CheckCrossings(g)} straight divider crossings OK");
         for(int i=1;i<g.Bands.Count;i++)
         {
             var before=g.Bands[i-1]; var after=g.Bands[i];
             int cut=g.Separators[after.Left];
             if (cut!=(before.Right+after.Left+1)/2) throw new Exception("Off-center divider");
+            if (page.Anomaly && g.Divider!=cut) throw new Exception("Anomaly background shifted");
             int n=g.Paths.Keys.Count(link=>link.Item1.X<cut && link.Item2.X>cut);
             Log.Message($"[LayoutProbe] {key} boundary {before.Era}->{after.Era} at {cut}: {n} links OK");
         }
@@ -268,7 +271,26 @@ public sealed class LayoutProbe : GameComponent
         int previous=ResearchLayoutMod.Options.gutter;
         for (int seed = 0; seed < 24; seed++)
         {
-            ResearchLayoutMod.Options.gutter=(seed%3) switch {0=>40,1=>90,_=>140};
+            ResearchLayoutMod.Options.gutter=(seed%3) switch {0=>40,1=>104,_=>140};
+            var root=new Node("root",212,52,0,0);
+            var fan=new List<Node> { root };
+            for(int i=1;i<=7;i++)
+            {
+                var leaf=new Node("leaf"+i,212,52,1,i,seed%2);
+                leaf.Require(root);
+                fan.Add(leaf);
+            }
+            var spread=new Layout(fan,800,false);
+            int start=seed%2==0 ? root.X+root.Width : spread.Separators[fan[1].X]+Layout.LeadIn;
+            if (fan[1].X-start<=Layout.Gutter) throw new Exception("Crowded branch");
+            foreach(var leaf in fan.Skip(1))
+            {
+                var path=new VanillaResearchLayout.Page.Route(spread,root,leaf);
+                for(int i=1;i<path.Points.Length;i++)
+                    if (path.Points[i].x<=path.Points[i-1].x ||
+                        (path.Points[i].y-path.Points[i-1].y)*(leaf.Mid-root.Mid)<0)
+                        throw new Exception("Reversed bend");
+            }
             var random = new System.Random(seed);
             var nodes = new List<Node>();
             for (int i = 0; i < 180; i++)

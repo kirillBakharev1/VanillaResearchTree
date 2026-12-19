@@ -13,7 +13,7 @@ Research Icons is optional. When it is active, it supplies the icons on project 
 Open the mod settings list and select Vanilla Research Tree. The strip at the top previews the era headers. Hover over each setting for an explanation. Changes are saved when you close the dialog.
 
 - Choose whether to show era symbols, colors, progress and built-in project icons.
-- Adjust the vertical and horizontal gaps between cards. Projects move to a new column when vertical space runs out.
+- Adjust the minimum gaps between cards. Steep links and branching paths get extra horizontal space. Projects move to a new column when vertical space runs out.
 - Adjust the brightness of background connections. Hover highlights and animated pulses can be turned off separately.
 - Set the speed of the pulses and the mouse wheel. Turn off smooth transitions for instant jumps between eras.
 - Select **Restore defaults** to reset the settings.

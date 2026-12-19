@@ -39,6 +39,7 @@ public sealed partial class ResearchLayoutMod : Mod
     }
 }
 
+[StaticConstructorOnStartup]
 internal sealed partial class Page
 {
     internal readonly Dictionary<Project,Node> Cards = new();

@@ -38,8 +38,7 @@ internal sealed class Layout
     // A small breathing room for card outlines, markers and the first column;
     // the era washes themselves are drawn from the very edge of the pane.
     internal const int SidePad = 6;
-    // Reserve room on the new era's side for a short lead-in and a full bend.
-    private static int Boundary => Gutter + 80;
+    internal const int LeadIn = 6;
     internal readonly Dictionary<int,int> Separators = new(); // first column X -> divider X
     internal int Width, Height, Divider = 830;
     internal readonly List<(int Era, int Left, int Right)> Bands = new();
@@ -60,12 +59,20 @@ internal sealed class Layout
         for (int i = 0; i < columns.Count; i++)
         {
             int era = columns[i].First(n => !n.Lane).Era;
-            if (i != 0 && Bands.Last().Era != era)
+            if (i != 0)
             {
-                Width += Boundary - Gutter;
-                int separator = Width - Boundary / 2;
-                Separators.Add(Width,separator);
-                if (anomalous) Divider = separator + 20;
+                int gap = BendWidth(columns[i]);
+                if (Bands[^1].Era == era) Width += gap;
+                else
+                {
+                    // Across eras only the second half of the gap is available
+                    // to the curve. Allow the same room as inside an era.
+                    int half = Math.Max(54, gap) + LeadIn;
+                    int separator = Width + half;
+                    Width += 2 * half;
+                    Separators.Add(Width,separator);
+                    if (anomalous) Divider = separator;
+                }
             }
             int width = columns[i].Max(n => n.Width);
             widths.Add(width);
@@ -77,11 +84,28 @@ internal sealed class Layout
             if (Bands.Count == 0 || Bands.Last().Era != era)
                 Bands.Add((era,Width,Width+width));
             else Bands[^1] = (era,Bands[^1].Left,Width+width);
-            Width += width + Gutter;
+            Width += width;
         }
-        Width -= Gutter;
         Width += SidePad;
-        if (anomalous && Bands.Count == 1) Divider = Bands[0].Era == 0 ? Width + 40 : 0;
+        if (anomalous && Bands.Count == 1) Divider = Bands[0].Era == 0 ? Width : 0;
+    }
+
+    // Measure adjacent segments after packing, including the shared lanes of
+    // long edges. Straight runs need no extra room. Quantize to limit the
+    // number of distinct antialiasing masks in the stroke cache.
+    private static int BendWidth(List<Node> column)
+    {
+        int extra = 0;
+        foreach (var target in column)
+        foreach (var source in target.Left)
+        {
+            double rise = Math.Abs(target.Center - source.Center);
+            int fan = Math.Max(source.Right.Count, target.Left.Count);
+            int spread = Math.Min(3, fan - 1) * 8;
+            int steep = (int)Math.Max(0, (rise - 80) / 5);
+            extra = Math.Max(extra, steep + spread);
+        }
+        return Gutter + Math.Min(Math.Min(Gutter * 3 / 4, 80), (extra + 7) / 8 * 8);
     }
 
     internal int RightEdge(Node n) => n.X + widths[n.Column];
