@@ -283,6 +283,27 @@ public sealed class LayoutProbe : GameComponent
             var spread=new Layout(fan,800,false);
             int start=seed%2==0 ? root.X+root.Width : spread.Separators[fan[1].X]+Layout.LeadIn;
             if (fan[1].X-start<=Layout.Gutter) throw new Exception("Crowded branch");
+            if (seed<6)
+            {
+                int width=fan[1].X-start;
+                var merged=new Color32[width*spread.Height];
+                var single=new Color32[merged.Length];
+                var expected=new byte[merged.Length];
+                foreach (var leaf in fan.Skip(1))
+                {
+                    var fork=new VanillaResearchLayout.Page.Route(spread,root,leaf);
+                    int from=fork.Ends.Count==1 ? 0 : fork.Ends[0];
+                    Array.Clear(single,0,single.Length);
+                    foreach(var mask in new[]{single,merged})
+                        Stroke.Rasterize(mask,width,start,VanillaResearchLayout.Page.Header,
+                            fork.Points,from,fork.Ends[^1]);
+                    for(int i=0;i<single.Length;i++) expected[i]=Math.Max(expected[i],single[i].a);
+                }
+                if (merged[(spread.Height-1-root.Mid)*width].a!=255)
+                    throw new Exception("Missing stroke at fork");
+                for(int i=0;i<merged.Length;i++)
+                    if (merged[i].a!=expected[i]) throw new Exception("Uneven stroke at fork");
+            }
             foreach(var leaf in fan.Skip(1))
             {
                 var path=new VanillaResearchLayout.Page.Route(spread,root,leaf);

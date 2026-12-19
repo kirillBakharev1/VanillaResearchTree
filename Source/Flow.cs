@@ -86,7 +86,8 @@ internal sealed partial class Page
 
     private static Texture2D bloom;
     private readonly Dictionary<(Node,Node),Route> routes=new();
-    private readonly HashSet<(Vector2,Vector2)> drawn=new();
+    private readonly Stroke strokes=new();
+    private readonly List<(Route path,Project child,bool reverse,Color accent)> pulses=new();
     private double now;
     private float leftEdge,rightEdge;
     private Project selected;
@@ -99,7 +100,8 @@ internal sealed partial class Page
         selected=project;
         leftEdge=scroll-28;
         rightEdge=scroll+ViewWidth+28;
-        drawn.Clear();
+        strokes.Clear();
+        pulses.Clear();
     }
 
     internal void DrawFlow(Project parent,Project child,bool highlight)
@@ -124,19 +126,33 @@ internal sealed partial class Page
         Color accent=linked ? Required : Color.Lerp(Tint(Cards[child].Era),new Color(.43f,.95f,.97f),.68f);
         var options=ResearchLayoutMod.Options;
         var baseColor=new Color(.58f,.64f,.65f,.205f*options.brightness/100f);
-        var line=Color.Lerp(baseColor,accent,mix*.87f);
+        var line=active ? Color.Lerp(baseColor,accent,mix*.87f) : baseColor;
         int first=0;
         foreach (int end in path.Ends)
         {
             var u=path.Points[first];
             var v=path.Points[end];
             if (u.x>rightEdge) break;
-            if (v.x>=leftEdge && (drawn.Add((u,v)) || active))
-                Stroke.Draw(path.Points,first,end,line);
+            if (v.x>=leftEdge)
+                strokes.Add(path.Points,first,end,line);
             first=end;
         }
         if (!active || !options.pulses || path.Length<1 || (linked && parent.IsFinished && !hovered)) return;
+        pulses.Add((path,child,reverse,accent));
+    }
 
+    internal void EndFlow()
+    {
+        if (Event.current.type!=EventType.Repaint) return;
+        strokes.Draw();
+        foreach (var pulse in pulses)
+            DrawPulse(pulse.path,pulse.child,pulse.reverse,pulse.accent);
+    }
+
+    private void DrawPulse(Route path,Project child,bool reverse,Color accent)
+    {
+        var options=ResearchLayoutMod.Options;
+        float mix=path.Amount;
         // Move at constant arc length, including through the straight sections.
         // Fade at both ends so the pulse does not jump when it loops.
         double duration=Math.Clamp(path.Length/130.0,1.3,4.0)*100.0/options.pulseSpeed;

@@ -165,6 +165,7 @@ internal static class ProjectPatch
     }
     static void Postfix(Vector2 ___rightScrollPosition, Project ___selectedProject)
     {
+        Active?.EndFlow();
         Active?.Decorate(___rightScrollPosition.x,___selectedProject);
     }
     static void Finalizer(Page __state) => Active = __state;

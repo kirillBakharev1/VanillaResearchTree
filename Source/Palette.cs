@@ -459,8 +459,9 @@ internal sealed partial class Page
                 // The icon column reads as a recessed vanilla-style tile: a tinted
                 // strip, a vertical rule, and a rounded well shaped like the icon
                 // it holds so wide and tall sprites do not swim in empty frames.
+                // Fill and rule both meet the inside of the one-pixel card frame.
                 Box(x,y+1,42,n.Height-2,c,p == Hover ? .16f : .065f);
-                Box(x,y+7,1,n.Height-14,c,.18f);
+                Box(x,y+1,1,n.Height-2,c,.18f);
                 if (!Icons.TryGetValue(p,out var icon))
                     Icons[p]=icon=Resolve(p);
                 Texture2D texture = icon as Texture2D ?? (icon as BuildableDef)?.uiIcon;
