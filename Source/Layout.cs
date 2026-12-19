@@ -65,11 +65,12 @@ internal sealed class Layout
                 if (Bands[^1].Era == era) Width += gap;
                 else
                 {
-                    // Across eras only the second half of the gap is available
-                    // to the curve. Allow the same room as inside an era.
-                    int half = Math.Max(54, gap) + LeadIn;
-                    int separator = Width + half;
-                    Width += 2 * half;
+                    // The approach is straight. Reserve 3/4 of the normal
+                    // spacing plus only 1/4 of the extra for steep forks.
+                    // Keep the entire bend on the far side of the divider.
+                    int approach = LeadIn + (3 * Gutter + (gap - Gutter) + 2) / 4;
+                    int separator = Width + approach;
+                    Width = separator + LeadIn + Math.Max(54, gap);
                     Separators.Add(Width,separator);
                     if (anomalous) Divider = separator;
                 }

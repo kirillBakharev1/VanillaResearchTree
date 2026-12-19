@@ -201,10 +201,12 @@ public sealed class LayoutProbe : GameComponent
         {
             var before=g.Bands[i-1]; var after=g.Bands[i];
             int cut=g.Separators[after.Left];
-            if (cut!=(before.Right+after.Left+1)/2) throw new Exception("Off-center divider");
+            int approach=cut-before.Right, turn=after.Left-cut-Layout.LeadIn;
+            if (approach<Layout.Gutter/2 || approach>=turn+Layout.LeadIn || turn<Layout.Gutter)
+                throw new Exception("Invalid era spacing");
             if (page.Anomaly && g.Divider!=cut) throw new Exception("Anomaly background shifted");
             int n=g.Paths.Keys.Count(link=>link.Item1.X<cut && link.Item2.X>cut);
-            Log.Message($"[LayoutProbe] {key} boundary {before.Era}->{after.Era} at {cut}: {n} links OK");
+            Log.Message($"[LayoutProbe] {key} boundary {before.Era}->{after.Era} at {cut}: {n} links OK, gap {after.Left-before.Right}, bend {turn}");
         }
         int gap = int.MaxValue;
         foreach (var b in g.Bands) Log.Message($"[LayoutProbe] {key} era {b.Era} start {b.Left}, end {b.Right}.");
@@ -283,6 +285,19 @@ public sealed class LayoutProbe : GameComponent
             var spread=new Layout(fan,800,false);
             int start=seed%2==0 ? root.X+root.Width : spread.Separators[fan[1].X]+Layout.LeadIn;
             if (fan[1].X-start<=Layout.Gutter) throw new Exception("Crowded branch");
+            if (seed%2==1)
+            {
+                var a=new Node("a",212,52,0,0);
+                var b=new Node("b",212,52,1,0,1);
+                b.Require(a);
+                var simple=new Layout(new List<Node>{a,b},800,false);
+                int simpleLead=simple.Separators[b.X]-a.X-a.Width;
+                int fanLead=spread.Separators[fan[1].X]-root.X-root.Width;
+                if (fanLead<=simpleLead || fanLead>=fan[1].X-spread.Separators[fan[1].X])
+                    throw new Exception("Era spacing did not adapt to branching");
+                if (b.X-simple.Separators[b.X] != Layout.LeadIn+Math.Max(54,Layout.Gutter))
+                    throw new Exception("Unexpected turn space for a straight link");
+            }
             if (seed<6)
             {
                 int width=fan[1].X-start;
