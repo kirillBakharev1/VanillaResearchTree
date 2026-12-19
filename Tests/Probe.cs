@@ -202,8 +202,10 @@ public sealed class LayoutProbe : GameComponent
             var before=g.Bands[i-1]; var after=g.Bands[i];
             int cut=g.Separators[after.Left];
             int approach=cut-before.Right, turn=after.Left-cut-Layout.LeadIn;
-            if (approach<Layout.Gutter/2 || approach>=turn+Layout.LeadIn || turn<Layout.Gutter)
+            if (approach<Layout.Gutter/3 || approach>Layout.Gutter/2 || turn<Math.Max(54,Layout.Gutter))
                 throw new Exception("Invalid era spacing");
+            if (Layout.Gutter==104 && (after.Left-before.Right<145 || after.Left-before.Right>202))
+                throw new Exception("Unexpected default era gap");
             if (page.Anomaly && g.Divider!=cut) throw new Exception("Anomaly background shifted");
             int n=g.Paths.Keys.Count(link=>link.Item1.X<cut && link.Item2.X>cut);
             Log.Message($"[LayoutProbe] {key} boundary {before.Era}->{after.Era} at {cut}: {n} links OK, gap {after.Left-before.Right}, bend {turn}");
@@ -269,6 +271,13 @@ public sealed class LayoutProbe : GameComponent
         testTab.modExtensions=new List<DefModExtension>{new TabIcon {symbol="Spark"}};
         if (TabSymbols.Resolve(testTab,example)!="Spark") throw new Exception("Explicit icon failed");
         Log.Message("[LayoutProbe] Header art, 21 tab types, majority, fallback, override and wheel OK");
+        // Measure the antialiased profile on a horizontal run. At the first
+        // pixel of a steep fork the bend already covers neighbouring pixels.
+        var straight=new Color32[8];
+        Stroke.Rasterize(straight,1,0,0,new[]{new Vector2(0,4),new Vector2(1,4)},0,1);
+        if (straight[3].a is <180 or >210 || straight[3].a!=straight[4].a ||
+            straight[2].a>20 || straight[2].a!=straight[5].a)
+            throw new Exception("Unexpected straight stroke weight");
         int crossings=0;
         int previous=ResearchLayoutMod.Options.gutter;
         for (int seed = 0; seed < 24; seed++)
@@ -314,7 +323,8 @@ public sealed class LayoutProbe : GameComponent
                             fork.Points,from,fork.Ends[^1]);
                     for(int i=0;i<single.Length;i++) expected[i]=Math.Max(expected[i],single[i].a);
                 }
-                if (merged[(spread.Height-1-root.Mid)*width].a!=255)
+                int center=(spread.Height-1-root.Mid)*width;
+                if (merged[center].a<straight[3].a)
                     throw new Exception("Missing stroke at fork");
                 for(int i=0;i<merged.Length;i++)
                     if (merged[i].a!=expected[i]) throw new Exception("Uneven stroke at fork");

@@ -125,7 +125,7 @@ internal sealed partial class Page
         bool active=mix>.015f;
         Color accent=linked ? Required : Color.Lerp(Tint(Cards[child].Era),new Color(.43f,.95f,.97f),.68f);
         var options=ResearchLayoutMod.Options;
-        var baseColor=new Color(.58f,.64f,.65f,.205f*options.brightness/100f);
+        var baseColor=new Color(.58f,.64f,.65f,.18f*options.brightness/100f);
         var line=active ? Color.Lerp(baseColor,accent,mix*.87f) : baseColor;
         int first=0;
         foreach (int end in path.Ends)

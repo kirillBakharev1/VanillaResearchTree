@@ -65,12 +65,13 @@ internal sealed class Layout
                 if (Bands[^1].Era == era) Width += gap;
                 else
                 {
-                    // The approach is straight. Reserve 3/4 of the normal
-                    // spacing plus only 1/4 of the extra for steep forks.
-                    // Keep the entire bend on the far side of the divider.
-                    int approach = LeadIn + (3 * Gutter + (gap - Gutter) + 2) / 4;
+                    // Keep a short straight approach and reserve most of the
+                    // space for the bend. Both grow with the actual fan-out.
+                    int extra = gap - Gutter;
+                    int approach = (Gutter + 1) / 3 + (extra + 4) / 8;
+                    int bend = Math.Max(54, Gutter + (3 * extra + 2) / 5);
                     int separator = Width + approach;
-                    Width = separator + LeadIn + Math.Max(54, gap);
+                    Width = separator + LeadIn + bend;
                     Separators.Add(Width,separator);
                     if (anomalous) Divider = separator;
                 }

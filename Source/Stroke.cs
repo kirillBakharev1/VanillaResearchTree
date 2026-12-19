@@ -180,8 +180,9 @@ internal sealed class Stroke
                 px-=t*vx; py-=t*vy;
                 float dist2=px*px+py*py;
                 if (dist2>=16) continue;
-                float core=Math.Clamp(1.6f-(float)Math.Sqrt(dist2),0,1);
-                float soft=.15f*(float)Math.Exp(-dist2*.22f);
+                // 1.5 UI units with a one-pixel antialiased edge.
+                float core=Math.Clamp(1.25f-(float)Math.Sqrt(dist2),0,1);
+                float soft=.045f*(float)Math.Exp(-dist2*.45f);
                 byte alpha=(byte)(255*(core+(1-core)*soft));
                 int index=(height-1-y)*width+x;
                 if (alpha>pixels[index].a) pixels[index].a=alpha;
