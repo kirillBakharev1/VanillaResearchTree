@@ -1,6 +1,8 @@
-# Vanilla Research Tree 1.6.2
+# Vanilla Research Tree 1.7.0
 
 A research window mod for RimWorld 1.7 by Kirillos. Requires Harmony.
+
+The tree uses the available height to keep related projects close together. It tries different row orders to reduce crossing lines and gives busy branches more room. Your spacing settings still apply.
 
 ## Installation
 

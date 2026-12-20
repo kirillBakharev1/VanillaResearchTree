@@ -239,8 +239,39 @@ public sealed class LayoutProbe : GameComponent
         Log.Message($"[LayoutProbe] {key} {page.Cards.Count} cards, {g.Width}x{g.Height}, min gap {(gap==int.MaxValue ? "n/a" : gap.ToString())}, {g.Paths.Count} paths, divider {g.Divider}.");
     }
 
+    static void CheckPacking()
+    {
+        // Two cards per column. A first-fit pass would put the branch
+        // last and need a fourth column just for its child.
+        Node Card(int i) => new Node("card"+i,212,52,i,i);
+        var fork=Enumerable.Range(0,5).Select(Card).ToList();
+        for (int i=1;i<=3;i++) fork[i].Require(fork[0]);
+        fork[4].Require(fork[3]);
+        var packed=new Layout(fork,104+Layout.Gap,false);
+        if (fork.Max(n=>n.Column)!=2 || packed.Paths.Count!=4 ||
+            fork.Any(n=>n.Parents.Any(p=>p.Column>=n.Column)))
+            throw new Exception("Long branch not packed in three columns");
+
+        var isolated=Enumerable.Range(0,5).Select(Card).ToList();
+        _=new Layout(isolated,208+3*Layout.Gap,false);
+        if (!isolated.GroupBy(n=>n.Column).Select(c=>c.Count()).OrderBy(x=>x).SequenceEqual(new[]{2,3}))
+            throw new Exception("Unbalanced isolated cards");
+
+        // Add the longest edge first. Shorter paths reuse only its prefix.
+        var chain=Enumerable.Range(0,5).Select(Card).ToList();
+        chain[4].Require(chain[0]);
+        chain[3].Require(chain[0]);
+        for (int i=1;i<chain.Count;i++) chain[i].Require(chain[i-1]);
+        var graph=new Layout(chain,525,false);
+        var trunk=graph.Paths[(chain[0],chain[4])];
+        if (trunk.Count!=3 || !trunk.Take(2).SequenceEqual(graph.Paths[(chain[0],chain[3])]))
+            throw new Exception("Shared trunk changed with input order");
+        Log.Message("[LayoutProbe] Compact fork, balanced rows and shared trunks OK");
+    }
+
     static void Stress()
     {
+        CheckPacking();
         Rect view = new Rect(0,0,1200,700), wide = new Rect(0,0,2000,686), tall = new Rect(0,0,2000,1100);
         Vector2 wheel = new Vector2(0,35);
         if (ScrollPatch.Move(view,Vector2.zero,wide,wheel).x != 35 ||
@@ -360,6 +391,8 @@ public sealed class LayoutProbe : GameComponent
             if (seed % 2 == 0) { nodes[0].Require(nodes[1]); nodes[1].Require(nodes[0]); }
             var result = new Layout(nodes,650,false);
             crossings+=CheckCrossings(result);
+            foreach (var lane in result.Paths.Values.SelectMany(p=>p))
+                if (lane.Mid<0 || lane.Mid>=result.Height) throw new Exception("Lane outside tree");
             foreach (var a in nodes)
             foreach (var b in nodes)
             {
@@ -549,6 +582,11 @@ public sealed class LayoutProbe : GameComponent
                 if (draws == 0 || ProjectPatch.Active != null) throw new Exception("Scope error: "+draws);
                 var mainPage=Pages.Get(w,ResearchTabDefOf.Main);
                 Check(mainPage,"Main");
+                // Optional replay input for the standalone layout benchmark.
+                if (GenCommandLine.CommandLineArgPassed("layoutsample"))
+                    foreach (var n in mainPage.Cards.Values)
+                        Log.Message(FormattableString.Invariant(
+                            $"[LayoutSample] {n.Id}|{n.Width}|{n.Height}|{n.HintX:R}|{n.HintY:R}|{n.Era}|{string.Join(",",n.Parents.Select(p=>p.Id))}"));
                 int prevRight=-1;
                 foreach (var band in (System.Collections.IEnumerable)AccessTools.Field(typeof(VanillaResearchLayout.Page),"bands").GetValue(mainPage))
                 {

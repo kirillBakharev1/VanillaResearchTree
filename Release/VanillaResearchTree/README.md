@@ -1,8 +1,10 @@
-# Vanilla Research Tree 1.6.2
+# Vanilla Research Tree 1.7.0
 
 RimWorld 1.7 · Kirillos · Harmony
 
 ## Русский
+
+Дерево подстраивается под высоту окна. Связанные проекты располагаются ближе друг к другу, а порядок карточек подбирается так, чтобы линии реже пересекались.
 
 Помести папку VanillaResearchTree в RimWorld/Mods. Включи мод после Harmony и модов, добавляющих исследования. Отключи другие сортировщики и заменители дерева. Значки встроены. Если оставишь Research Icons, он возьмёт на себя значки проектов.
 
@@ -13,6 +15,8 @@ RimWorld 1.7 · Kirillos · Harmony
 С Semi-Random Research мод работает вместе: его окно предлагает проекты, а дерево открывается в стандартном окне исследований кнопкой переключения дерева.
 
 ## English
+
+The tree adapts to the window height. It places related projects closer together and adjusts the order of the cards to reduce line crossings.
 
 Copy VanillaResearchTree into RimWorld/Mods. Enable it after Harmony and mods that add research. Disable other research sorters and tree replacements. Project icons are built in. If you enable Research Icons, it supplies the icons instead.
 
