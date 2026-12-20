@@ -18,16 +18,16 @@
   <VRL_BadgesTip>Show era icons and shortcuts. Modded tabs get an icon based on their subject.</VRL_BadgesTip>
   <VRL_Colors>Use era colors</VRL_Colors>
   <VRL_ColorsTip>Turn this off for neutral gray headers and card accents.</VRL_ColorsTip>
-  <VRL_Progress>Show research progress by era</VRL_Progress>
-  <VRL_ProgressTip>Show how many projects are complete and a progress bar for each era.</VRL_ProgressTip>
+  <VRL_Progress>Era and project progress</VRL_Progress>
+  <VRL_ProgressTip>Show era progress and a thin bar on active projects. The percentage appears beside the cost when space allows.</VRL_ProgressTip>
   <VRL_ProjectIcons>Show project icons</VRL_ProjectIcons>
   <VRL_ProjectIconsTip>Display an item, building or other unlock on each project card. Turn this off for narrower cards.</VRL_ProjectIconsTip>
   <VRL_External>Project icons are provided by Research Icons.</VRL_External>
   <VRL_ExternalTip>To use the built-in project icons or hide them, disable Research Icons in the mod list and restart RimWorld.</VRL_ExternalTip>
   <VRL_Hover>Highlight connections on hover</VRL_Hover>
   <VRL_HoverTip>Highlight direct connections when you hover over a project. Selection highlights work independently.</VRL_HoverTip>
-  <VRL_Pulses>Animate connections</VRL_Pulses>
-  <VRL_PulsesTip>A light travels from a prerequisite to the project it unlocks. Turn this off to keep the highlights still.</VRL_PulsesTip>
+  <VRL_Pulses>Animate links and completion</VRL_Pulses>
+  <VRL_PulsesTip>A light moves along each highlighted link. A project briefly lights up when research finishes. Turn this off for static highlights.</VRL_PulsesTip>
   <VRL_PulseSpeed>Pulse speed</VRL_PulseSpeed>
   <VRL_PulseSpeedTip>Change how fast the light travels along a highlighted line.</VRL_PulseSpeedTip>
   <VRL_Brightness>Background line brightness</VRL_Brightness>
@@ -49,7 +49,7 @@
   <VRL_Matches>Search results</VRL_Matches>
   <VRL_Jump>Jump to {0}</VRL_Jump>
   <VRL_Chain>Prerequisite chain</VRL_Chain>
-  <VRL_ChainTip>Highlight prerequisite chains. Click a red prerequisite to show it on its own tab. Click Goal to return to the selected project.</VRL_ChainTip>
+  <VRL_ChainTip>Trace the chain and see how many direct prerequisites are complete. Click a red name to find the project on its tab. Click Goal to return.</VRL_ChainTip>
   <VRL_Goal>Goal</VRL_Goal>
   <VRL_Show>Show {0}</VRL_Show>
 </LanguageData>

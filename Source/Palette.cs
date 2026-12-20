@@ -442,16 +442,21 @@ internal sealed partial class Page
                 Color c = Tint(n.Era);
                 float y = n.Y + Header;
                 GUI.color = Color.white;
-                if (p==Pages.Preview || (p==goal && Chain.Count>1))
+                if (ResearchLayoutMod.Options.progress) DrawResearchStatus(p,n,y);
+                if (p==Pages.Preview)
                 {
-                    GUI.color=Marker;
+                    GUI.color=StepColor(false);
                     Widgets.DrawBox(new Rect(n.X-3,y-3,n.Width+6,n.Height+6),2);
                     GUI.color=Color.white;
                 }
                 else if (p == selected || p == Hover)
-                    Box(n.X,y-3,n.Width,2,c,.95f);
+                {
+                    // Keep the game's own white selection border.
+                    if (p!=selected || Chain.Count<=1)
+                        Box(n.X,y-3,n.Width,2,c,.95f);
+                }
                 else if (Chain.Contains(p))
-                    Box(n.X+1,y+1,3,n.Height-2,Required,p.IsFinished ? .45f : 1f);
+                    Box(n.X+1,y+1,3,n.Height-2,StepColor(p.IsFinished),p.IsFinished ? .72f : 1f);
                 else if (p.IsFinished) Box(n.X+1,y+1,3,n.Height-2,c,.73f);
                 if (External || !ResearchLayoutMod.Options.projectIcons) continue;
                 float x = n.X + n.Width - 43;

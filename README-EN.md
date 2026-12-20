@@ -1,4 +1,4 @@
-# Vanilla Research Tree 1.7.0
+# Vanilla Research Tree 1.8.0
 
 A research window mod for RimWorld 1.7 by Kirillos. Requires Harmony.
 
@@ -36,7 +36,9 @@ Supported symbols include Layers, Leaf, Food, Brew, Health, Plant (industry), En
 
 ## Research window
 
-Select a project to trace its visible prerequisites on this tab. Bright teal paths mark unfinished steps and dimmer paths mark completed ones. Gold outlines identify the goal and the project you are previewing. Hidden projects and locked tabs remain inaccessible.
+Active projects have a thin progress bar. A percentage appears next to the cost when space allows. The frame briefly lights up if research finishes while the card is in view. Turn off **Animate links and completion** for static highlights.
+
+Select a project to trace its visible prerequisites on this tab. Gold lines mark pending steps and muted green lines mark completed steps. Unrelated paths fade into the background. The left panel counts direct prerequisites, including visible projects on other tabs. Hidden projects and locked tabs remain inaccessible.
 
 Click a red prerequisite in the left panel, including one without a connecting line, to open its tab and locate its card. Click **Goal** beside the prerequisites heading to return to the original project and tab. Browsing leaves the selection and current research unchanged. Clicking a card selects a new goal.
 

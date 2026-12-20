@@ -16,6 +16,7 @@ internal sealed partial class Page
         internal readonly float[] Distance;
         internal readonly List<int> Ends=new();
         internal float Amount;
+        internal Color Accent;
         internal double LastSeen;
         internal float Length => Distance[^1];
 
@@ -91,12 +92,17 @@ internal sealed partial class Page
     private double now;
     private float leftEdge,rightEdge;
     private Project selected;
+    private float focusAmount;
 
     internal void BeginFlow(float scroll,Project project)
     {
         if (Event.current.type != EventType.Repaint) return;
         UpdateChain(project!=null && Cards.ContainsKey(project) ? project : Pages.Preview);
+        double previous=now;
         now=Time.realtimeSinceStartupAsDouble;
+        float target=Chain.Count>1 ? 1f : 0f;
+        if (now-previous>.3 || !ResearchLayoutMod.Options.pulses) focusAmount=target;
+        else focusAmount+=(target-focusAmount)*(float)(1-Math.Exp(-10*(now-previous)));
         selected=project;
         leftEdge=scroll-28;
         rightEdge=scroll+ViewWidth+28;
@@ -115,18 +121,21 @@ internal sealed partial class Page
         bool hovered=Hover==parent || Hover==child;
         bool linked=Chain.Count>1 && Chain.Contains(parent) && Chain.Contains(child);
         bool focused=Chain.Count<=1 && (highlight || selected==parent || selected==child);
-        float level=hovered ? 1f : linked ? (parent.IsFinished ? .50f : .94f) : focused ? .89f : 0f;
+        bool done=linked && parent.IsFinished;
+        float level=hovered ? 1f : linked ? (done ? .64f : .91f) : focused ? .89f : 0f;
+        var options=ResearchLayoutMod.Options;
+        Color accent=!options.colors ? Neutral : linked ? StepColor(done) : Color.Lerp(Tint(Cards[child].Era),Required,.68f);
         double delta=now-path.LastSeen;
-        if (delta>.3) path.Amount=level;
+        if (delta>.3 || !options.pulses) path.Amount=level;
         else if (delta>0)
             path.Amount+=(level-path.Amount)*(float)(1-Math.Exp(-delta*(level>0 ? 13 : 7)));
+        // A fading branch keeps its last tint when the selection changes.
+        if (level>0) path.Accent=accent;
         path.LastSeen=now;
         float mix=path.Amount;
         bool active=mix>.015f;
-        Color accent=linked ? Required : Color.Lerp(Tint(Cards[child].Era),new Color(.43f,.95f,.97f),.68f);
-        var options=ResearchLayoutMod.Options;
-        var baseColor=new Color(.58f,.64f,.65f,.18f*options.brightness/100f);
-        var line=active ? Color.Lerp(baseColor,accent,mix*.87f) : baseColor;
+        var baseColor=new Color(.58f,.64f,.65f,.18f*options.brightness/100f*(1-.46f*focusAmount));
+        var line=active ? Color.Lerp(baseColor,path.Accent,mix*.87f) : baseColor;
         int first=0;
         foreach (int end in path.Ends)
         {
@@ -137,8 +146,8 @@ internal sealed partial class Page
                 strokes.Add(path.Points,first,end,line);
             first=end;
         }
-        if (!active || !options.pulses || path.Length<1 || (linked && parent.IsFinished && !hovered)) return;
-        pulses.Add((path,child,reverse,accent));
+        if (!active || !options.pulses || path.Length<1 || (done && !hovered)) return;
+        pulses.Add((path,child,reverse,path.Accent));
     }
 
     internal void EndFlow()

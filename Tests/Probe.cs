@@ -544,6 +544,81 @@ public sealed class LayoutProbe : GameComponent
         if (step==14) pressHome=true;
     }
 
+    // The test colony is paused. Exercise a partial project and completion
+    // without advancing the simulation or granting unlocks to a real game.
+    private void CheckProgress(Window w)
+    {
+        if (!GenCommandLine.CommandLineArgPassed("quicktest")) throw new Exception("Test colony required");
+        var page=Pages.Measured(w);
+        var project=rows[1];
+        var manager=Find.ResearchManager;
+        var progress=AccessTools.FieldRefAccess<ResearchManager,Dictionary<ResearchProjectDef,float>>("progress")(manager);
+        if (frame==414)
+        {
+            foreach (var prerequisite in project.prerequisites)
+                progress[prerequisite]=prerequisite.Cost;
+            progress[rows[0]]=rows[0].Cost;
+            progress[project]=project.Cost*.45f;
+            AccessTools.FieldRefAccess<ResearchManager,ResearchProjectDef>("currentProj")(manager)=project;
+            var n=page.Cards[project];
+            Offset(w).x=Math.Clamp(n.X+(n.Width-page.ViewWidth)*.50f,0,Math.Max(0,page.Graph.Width-page.ViewWidth));
+        }
+        if (frame==433)
+        {
+            if (page.StepCount(w,goal)!=(1,3) || !manager.IsCurrentProject(project) ||
+                Math.Abs(project.ProgressPercent-.45f)>.001f || page.IsLink(w,rows[0]) ||
+                !page.IsLink(w,project) || VanillaResearchLayout.Page.Percent(.9999f)!=99 ||
+                VanillaResearchLayout.Page.Percent(0)!=0) throw new Exception("Partial progress failed");
+            Shot("LayoutProgress");
+        }
+        if (frame==436)
+        {
+            progress[project]=project.Cost;
+            AccessTools.FieldRefAccess<ResearchManager,ResearchProjectDef>("currentProj")(manager)=active;
+        }
+        if (frame==440)
+        {
+            var flashes=Traverse.Create(page).Field("completedAt").GetValue<Dictionary<ResearchProjectDef,double>>();
+            if (page.StepCount(w,goal)!=(2,3) || page.IsLink(w,project) || !flashes.ContainsKey(project))
+                throw new Exception("Completion state failed");
+            Shot("LayoutComplete");
+            Log.Message("[LayoutProbe] Progress, completion and direct requirements 1/3 -> 2/3 OK");
+        }
+        if (frame==442)
+        {
+            ResearchLayoutMod.Options.pulses=false;
+            ResearchLayoutMod.Options.colors=false;
+        }
+        if (frame==448)
+        {
+            if (Traverse.Create(page).Field("completedAt").GetValue<Dictionary<ResearchProjectDef,double>>().Count!=0)
+                throw new Exception("Completion animation did not stop");
+            Shot("LayoutNeutral");
+        }
+        if (frame==450)
+        {
+            ResearchLayoutMod.Options.pulses=true;
+            ResearchLayoutMod.Options.colors=true;
+            goal=w.VisibleResearchProjects.Single(p=>p.defName=="PrecisionRifling");
+            var gas=rows.Single(p=>p.defName=="GasOperation");
+            foreach (var prerequisite in gas.prerequisites)
+                progress[prerequisite]=prerequisite.Cost;
+            progress[gas]=gas.Cost*.65f;
+            AccessTools.FieldRefAccess<ResearchManager,ResearchProjectDef>("currentProj")(manager)=gas;
+            w.Select(goal);
+            var a=page.Cards[gas];
+            var b=page.Cards[goal];
+            Offset(w).x=Math.Clamp((a.X+b.X+b.Width-page.ViewWidth)*.5f,0,Math.Max(0,page.Graph.Width-page.ViewWidth));
+        }
+        if (frame==485)
+        {
+            if (!page.Chain.Any(p=>p.IsFinished) || !page.Chain.Any(p=>p!=goal && !p.IsFinished))
+                throw new Exception("Mixed chain failed");
+            Shot("LayoutMixed");
+            Log.Message("[LayoutProbe] Mixed completed and pending research OK");
+        }
+    }
+
     // Some mods (for example Semi-Random Research) let the Research tab open their own
     // window. Capture it, then switch to the standard research window through that mod's
     // own switcher so the layout checks still run with such mods enabled.
@@ -733,8 +808,9 @@ public sealed class LayoutProbe : GameComponent
                 Log.Message("[LayoutProbe] Search OK");
             }
             if (frame>=226 && frame<341) CheckChain(w);
-            if (frame>=341) CheckRows(w);
-            if (frame >= 414)
+            if (frame>=341 && frame<414) CheckRows(w);
+            if (frame>=414) CheckProgress(w);
+            if (frame >= 490)
             {
                 Log.Message("[LayoutProbe] Done.");
                 frame = 0;

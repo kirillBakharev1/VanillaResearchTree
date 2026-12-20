@@ -3,7 +3,7 @@
   <name>Vanilla Research Tree</name>
   <author>Kirillos</author>
   <packageId>kirillos.vanillaresearchlayout</packageId>
-  <modVersion>1.7.0</modVersion>
+  <modVersion>1.8.0</modVersion>
   <supportedVersions><li>1.7</li></supportedVersions>
   <modDependencies>
     <li>

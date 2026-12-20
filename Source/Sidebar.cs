@@ -43,9 +43,19 @@ internal static class SidebarPatch
     internal static void Requirement(Rect rect,ref float y,string text,TipSignal tip,Window w,Project project)
     {
         var page=Pages.Measured(w);
+        bool styled=page!=null && rect.width>=80 && ResearchLayoutMod.Options.chain &&
+            project!=null && !project.IsHidden && text.StartsWith("- ",StringComparison.Ordinal);
         bool link=page!=null && rect.width>=80 && page.IsLink(w,project);
         float start=y;
-        Widgets.Label(rect,ref y,text,tip);
+        var label=rect;
+        if (styled)
+        {
+            label.xMin+=16;
+            text=text.Substring(2);
+        }
+        Widgets.Label(label,ref y,text,tip);
+        if (styled && y>start && Event.current.type==EventType.Repaint)
+            Page.DrawStep(rect.x+6,start+Text.LineHeight*.5f,project.IsFinished);
         if (link && y>start) page.DrawLink(w,project,new Rect(rect.x,start,rect.width,y-start));
     }
 

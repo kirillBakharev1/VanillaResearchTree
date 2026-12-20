@@ -188,10 +188,33 @@ internal static class ProjectPatch
                 foreach (var load in loads) output.Add(new CodeInstruction(load.opcode,load.operand));
                 output.Add(CodeInstruction.Call(typeof(ProjectPatch),nameof(DrawConnection)));
             }
-            else output.Add(op);
+            else
+            {
+                output.Add(op);
+                // Tint only the active button in the research list. Let the
+                // game clip its fill, apply search tint and draw the cost.
+                if (op.opcode==OpCodes.Ldsfld && op.operand is FieldInfo field &&
+                    field.FieldType==typeof(Color))
+                {
+                    if (field.DeclaringType==typeof(TexUI) && field.Name=="ActiveResearchColor")
+                        output.Add(CodeInstruction.Call(typeof(ProjectPatch),nameof(ActiveFill)));
+                    if (field.DeclaringType==typeof(Window) && field.Name=="ActiveProjectLabelColor")
+                        output.Add(CodeInstruction.Call(typeof(ProjectPatch),nameof(ActiveText)));
+                }
+            }
         }
         return output;
     }
+
+    private static Color ActiveFill(Color original)
+    {
+        if (Active==null || !ResearchLayoutMod.Options.progress) return original;
+        return ResearchLayoutMod.Options.colors ? new Color(.035f,.31f,.33f,original.a) :
+            new Color(.24f,.27f,.28f,original.a);
+    }
+
+    private static Color ActiveText(Color original) => Active!=null && ResearchLayoutMod.Options.progress ?
+        new Color(.92f,.97f,.98f,original.a) : original;
 
     // Work on the exact Rect locals used by ListProjects. This keeps cost,
     // progress, hit testing, search and selection in sync with the enlarged frame.
