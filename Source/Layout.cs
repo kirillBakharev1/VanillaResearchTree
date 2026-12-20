@@ -68,7 +68,7 @@ internal sealed class Layout
                     // Keep a short straight approach and reserve most of the
                     // space for the bend. Both grow with the actual fan-out.
                     int extra = gap - Gutter;
-                    int approach = (Gutter + 1) / 3 + (extra + 4) / 8;
+                    int approach = (Gutter + 2) / 4 + (extra + 4) / 8;
                     int bend = Math.Max(54, Gutter + (3 * extra + 2) / 5);
                     int separator = Width + approach;
                     Width = separator + LeadIn + bend;

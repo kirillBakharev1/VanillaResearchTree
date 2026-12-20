@@ -191,6 +191,18 @@ public sealed class LayoutProbe : GameComponent
         return count;
     }
 
+    static void CheckEraGap(int approach,int turn)
+    {
+        int gutter=Layout.Gutter;
+        int minLead=(gutter+2)/4;
+        int maxExtra=Math.Min(gutter*3/4,80);
+        if (approach<minLead || approach>minLead+(maxExtra+4)/8 || turn<Math.Max(54,gutter))
+            throw new Exception($"Invalid era spacing at gutter {gutter}: approach {approach}, turn {turn}");
+        int gap=approach+Layout.LeadIn+turn;
+        if (gutter==104 && (gap<136 || gap>193))
+            throw new Exception($"Unexpected default era gap: {gap}");
+    }
+
     static void Check(VanillaResearchLayout.Page page,string key)
     {
         var g = page.Graph;
@@ -202,10 +214,7 @@ public sealed class LayoutProbe : GameComponent
             var before=g.Bands[i-1]; var after=g.Bands[i];
             int cut=g.Separators[after.Left];
             int approach=cut-before.Right, turn=after.Left-cut-Layout.LeadIn;
-            if (approach<Layout.Gutter/3 || approach>Layout.Gutter/2 || turn<Math.Max(54,Layout.Gutter))
-                throw new Exception("Invalid era spacing");
-            if (Layout.Gutter==104 && (after.Left-before.Right<145 || after.Left-before.Right>202))
-                throw new Exception("Unexpected default era gap");
+            CheckEraGap(approach,turn);
             if (page.Anomaly && g.Divider!=cut) throw new Exception("Anomaly background shifted");
             int n=g.Paths.Keys.Count(link=>link.Item1.X<cut && link.Item2.X>cut);
             Log.Message($"[LayoutProbe] {key} boundary {before.Era}->{after.Era} at {cut}: {n} links OK, gap {after.Left-before.Right}, bend {turn}");
@@ -302,6 +311,8 @@ public sealed class LayoutProbe : GameComponent
                 var simple=new Layout(new List<Node>{a,b},800,false);
                 int simpleLead=simple.Separators[b.X]-a.X-a.Width;
                 int fanLead=spread.Separators[fan[1].X]-root.X-root.Width;
+                CheckEraGap(simpleLead,b.X-simple.Separators[b.X]-Layout.LeadIn);
+                CheckEraGap(fanLead,fan[1].X-start);
                 if (fanLead<=simpleLead || fanLead>=fan[1].X-spread.Separators[fan[1].X])
                     throw new Exception("Era spacing did not adapt to branching");
                 if (b.X-simple.Separators[b.X] != Layout.LeadIn+Math.Max(54,Layout.Gutter))
