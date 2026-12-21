@@ -1,22 +1,23 @@
-[b]Vanilla Research Tree[/b] groups research by era and keeps RimWorld’s familiar look. Pick a technology to see what your colony needs to learn next. You can follow the entire path without interrupting the project already in progress.
+[b]Vanilla Research Tree[/b] keeps the look of RimWorld’s original research window and makes it easier to see how technologies fit together. Projects are grouped by era, with built-in icons and a small progress bar under each era name.
 
-[h1]Follow the prerequisites[/h1]
-Select a project to highlight its research chain on the current tab. Green marks completed steps and gold marks the ones still ahead. The left panel shows how many direct prerequisites you’ve met.
+[b]What do I need to research next?[/b]
+Select a technology to trace its prerequisites. Green lines show what you’ve completed. Gold lines show what’s left. Click a red requirement on the left to find it, even on another tab. Click [b]Goal[/b] to go back. Your colony keeps working on its current project while you browse.
 
-Click a red prerequisite to find its card, even on another available tab. Click [b]Goal[/b] to return to your original project. The target icon beside the search box takes you to your colony’s active research.
-
-[h1]Navigate a large tree[/h1]
+[b]Finding your way around[/b]
 [list]
-[*]Scroll horizontally with the mouse wheel. Hold [b]Shift[/b] to move faster.
-[*]Click an era heading to jump to its first column. The counter and thin bar show how much of that era you’ve completed.
-[*]Tabs stay on one row. Open [b]+N[/b] to see the rest. Search shows the number of matches on each tab.
-[*]Each tab remembers its position until you reload the colony.
+[*]Scroll sideways with the mouse wheel. Hold Shift to move faster, or click an era name to jump to its first column.
+[*]Each tab remembers its position until you reload the colony. Open [b]+N[/b] to see extra tabs. Search shows how many matches each tab contains.
+[*]Click the target beside the search box to return to active research.
+[*]Adjust spacing, colors, icons and animations in the mod settings.
 [/list]
-Adjust spacing, icons, colors, line brightness and scroll speed in the mod settings. You can also turn off animations.
+[b]Tested with[/b]
+[list]
+[*]Vanilla Expanded research tabs
+[*]Research Reinvented: Stepping Stones (Continued)
+[*]Semi-Random Research: P-Fork Continued — use its tree switcher to open the standard research window.
+[/list]
+For [b]RimWorld 1.7[/b]. English and Russian included. Load [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] first. Disable other research tree replacements and sorters.
 
-[h1]Compatibility[/h1]
-[b]RimWorld 1.7[/b] • English and Russian • Requires [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] earlier in the load order.
+Only the interface changes. Research costs, prerequisites and progress stay the same.
 
-Supports projects and tabs added to the standard research window, including Vanilla Expanded. With Semi-Random Research P-Fork Continued, use its tree switcher to open the standard window. Research Icons is optional. If enabled, it supplies the project icons.
-
-Disable Clean Research Sort and other research tree replacements. This mod only changes the interface. Research costs, requirements and progress stay the same.
+[url=https://github.com/kirillBakharev1/VanillaResearchTree]Source code on GitHub[/url]
