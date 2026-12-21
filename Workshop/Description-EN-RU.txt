@@ -1,46 +1,49 @@
 [b]English  •  Русский текст ниже[/b]
 
-[b]Vanilla Research Tree[/b] groups RimWorld’s research projects by era and keeps the familiar look of the game. Pick a project you want to unlock and follow its prerequisites back to the next technology your colony needs.
+[b]Vanilla Research Tree[/b] groups research by era and keeps RimWorld’s familiar look. Pick a technology to see what your colony needs to learn next. You can follow the entire path without interrupting the project already in progress.
 
-[h1]Follow the research path[/h1]
-[list]
-[*]Select a project to highlight its visible prerequisite chain on the current tab.
-[*]Click a red prerequisite in the left panel to jump to its card, even on another available tab.
-[*]Click [b]Goal[/b] to return to the original project. Browsing leaves your colony’s active research alone.
-[/list]
-[h1]Find your way around[/h1]
+[h1]Follow the prerequisites[/h1]
+Select a project to highlight its research chain on the current tab. Green marks completed steps and gold marks the ones still ahead. The left panel shows how many direct prerequisites you’ve met.
+
+Click a red prerequisite to find its card, even on another available tab. Click [b]Goal[/b] to return to your original project. The target icon beside the search box takes you to your colony’s active research.
+
+[h1]Navigate a large tree[/h1]
 [list]
 [*]Scroll horizontally with the mouse wheel. Hold [b]Shift[/b] to move faster.
-[*]Each era has its own icon, color and progress bar. Click the header to jump to the start of that era.
-[*]Search results are counted by tab, so you can see where to look in a large mod list.
-[*]Adjust card spacing, icons, colors, line brightness and scrolling speed. Turn off animated highlights for a quieter view.
+[*]Click an era heading to jump to its first column. The counter and thin bar show how much of that era you’ve completed.
+[*]Tabs stay on one row. Open [b]+N[/b] to see the rest. Search shows the number of matches on each tab.
+[*]Each tab remembers its position until you reload the colony.
 [/list]
-[h1]Requirements and compatibility[/h1]
-Load [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] before Vanilla Research Tree. Designed for [b]RimWorld 1.7[/b]. English and Russian are included.
+Adjust spacing, icons, colors, line brightness and scroll speed in the mod settings. You can also turn off animations.
 
-Works with projects and tabs added through the standard research system, including Vanilla Expanded tabs. Project icons are built in, so Research Icons is optional. Disable Clean Research Sort and other mods that rearrange or replace the research tree.
+[h1]Compatibility[/h1]
+[b]RimWorld 1.7[/b] • English and Russian • Requires [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] earlier in the load order.
 
-This mod changes the interface only. Research costs, prerequisites and progress stay the same.
-[hr][/hr]
+Supports projects and tabs added to the standard research window, including Vanilla Expanded. With Semi-Random Research P-Fork Continued, use its tree switcher to open the standard window. Research Icons is optional. If enabled, it supplies the project icons.
+
+Disable Clean Research Sort and other research tree replacements. This mod only changes the interface. Research costs, requirements and progress stay the same.
+
 [h1]Русский[/h1]
-[b]Vanilla Research Tree[/b] группирует исследования в RimWorld по эпохам и сохраняет привычный стиль игры. Выбери технологию, которую хочешь открыть, и проследи по связям, что колонии нужно изучить в первую очередь.
 
-[h1]Как пройти по цепочке исследований[/h1]
-[list]
-[*]Выбери проект. На текущей вкладке подсветится вся видимая цепочка его требований.
-[*]Нажми на красное название в списке требований слева. Откроется карточка нужной технологии, даже если она на другой доступной вкладке.
-[*]Нажми [b]«К цели»[/b], чтобы вернуться к исходному проекту. Пока ты смотришь дерево, колония продолжает текущее исследование.
-[/list]
-[h1]Навигация и внешний вид[/h1]
+[b]Vanilla Research Tree[/b] группирует технологии по эпохам и сохраняет привычный вид RimWorld. Выбери интересующую технологию, чтобы узнать, что колонии предстоит изучить. Пока ты просматриваешь дерево, текущее исследование продолжается.
+
+[h1]Как добраться до нужной технологии[/h1]
+Выбери проект, и на его вкладке подсветится цепочка исследований. Зелёным отмечены пройденные этапы, золотистым — оставшиеся. Слева видно, сколько прямых требований уже выполнено.
+
+Нажми на красное название требования, чтобы перейти к его карточке, даже если она на другой доступной вкладке. Кнопка [b]«К цели»[/b] вернёт тебя к выбранному проекту, а значок прицела рядом с поиском — к текущему исследованию колонии.
+
+[h1]Навигация по большому дереву[/h1]
 [list]
 [*]Колесо мыши прокручивает дерево по горизонтали. Зажми [b]Shift[/b], чтобы двигаться быстрее.
-[*]У каждой эпохи свой значок, цвет и шкала прогресса. Нажми на заголовок, чтобы перейти к началу эпохи.
-[*]При поиске на вкладках видно количество совпадений. Это особенно удобно, когда в сборке много модов.
-[*]В настройках можно изменить расстояние между карточками, значки, цвета, яркость линий и скорость прокрутки. Анимацию подсветки можно отключить.
+[*]Нажми на название эпохи, чтобы перейти к её началу. Счётчик и тонкая полоска показывают, какая часть эпохи уже изучена.
+[*]Вкладки занимают одну строку. Остальные доступны через [b]+N[/b]. При поиске на каждой вкладке видно число совпадений.
+[*]Дерево запоминает положение каждой вкладки до перезагрузки колонии.
 [/list]
-[h1]Установка и совместимость[/h1]
-Поставь [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] выше Vanilla Research Tree в списке модов. Мод рассчитан на [b]RimWorld 1.7[/b]. В комплекте русский и английский языки.
+В настройках можно изменить расстояние между карточками, значки, цвета, яркость линий и скорость прокрутки, а также отключить анимацию.
 
-Поддерживаются исследования и вкладки, которые другие моды добавляют через стандартную систему игры, в том числе вкладки Vanilla Expanded. Значки технологий уже встроены, поэтому Research Icons можно отключить. Отключи Clean Research Sort и другие моды, которые меняют расположение технологий или заменяют дерево исследований.
+[h1]Совместимость[/h1]
+[b]RimWorld 1.7[/b] • Русский и английский языки • Поставь [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] выше Vanilla Research Tree в списке модов.
 
-Мод меняет только интерфейс. Стоимость, требования и прогресс исследований сохраняются.
+Поддерживаются проекты и вкладки, добавленные в стандартное окно исследований, включая Vanilla Expanded. В Semi-Random Research P-Fork Continued открой стандартное окно через переключатель дерева. Значки технологий уже встроены. Если включён Research Icons, используются его значки.
+
+Отключи Clean Research Sort и другие заменители дерева исследований. Мод меняет только интерфейс. Стоимость, требования и прогресс исследований остаются прежними.

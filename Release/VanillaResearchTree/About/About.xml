@@ -30,5 +30,7 @@
     <li>squishyjellyfish.sleekresearchtab</li>
     <li>lazyfridaystudio.uirethemed.research</li>
   </incompatibleWith>
-  <description>Vanilla Research Tree makes RimWorld’s research tree easier to read while keeping its familiar style. Projects are grouped by era, each with its own icon and progress bar. Highlighted connections show which research projects lead to the technology you want.</description>
+  <description>Vanilla Research Tree groups projects by era and keeps RimWorld’s familiar look. Select a technology to trace its prerequisites, then click a missing requirement to find it on any available tab. Each tab remembers where you were, and the target icon takes you back to your colony’s active research.
+
+Era counters show how much you’ve completed. Adjust spacing, icons, colors and animations in the mod settings. Research costs, requirements and progress stay the same.</description>
 </ModMetaData>

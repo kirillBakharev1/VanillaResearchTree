@@ -64,12 +64,14 @@ public static class Benchmark
         var nodes=Make(rows,size);
         var graph=new Layout(nodes,height,false);
         var result=new System.Text.StringBuilder();
-        result.AppendLine($"{graph.Width},{graph.Height}");
-        foreach (var n in nodes) result.AppendLine($"{n.Id},{n.X},{n.Y}");
+        // Compare the content independently of the outer margins.
+        int inset=nodes.Min(n=>n.X);
+        result.AppendLine($"{graph.Width-2*inset},{graph.Height}");
+        foreach (var n in nodes) result.AppendLine($"{n.Id},{n.X-inset},{n.Y}");
         foreach (var ((a,b),path) in graph.Paths)
         {
             result.Append($"{a.Id}->{b.Id}");
-            foreach (var lane in path) result.Append($",{lane.X}/{lane.Mid}");
+            foreach (var lane in path) result.Append($",{lane.X-inset}/{lane.Mid}");
             result.AppendLine();
         }
         return result.ToString();

@@ -38,9 +38,8 @@ internal sealed class Layout
 {
     internal static int Gap => ResearchLayoutMod.Options.gap;
     internal static int Gutter => ResearchLayoutMod.Options.gutter;
-    // A small breathing room for card outlines, markers and the first column;
-    // the era washes themselves are drawn from the very edge of the pane.
-    internal const int SidePad = 6;
+    // Inset only the outer columns. Era backgrounds still reach both edges.
+    internal const int SidePad = 20;
     internal const int LeadIn = 6;
     internal readonly Dictionary<int,int> Separators = new(); // first column X -> divider X
     internal int Width, Height, Divider = 830;

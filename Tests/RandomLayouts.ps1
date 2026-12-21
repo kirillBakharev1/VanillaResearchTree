@@ -19,6 +19,8 @@ public static class Fuzz
             ns.Add(n);
         }
         var g=new Layout(reverse ? ns.AsEnumerable().Reverse().ToList():ns,height,false);
+        if(ns.Min(n=>n.X)!=Layout.SidePad || g.Width-ns.Max(n=>n.X+n.Width)!=Layout.SidePad)
+            throw new Exception("asymmetric margins "+seed);
         if(ns.Any(n=>n.Y<0 || n.Y+n.Height>height || n.X<0 || n.X+n.Width>g.Width))throw new Exception("bounds "+seed);
         if(ns.Any(n=>n.Parents.Any(p=>p.Column>=n.Column || !g.Paths.ContainsKey((p,n)))))throw new Exception("pre "+seed);
         foreach (var group in ns.GroupBy(n=>n.Column)){

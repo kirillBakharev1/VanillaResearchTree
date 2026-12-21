@@ -259,7 +259,7 @@ public sealed class LayoutProbe : GameComponent
             if (!g.Bands.Any(b=>b.Era == n.Era && n.X >= b.Left && n.X+n.Width <= b.Right)) throw new Exception("Not in era");
         foreach (var a in page.Cards.Values)
         {
-            if (a.X < 0 || a.Y < 0 || a.X+a.Width > g.Width || a.Y+a.Height > g.Height)
+            if (a.X < Layout.SidePad || a.Y < 0 || a.X+a.Width > g.Width-Layout.SidePad || a.Y+a.Height > g.Height)
                 throw new Exception("Out of bounds: " + a.Id);
             foreach (var b in page.Cards.Values.Where(v=>v!=a && v.X==a.X && v.Y>=a.Y))
                 gap = Math.Min(gap,b.Y-a.Y-a.Height);
@@ -894,6 +894,21 @@ public sealed class LayoutProbe : GameComponent
                 if (Offset(w).y != 0) throw new Exception("Vertical shift");
                 Check(Pages.Get(w,ResearchTabDefOf.Main),"Reduced height");
                 Shot("LayoutFocus");
+            }
+            if (frame == 99)
+            {
+                var page=Pages.Measured(w);
+                page.Resume(w,page.Graph.Width);
+            }
+            if (frame == 105)
+            {
+                var page=Pages.Measured(w);
+                var cards=page.Cards.Values;
+                float margin=Offset(w).x+page.ViewWidth-cards.Max(n=>n.X+n.Width);
+                if (cards.Min(n=>n.X)!=Layout.SidePad || Math.Abs(margin-Layout.SidePad)>1)
+                    throw new Exception("Unbalanced outer margins: "+margin);
+                Log.Message($"[LayoutProbe] Outer margins {Layout.SidePad} / {margin}");
+                Shot("LayoutEnd");
             }
             if (frame == 108) w.windowRect.yMin -= 170;
             if (frame == 115 && ModsConfig.AnomalyActive)
