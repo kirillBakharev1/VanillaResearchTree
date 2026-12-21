@@ -20,4 +20,4 @@
 
 Мод меняет только интерфейс. Стоимость, требования и прогресс исследований остаются прежними.
 
-[url=https://github.com/kirillBakharev1/VanillaResearchTree]Исходный код на GitHub[/url]
+[url=https://github.com/kirillBakharev1/VanillaResearchTree]Исходный код на GitHub[/url] · Лицензия MIT

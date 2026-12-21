@@ -31,3 +31,7 @@
 - [Скриншоты версии 2.0.0](Workshop/Screenshots)
 - [Vanilla Research Tree в Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3856943448)
 - [Собранный релиз](Release/VanillaResearchTree)
+
+## Лицензия
+
+Исходный код мода доступен по [лицензии MIT](LICENSE). Права на RimWorld и сторонние материалы остаются у их владельцев.

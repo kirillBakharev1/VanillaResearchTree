@@ -20,4 +20,4 @@ For [b]RimWorld 1.7[/b]. English and Russian included. Load [url=https://steamco
 
 Only the interface changes. Research costs, prerequisites and progress stay the same.
 
-[url=https://github.com/kirillBakharev1/VanillaResearchTree]Source code on GitHub[/url]
+[url=https://github.com/kirillBakharev1/VanillaResearchTree]Source code on GitHub[/url] · Open source under the MIT License

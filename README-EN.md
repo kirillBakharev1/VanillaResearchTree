@@ -57,3 +57,7 @@ Use the mouse wheel to scroll sideways. Hold Shift to scroll faster. Click anywh
 Projects and tabs added by content mods are read from the standard research definitions. Custom research windows may require a separate compatibility patch. This mod does not change research costs, requirements or saved progress.
 
 Semi-Random Research: P-Fork Continued works alongside this mod: Semi-Random offers projects in its own window, and Vanilla Research Tree is shown in the standard research window, which that mod's tree switch button opens. While another mod owns the Research tab, the mod settings show a short hint. Research window replacements listed in incompatibleWith in About.xml are blocked from loading together with this mod.
+
+## License
+
+The mod’s source code is available under the [MIT License](LICENSE). RimWorld and third-party materials remain the property of their respective owners.

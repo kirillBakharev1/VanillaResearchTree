@@ -22,7 +22,7 @@ For [b]RimWorld 1.7[/b]. English and Russian included. Load [url=https://steamco
 
 Only the interface changes. Research costs, prerequisites and progress stay the same.
 
-[url=https://github.com/kirillBakharev1/VanillaResearchTree]Source code on GitHub[/url]
+[url=https://github.com/kirillBakharev1/VanillaResearchTree]Source code on GitHub[/url] · Open source under the MIT License
 
 [h1]Русский[/h1]
 
@@ -48,4 +48,4 @@ Only the interface changes. Research costs, prerequisites and progress stay the 
 
 Мод меняет только интерфейс. Стоимость, требования и прогресс исследований остаются прежними.
 
-[url=https://github.com/kirillBakharev1/VanillaResearchTree]Исходный код на GitHub[/url]
+[url=https://github.com/kirillBakharev1/VanillaResearchTree]Исходный код на GitHub[/url] · Лицензия MIT
