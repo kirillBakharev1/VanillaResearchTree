@@ -635,6 +635,83 @@ public sealed class LayoutProbe : GameComponent
         Log.Message("[LayoutProbe] Switched to standard research window via "+switcher.FullName+".SwitchToPreferredTree");
     }
 
+    private void CheckNavigation(Window w)
+    {
+        void Expect(float x)
+        {
+            if (Math.Abs(Offset(w).x-x)>1 || Offset(w).y!=0)
+                throw new Exception($"Position at {frame}: {Offset(w)} expected {x}");
+        }
+        if (frame==490)
+        {
+            foreach (int width in new[]{100,180,375,780,1400,2400})
+            for (int count=1;count<=80;count++)
+            for (int activeIndex=0;activeIndex<count;activeIndex++)
+            {
+                int slots=ResearchTabs.Slots(width,count);
+                var ids=Enumerable.Range(0,slots).Select(i=>ResearchTabs.Index(i,slots,activeIndex)).ToArray();
+                if (!ids.Contains(activeIndex) || ids.Distinct().Count()!=slots || ids.Any(i=>i<0 || i>=count))
+                    throw new Exception("Invalid tab slots");
+            }
+            Offset(w)=new Vector2(411,0);
+        }
+        if (frame==496 && ModsConfig.AnomalyActive) w.CurTab=ResearchTabDefOf.Anomaly;
+        if (frame==500 && ModsConfig.AnomalyActive) Offset(w)=new Vector2(213,0);
+        if (frame==506 && ModsConfig.AnomalyActive) w.CurTab=ResearchTabDefOf.Main;
+        if (frame==511)
+        {
+            Expect(411);
+            if (ModsConfig.AnomalyActive) w.CurTab=ResearchTabDefOf.Anomaly;
+        }
+        if (frame==517)
+        {
+            Expect(ModsConfig.AnomalyActive ? 213 : 411);
+            Find.MainTabsRoot.EscapeCurrentTab(false);
+        }
+        if (frame==522) Find.MainTabsRoot.SetCurrentTab(MainButtonDefOf.Research,false);
+        if (frame==528)
+        {
+            if (ModsConfig.AnomalyActive && w.CurTab!=ResearchTabDefOf.Anomaly)
+                throw new Exception("Wrong tab after reopening");
+            Expect(ModsConfig.AnomalyActive ? 213 : 411);
+            Log.Message("[LayoutProbe] Adaptive tabs, independent offsets and reopen OK");
+            ResearchLayoutMod.Options.chain=false;
+            ResearchTabs.GoToCurrent(w);
+        }
+        if (frame==532)
+        {
+            var page=Pages.Measured(w);
+            Traverse.Create(page).Field("started").SetValue(Time.realtimeSinceStartupAsDouble-.5);
+            page.AnimateScroll(w);
+        }
+        if (frame==539)
+        {
+            var page=Pages.Measured(w);
+            var target=Find.ResearchManager.GetProject(null);
+            if (target==null || target!=VanillaResearchLayout.Page.Selected(w) || w.CurTab!=target.tab)
+                throw new Exception("Current research focus failed");
+            var n=page.Cards[target];
+            Expect(Math.Clamp(n.X+(n.Width-page.ViewWidth)*.5f,0,Math.Max(0,page.Graph.Width-page.ViewWidth)));
+            ResearchLayoutMod.Options.chain=true;
+            Shot("LayoutCurrent");
+            Log.Message("[LayoutProbe] Current research jump OK");
+        }
+        if (frame==543)
+        {
+            var raw=(System.Collections.IEnumerable)AccessTools.Field(typeof(Window),"tabs").GetValue(w);
+            var tabs=raw.Cast<TabRecord>().ToList();
+            if (tabs.Count<10) return;
+            int activeIndex=tabs.FindIndex(t=>t.Selected);
+            var menu=ResearchTabs.More(tabs,4,activeIndex,false);
+            if (menu.Count!=tabs.Count-4) throw new Exception("Missing overflow options");
+            var expected=Traverse.Create(tabs[^1]).Field("def").GetValue<ResearchTabDef>();
+            AccessTools.FieldRefAccess<FloatMenuOption,Action>("action")(menu[^1])();
+            if (w.CurTab!=expected) throw new Exception("Overflow action failed");
+            Log.Message($"[LayoutProbe] {tabs.Count} tabs, overflow action OK");
+        }
+        if (frame==550) Shot("LayoutOverflow");
+    }
+
     public override void GameComponentUpdate()
     {
         if (frame == 0 || LongEventHandler.AnyEventNowOrWaiting) return;
@@ -809,8 +886,9 @@ public sealed class LayoutProbe : GameComponent
             }
             if (frame>=226 && frame<341) CheckChain(w);
             if (frame>=341 && frame<414) CheckRows(w);
-            if (frame>=414) CheckProgress(w);
-            if (frame >= 490)
+            if (frame>=414 && frame<490) CheckProgress(w);
+            if (frame>=490) CheckNavigation(w);
+            if (frame >= 553)
             {
                 Log.Message("[LayoutProbe] Done.");
                 frame = 0;

@@ -254,6 +254,11 @@ internal sealed partial class Page
     private float from, target;
     private double started;
     private bool jumping;
+    internal void Resume(Window w,float x)
+    {
+        jumping=false;
+        Scroll(w)=new Vector2(Math.Clamp(x,0,Math.Max(0,Graph.Width-ViewWidth)),0);
+    }
     internal void AnimateScroll(Window window)
     {
         if (!jumping) return;
@@ -363,7 +368,7 @@ internal sealed partial class Page
         }
     }
 
-    // Keep progress beside the counter even when most of the era is off screen.
+    // Keep the title, count and underline together at the visible start of the era.
     private void DrawBand(Window w,int i,Band b,float start,float end,LayoutSettings s,bool over,bool canJump)
     {
         Color c=b.Tint;
@@ -403,23 +408,21 @@ internal sealed partial class Page
         Text.Font=GameFont.Small;
         float labelWidth=Text.CalcSize(b.Title).x;
         float counter=s.progress ? (float)Math.Ceiling(Text.CalcSize(b.Counter).x)+2 : 0;
-        bool showCount=s.progress && right-left>=labelWidth+counter+12;
+        bool showCount=s.progress && right-left>=labelWidth+counter+20;
         float textEnd=right;
         if (showCount)
         {
-            GUI.color=Color.Lerp(c,Color.white,.45f);
+            float countLeft=left+labelWidth+20;
+            Box(countLeft-10,HeaderInset+13,1,13,c,.35f);
+            GUI.color=Color.Lerp(c,Color.white,.35f);
             Text.Anchor=TextAnchor.MiddleRight;
-            Widgets.Label(new Rect(right-counter,HeaderInset,counter,HeaderHeight),b.Counter);
-            textEnd=right-counter-12;
+            Widgets.Label(new Rect(countLeft,HeaderInset,counter,HeaderHeight),b.Counter);
+            textEnd=countLeft-14;
             GUI.color=Color.white;
-            float meter=Math.Min(128,(float)Math.Floor(textEnd-left-labelWidth-20));
-            if (meter>=40)
-            {
-                Box(textEnd-meter,HeaderInset+18,meter,4,c,.18f);
-                if (b.Done>0)
-                    Box(textEnd-meter,HeaderInset+18,Math.Max(1,(float)Math.Round(meter*b.Done/b.Projects.Length)),4,c,.95f);
-                textEnd-=meter+10;
-            }
+            float meter=countLeft+counter-left;
+            Box(left,HeaderInset+34,meter,2,c,.17f);
+            if (b.Done>0)
+                Box(left,HeaderInset+34,Math.Max(1,(float)Math.Round(meter*b.Done/b.Projects.Length)),2,c,.9f);
         }
         float space=textEnd-left;
         Text.Anchor=TextAnchor.MiddleLeft;

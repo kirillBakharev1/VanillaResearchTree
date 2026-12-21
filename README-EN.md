@@ -1,4 +1,4 @@
-# Vanilla Research Tree 1.8.0
+# Vanilla Research Tree 1.9.0
 
 A research window mod for RimWorld 1.7 by Kirillos. Requires Harmony.
 
@@ -22,7 +22,7 @@ Open the mod settings list and select Vanilla Research Tree. The strip at the to
 
 ## Tab symbols
 
-The era progress bar stays beside its counter as you scroll. On narrow headers the title takes priority. Vanilla Expanded uses stacked layers. For other modded tabs, the mod checks the defName and English or Russian label. If neither identifies a subject, a strict majority of visible project names can determine the icon. Mixed tabs use layers. Keyword matching is approximate. In tight spaces tab labels take priority over icons.
+The era counter sits next to the title. A thin line beneath them shows how much of that era is complete. On narrow headers the title takes priority. Vanilla Expanded uses stacked layers. For other modded tabs, the mod checks the defName and English or Russian label. If neither identifies a subject, a strict majority of visible project names can determine the icon. Mixed tabs use layers. Keyword matching is approximate. In tight spaces tab labels take priority over icons.
 
 An optional entry in a ResearchTabDef's modExtensions explicitly sets the icon.
 
@@ -43,6 +43,8 @@ Select a project to trace its visible prerequisites on this tab. Gold lines mark
 Click a red prerequisite in the left panel, including one without a connecting line, to open its tab and locate its card. Click **Goal** beside the prerequisites heading to return to the original project and tab. Browsing leaves the selection and current research unchanged. Clicking a card selects a new goal.
 
 Disable **Prerequisite chain** in the navigation settings to highlight only direct links.
+
+Tabs stay in one row. Click +N to open the remaining tabs. The selected tab stays visible. Use the target icon near search to jump to active research. Each tab remembers its horizontal position until the colony is reloaded.
 
 The top tabs show completed and total projects for unlocked tabs. During a search, each tab shows its match count. Hover over a tab for details.
 

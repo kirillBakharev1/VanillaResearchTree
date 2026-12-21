@@ -62,6 +62,76 @@ internal static class ResearchTabs
         foreach (var item in counts.Values) item.Refresh();
     }
 
+    internal static float Height<T>(Rect area,List<T> tabs,float min,float max) where T:TabRecord =>
+        ResearchLayoutMod.Options.styledTabs && tabs.Count>0 && area.width>=min ? 32f :
+            TabDrawer.GetOverflowTabHeight(area,tabs,min,max);
+
+    internal const int MoreWidth=64;
+    internal static int Slots(float width,int count)
+    {
+        if (count<=1 || width>=count*148f) return count;
+        return Math.Max(1,(int)((width-MoreWidth)/148f));
+    }
+
+    // Keep the tab order stable. Only the last slot changes when the
+    // selected project is in a tab that would otherwise be hidden.
+    internal static int Index(int slot,int slots,int active) =>
+        slot==slots-1 && active>=slots ? active : slot;
+
+    private static void Activate(TabRecord tab)
+    {
+        if (tab==null || tab.Selected) return;
+        SoundDefOf.RowTabSelect.PlayOneShotOnCamera();
+        tab.clickedAction?.Invoke();
+    }
+
+    internal static List<FloatMenuOption> More<T>(List<T> tabs,int slots,int active,bool searching) where T:TabRecord
+    {
+        var options=new List<FloatMenuOption>();
+        for (int i=slots-1;i<tabs.Count;i++)
+        {
+            if (i==Index(slots-1,slots,active)) continue;
+            var tab=tabs[i];
+            var def=Definition(tab);
+            string label=tab.label ?? def.defName;
+            if (counts.TryGetValue(def,out var item) && Find.ResearchManager.TabInfoVisible(def))
+            {
+                if (searching) label+="   ("+item.matches+")";
+                else if (ResearchLayoutMod.Options.progress) label+="   "+item.progress;
+            }
+            options.Add(new FloatMenuOption(label,()=>Activate(tab)));
+        }
+        return options;
+    }
+
+    internal static Project Current(Window w)
+    {
+        var manager=Find.ResearchManager;
+        bool CanShow(Project p) => p?.tab!=null && !p.IsHidden && manager.TabInfoVisible(p.tab)
+            && w.VisibleResearchProjects.Contains(p);
+        var main=manager.GetProject(null);
+        if (!CanShow(main)) main=null;
+        if (!ModsConfig.AnomalyActive) return main;
+        var selected=Page.Selected(w);
+        Project other=null;
+        foreach (var entry in manager.CurrentAnomalyKnowledgeProjects)
+        {
+            var p=entry.project;
+            if (!CanShow(p)) continue;
+            if (p.tab==w.CurTab && p==selected) return p;
+            other??=p;
+        }
+        return other!=null && other.tab==w.CurTab ? other : main ?? other;
+    }
+
+    internal static void GoToCurrent(Window w)
+    {
+        var p=Current(w);
+        if (p==null) return;
+        w.Select(p);
+        Pages.Visit(w,p,p);
+    }
+
     internal static TabRecord Draw<T>(Rect area,List<T> tabs,float min,float max,Window w) where T:TabRecord
     {
         var settings=ResearchLayoutMod.Options;
@@ -80,37 +150,67 @@ internal static class ResearchTabs
             GUI.color=Color.white;
             bool searching=Search(w).filter.Active;
             Count(w,searching);
-            // Match the exact row budget already reserved by RimWorld.
-            int rows=Math.Max(1,Mathf.CeilToInt(tabs.Count*min/area.width));
-            int columns=(tabs.Count+rows-1)/rows;
-            float cell=Math.Min(max+8,(float)Math.Floor(area.width/columns));
-            for (int i=0;i<tabs.Count;i++)
+            var current=area.width>=220 ? Current(w) : null;
+            float available=area.width-(current==null ? 0 : 36);
+            int columns=Slots(available,tabs.Count);
+            int active=tabs.FindIndex(t=>t.Selected);
+            float more=columns<tabs.Count ? MoreWidth : 0;
+            float cell=Math.Min(max+8,(float)Math.Floor((available-more)/columns));
+            for (int i=0;i<columns;i++)
             {
-                var tab=tabs[i];
+                var tab=tabs[Index(i,columns,active)];
                 var def=Definition(tab);
-                var rect=new Rect(area.x+i%columns*cell,area.y+i/columns*31,cell-4,30);
+                var rect=new Rect(area.x+i*cell,area.y,cell-4,30);
                 counts.TryGetValue(def,out var item);
                 if (DrawTab(rect,tab,def,item,searching)) clicked=tab;
+            }
+            Text.Font=GameFont.Small;
+            Text.Anchor=TextAnchor.MiddleCenter;
+            if (more>0)
+            {
+                var r=new Rect(area.x+columns*cell,area.y,more-4,30);
+                Widgets.DrawBoxSolid(r,new Color(.16f,.18f,.19f));
+                Widgets.DrawHighlightIfMouseover(r);
+                Widgets.Label(r,"+"+(tabs.Count-columns));
+                if (Mouse.IsOver(r)) TooltipHandler.TipRegion(r,"VRL_MoreTabs".Translate());
+                if (Widgets.ButtonInvisible(r))
+                    Find.WindowStack.Add(new FloatMenu(More(tabs,columns,active,searching)));
+            }
+            if (current!=null)
+            {
+                var r=new Rect(area.xMax-34,area.y,30,30);
+                Widgets.DrawHighlightIfMouseover(r);
+                DrawTarget(r.center,Mouse.IsOver(r) ? Color.white : Page.Accent(4));
+                if (Mouse.IsOver(r)) TooltipHandler.TipRegion(r,"VRL_Current".Translate(current.LabelCap));
+                if (Widgets.ButtonInvisible(r)) GoToCurrent(w);
             }
 
             // Reuse the measured page only. Constructing it before the scroll
             // viewport has been measured would give it the wrong row count.
             if (settings.badges && Pages.Measured(w) is Page page && Find.ResearchManager.TabInfoVisible(w.CurTab))
             {
-                float free=area.width-columns*cell-14;
-                page.Shortcuts(w,area.xMax-6,area.y,free);
+                float free=available-columns*cell-more-14;
+                page.Shortcuts(w,area.x+available-6,area.y,free);
             }
         }
         finally
         {
             GUI.color=color; Text.Anchor=anchor; Text.Font=font; Text.WordWrap=wrap;
         }
-        if (clicked!=null && !clicked.Selected)
-        {
-            SoundDefOf.RowTabSelect.PlayOneShotOnCamera();
-            clicked.clickedAction?.Invoke();
-        }
+        Activate(clicked);
         return clicked;
+    }
+
+    private static void DrawTarget(Vector2 center,Color tint)
+    {
+        float x=Mathf.Round(center.x), y=Mathf.Round(center.y);
+        Widgets.DrawBoxSolid(new Rect(x-2,y-2,4,4),tint);
+        for (int i=-1;i<=1;i+=2)
+        for (int j=-1;j<=1;j+=2)
+        {
+            Widgets.DrawBoxSolid(new Rect(x+(i<0 ? -9 : 3),y+(j<0 ? -9 : 7),6,2),tint);
+            Widgets.DrawBoxSolid(new Rect(x+(i<0 ? -9 : 7),y+(j<0 ? -7 : 3),2,4),tint);
+        }
     }
 
     private static bool DrawTab(Rect r,TabRecord tab,ResearchTabDef def,Summary item,bool searching)

@@ -51,6 +51,11 @@ internal static class ScrollPatch
             }
             if (op.operand is MethodInfo m)
             {
+                if (m.DeclaringType == typeof(TabDrawer) && m.Name == "GetOverflowTabHeight" && m.IsGenericMethod)
+                {
+                    op.operand=AccessTools.Method(typeof(ResearchTabs),nameof(ResearchTabs.Height))
+                        .MakeGenericMethod(m.GetGenericArguments());
+                }
                 if (m.DeclaringType == typeof(TabDrawer) && m.Name == "DrawTabsOverflow" && m.IsGenericMethod)
                 {
                     // Keep the original record list, callbacks and row height. Only
@@ -98,10 +103,14 @@ internal static class ScrollPatch
         var page = Pages.Get(window,window.CurTab,(int)content.height - 4);
         if (page == null) return;
         page.ViewWidth = (int)outer.width - 2;
+        TreePosition.Restore(window,page);
         Pages.FocusVisit(window,page);
         page.AnimateScroll(window);
         content.width = Math.Max(outer.width - 2,page.Graph.Width);
     }
+
+    static void Postfix(Window __instance,Vector2 ___rightScrollPosition) =>
+        TreePosition.Remember(__instance,___rightScrollPosition.x);
 
     private static float Divider(float original, Window w) => Pages.Get(w,w.CurTab)?.Graph.Divider ?? original;
 

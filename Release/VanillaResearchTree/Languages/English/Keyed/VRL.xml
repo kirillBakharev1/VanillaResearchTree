@@ -45,7 +45,9 @@
   <VRL_Conflict>Disable Clean Research Sort to activate this layout.</VRL_Conflict>
   <VRL_OtherWindow>Another mod owns the Research tab. Open the standard window with its tree switch button to see this tree.</VRL_OtherWindow>
   <VRL_StyledTabs>Enhanced tabs and era shortcuts</VRL_StyledTabs>
-  <VRL_StyledTabsTip>Show progress on each tab and the number of matches while searching. Use the symbols beside the search box to jump to an era when space allows. Turn this off to restore the original tabs.</VRL_StyledTabsTip>
+  <VRL_StyledTabsTip>Keep tabs in one row. Open +N to see the rest or use the target icon to find active research. Turn this off to restore the original tabs.</VRL_StyledTabsTip>
+  <VRL_MoreTabs>More research tabs</VRL_MoreTabs>
+  <VRL_Current>Go to active research — {0}</VRL_Current>
   <VRL_Matches>Search results</VRL_Matches>
   <VRL_Jump>Jump to {0}</VRL_Jump>
   <VRL_Chain>Prerequisite chain</VRL_Chain>

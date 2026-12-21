@@ -206,7 +206,7 @@ internal static partial class Pages
     internal static void FocusVisit(Window w,Page page)
     {
         if (origin==null) return;
-        if (owner!=w || !ResearchLayoutMod.Options.chain || Page.Selected(w)!=origin ||
+        if (owner!=w || (!ResearchLayoutMod.Options.chain && Preview!=null) || Page.Selected(w)!=origin ||
             w.CurTab!=(Preview ?? origin).tab || origin.IsHidden || Preview?.IsHidden==true)
         {
             ClearVisit();
