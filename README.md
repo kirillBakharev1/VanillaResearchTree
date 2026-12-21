@@ -1,5 +1,7 @@
 # Vanilla Research Tree 2.0.0
 
+**[English guide](README-EN.md)**
+
 Аккуратное дерево исследований для RimWorld 1.7 в привычном стиле игры: проекты сгруппированы по эпохам, видны связи требований и прогресс. Автор — Kirillos, требуется Harmony.
 
 ## Что умеет
@@ -26,7 +28,6 @@
 ## Ссылки
 
 - [Подробное руководство (RU)](Docs/Guide-RU.md)
-- [English guide](README-EN.md)
 - [Проверка совместимости и производительности 2.0.0](Tests/Release-2.0.0.md)
 - [Скриншоты версии 2.0.0](Workshop/Screenshots)
 - [Vanilla Research Tree в Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3856943448)
