@@ -28,5 +28,6 @@
 - [Подробное руководство (RU)](Docs/Guide-RU.md)
 - [English guide](README-EN.md)
 - [Проверка совместимости и производительности 2.0.0](Tests/Release-2.0.0.md)
-- [Скриншоты и галерея](Screenshots/1.7.5041-1280x720/gallery.html)
+- [Скриншоты версии 2.0.0](Workshop/Screenshots)
+- [Vanilla Research Tree в Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3856943448)
 - [Собранный релиз](Release/VanillaResearchTree)
