@@ -1,4 +1,4 @@
-# Vanilla Research Tree
+# Vanilla Research Tree 2.0.0
 
 Аккуратное дерево исследований для RimWorld 1.7 в привычном стиле игры: проекты сгруппированы по эпохам, видны связи требований и прогресс. Автор — Kirillos, требуется Harmony.
 
@@ -20,12 +20,13 @@
 ## Совместимость
 
 - **Semi-Random Research: P-Fork Continued** работает вместе: его окно выбирает проекты, а дерево открывается в стандартном окне исследований кнопкой переключения дерева.
-- Другие заменители окна исследований перечислены в `incompatibleWith` в `About/About.xml`.
+- Если включён один из модов из `incompatibleWith` в `About/About.xml`, Vanilla Research Tree оставляет ему управление окном и пишет идентификатор конфликта в журнал.
 - **Research Icons** можно оставить: значки будет задавать он.
 
 ## Ссылки
 
 - [Подробное руководство (RU)](Docs/Guide-RU.md)
 - [English guide](README-EN.md)
+- [Проверка совместимости и производительности 2.0.0](Tests/Release-2.0.0.md)
 - [Скриншоты и галерея](Screenshots/1.7.5041-1280x720/gallery.html)
 - [Собранный релиз](Release/VanillaResearchTree)

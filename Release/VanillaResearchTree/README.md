@@ -1,4 +1,4 @@
-# Vanilla Research Tree 1.9.0
+# Vanilla Research Tree 2.0.0
 
 RimWorld 1.7 · Kirillos · Harmony
 

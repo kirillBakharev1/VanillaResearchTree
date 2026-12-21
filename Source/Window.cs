@@ -20,9 +20,11 @@ public sealed partial class ResearchLayoutMod : Mod
     public ResearchLayoutMod(ModContentPack pack) : base(pack)
     {
         Options=GetSettings<LayoutSettings>();
-        if (ModsConfig.IsActive("leo.cleanresearchsort"))
+        // Use the same conflict list that RimWorld shows in its mod manager.
+        var conflict=pack.ModMetaData?.IncompatibleWith?.FirstOrDefault(id=>ModsConfig.IsActive(id));
+        if (conflict!=null)
         {
-            Log.Warning("[Vanilla Research Tree] Clean Research Sort is active. Layout disabled.");
+            Log.Warning($"[Vanilla Research Tree] Incompatible research UI {conflict} is active. Layout disabled.");
             return;
         }
         var harmony = new Harmony(Id);
@@ -52,8 +54,13 @@ internal sealed partial class Page
     private static Func<Project,float> IconMethod(string name)
     {
         if (!ModsConfig.IsActive("sk.researchicons")) return null;
-        return AccessTools.TypeByName("Research_Icons.ResearchProjectIconResolver")?
-            .GetMethod(name, AccessTools.all)?.CreateDelegate<Func<Project,float>>();
+        var method=AccessTools.TypeByName("Research_Icons.ResearchProjectIconResolver")?
+            .GetMethod(name,BindingFlags.Static|BindingFlags.Public|BindingFlags.NonPublic,
+                null,new[]{typeof(Project)},null);
+        if (method?.ReturnType==typeof(float) && !method.ContainsGenericParameters)
+            return method.CreateDelegate<Func<Project,float>>();
+        Log.Warning($"[Vanilla Research Tree] Research Icons {name} unavailable. Using default dimensions.");
+        return null;
     }
 
     internal Page(Window window, ResearchTabDef tab,int height)
@@ -105,6 +112,47 @@ internal static partial class Pages
 {
     private static Window owner;
     private static List<Project> projects;
+    private static ResearchManager manager;
+    private static readonly HashSet<Project> visible=new();
+    private static readonly List<(Project project,ResearchTabDef tab)> snapshot=new();
+    private static int checkedFrame=-1;
+    internal static int Revision { get; private set; }
+
+    // A mod can edit the same list in place, including swapping two entries
+    // without changing its size. Share one membership index across the UI.
+    internal static void Sync(Window w)
+    {
+        var list=w.VisibleResearchProjects;
+        int frame=Time.frameCount;
+        if (owner==w && manager==Find.ResearchManager && projects==list && snapshot.Count==list.Count)
+        {
+            if (checkedFrame==frame) return;
+            checkedFrame=frame;
+            int i=0;
+            while (i<list.Count && snapshot[i].project==list[i] && snapshot[i].tab==list[i].tab) i++;
+            if (i==list.Count) return;
+        }
+        ClearVisit();
+        pages.Clear();
+        visible.Clear();
+        snapshot.Clear();
+        foreach (var p in list)
+        {
+            visible.Add(p);
+            snapshot.Add((p,p.tab));
+        }
+        projects=list;
+        owner=w;
+        manager=Find.ResearchManager;
+        checkedFrame=frame;
+        Revision++;
+    }
+
+    internal static bool Contains(Window w,Project p)
+    {
+        Sync(w);
+        return visible.Contains(p);
+    }
     private static int height;
     private static (int,int,bool,bool) signature;
     private static readonly Dictionary<ResearchTabDef,Page> pages = new();
@@ -115,16 +163,13 @@ internal static partial class Pages
     internal static Page Get(Window w, ResearchTabDef tab, int available = 0)
     {
         if (tab == null || Edit(w)) return null;
-        var list = w.VisibleResearchProjects;
+        Sync(w);
         var settings=ResearchLayoutMod.Options;
         var current=(settings.gap,settings.gutter,settings.colors,settings.projectIcons);
-        if (owner != w || projects != list || height != UI.screenHeight || signature != current)
+        if (height != UI.screenHeight || signature != current)
         {
-            if (owner!=w || projects!=list) ClearVisit();
             pages.Clear();
             signature=current;
-            owner = w;
-            projects = list;
             height = UI.screenHeight;
         }
         if (!pages.TryGetValue(tab, out var page) || (available > 0 && page != null && page.Available != available))
@@ -132,6 +177,7 @@ internal static partial class Pages
             try { page = new Page(w,tab,available > 0 ? available : UI.screenHeight-180); }
             catch (Exception e)
             {
+                page=null;
                 Log.ErrorOnce("[Vanilla Research Tree] Original layout restored for " + tab.defName + ". " + e, 197343);
             }
             pages[tab] = page;

@@ -1,4 +1,4 @@
-# Vanilla Research Tree 1.9.0
+# Vanilla Research Tree 2.0.0
 
 A research window mod for RimWorld 1.7 by Kirillos. Requires Harmony.
 
@@ -7,6 +7,8 @@ The tree uses the available height to keep related projects close together. It t
 ## Installation
 
 Copy the VanillaResearchTree folder from the release archive into RimWorld/Mods. Enable it after Harmony and any optional content mods. Disable Clean Research Sort and other research window replacements before restarting RimWorld.
+
+When a mod listed under `incompatibleWith` in About/About.xml is active, Vanilla Research Tree leaves the research window to that mod and logs its package ID.
 
 Research Icons is optional. When it is active, it supplies the icons on project cards. Disable it and restart RimWorld to use the built-in project icons or hide them. Era symbols work in both modes.
 

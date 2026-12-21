@@ -58,7 +58,7 @@ internal sealed partial class Page
 
     private static bool Visible(Window w,Project p) =>
         p?.tab!=null && !p.IsHidden && Find.ResearchManager.TabInfoVisible(p.tab)
-            && w.VisibleResearchProjects.Contains(p);
+            && Pages.Contains(w,p);
 
     internal static Project Selected(Window w) => Selection(w);
 
@@ -112,15 +112,17 @@ internal sealed partial class Page
         finally { GUI.color=old; }
     }
 
+    private readonly HashSet<Project> directSteps=new();
     internal (int done,int total) StepCount(Window w,Project source)
     {
         int done=0,total=0;
+        directSteps.Clear();
         void Count(List<Project> list)
         {
             if (list==null) return;
             foreach (var p in list)
             {
-                if (!Visible(w,p)) continue;
+                if (p==null || p==source || !directSteps.Add(p) || !Visible(w,p)) continue;
                 total++;
                 if (p.IsFinished) done++;
             }

@@ -1,4 +1,4 @@
-# Vanilla Research Tree 1.9.0
+# Vanilla Research Tree 2.0.0
 
 Экспериментальная версия для RimWorld 1.7. Автор — Kirillos. Требуется Harmony.
 
@@ -6,7 +6,7 @@
 
 ## Как включить
 
-1. Отключи Clean Research Sort и другие сортировщики или заменители окна исследований. Если Clean Research Sort включён, Vanilla Research Tree пропустит установку своих патчей и запишет предупреждение в журнал.
+1. Отключи Clean Research Sort и другие сортировщики или заменители окна исследований. Если активен любой мод из списка `incompatibleWith` в `About/About.xml`, Vanilla Research Tree пропускает установку патчей и пишет идентификатор конфликта в журнал.
 2. Для встроенных значков отключи Research Icons. Если оставить оба мода, значки и ширину рамок задаёт Research Icons. Встроенный набор при этом автоматически отключается.
 3. Включи Vanilla Research Tree после Harmony, Stepping Stones (Continued) и Research Icons, если эти моды используются. Перезапусти игру.
 

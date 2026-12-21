@@ -11,7 +11,10 @@ internal sealed class Node
     internal readonly int Width, Height;
     internal readonly float HintY, HintX;
     internal readonly int Era;
-    internal readonly List<Node> Parents = new(), Children = new();
+    // Routing lanes have neighbors but never participate in research dependencies.
+    private List<Node> parents,children;
+    internal List<Node> Parents => parents ??= new();
+    internal List<Node> Children => children ??= new();
     internal readonly List<Node> Left = new(), Right = new();
     internal int Column, Order, X, Y, Remaining;
     internal double Center, Target;
@@ -42,7 +45,7 @@ internal sealed class Layout
     internal readonly Dictionary<int,int> Separators = new(); // first column X -> divider X
     internal int Width, Height, Divider = 830;
     internal readonly List<(int Era, int Left, int Right)> Bands = new();
-    internal readonly Dictionary<(Node,Node),List<Node>> Paths = new();
+    internal readonly Dictionary<(Node,Node),ArraySegment<Node>> Paths = new();
     private readonly List<List<Node>> columns = new();
     private readonly int maxHeight;
     private readonly List<int> widths = new();
@@ -58,7 +61,7 @@ internal sealed class Layout
         Position();
         for (int i = 0; i < columns.Count; i++)
         {
-            int era = columns[i].First(n => !n.Lane).Era;
+            int era = columns[i].Find(n => !n.Lane).Era;
             if (i != 0)
             {
                 int gap = BendWidth(columns[i]);
@@ -76,14 +79,15 @@ internal sealed class Layout
                     if (anomalous) Divider = separator;
                 }
             }
-            int width = columns[i].Max(n => n.Width);
-            widths.Add(width);
+            int width = 0;
             foreach (var n in columns[i])
             {
+                width = Math.Max(width,n.Width);
                 n.X = Width;
                 n.Y = (int)Math.Floor(n.Center - n.Height * 0.5 + 0.5);
             }
-            if (Bands.Count == 0 || Bands.Last().Era != era)
+            widths.Add(width);
+            if (Bands.Count == 0 || Bands[^1].Era != era)
                 Bands.Add((era,Width,Width+width));
             else Bands[^1] = (era,Bands[^1].Left,Width+width);
             Width += width;
@@ -125,13 +129,14 @@ internal sealed class Layout
             .OrderBy(n => n.HintX).ThenBy(n => n.HintY).ThenBy(n => n.Id, StringComparer.Ordinal).ToList();
         var loads = new List<int>();
         var heap = new SortedSet<(int level, int index)>();
-        var indices = new Dictionary<Node,int>();
+        var indices = new Dictionary<Node,int>(pending.Count);
         for (int i = 0; i < pending.Count; i++)
         {
             Node n = pending[i];
             n.Column = first;
             indices[n] = i;
-            n.Remaining = n.Parents.Count(p => p.Era == era);
+            n.Remaining = 0;
+            foreach (var parent in n.Parents) if (parent.Era==era) n.Remaining++;
             if (n.Remaining == 0) heap.Add((first, i));
         }
         var sorted = new List<Node>(pending.Count);
@@ -196,9 +201,12 @@ internal sealed class Layout
             n.Column = first+light;
             light = loads.IndexOf(loads.Min());
         }
-        foreach (var group in sorted.GroupBy(n => n.Column).OrderBy(g => g.Key))
+        // Preserve stable placement order and collapse any emptied columns.
+        var groups = new List<Node>[loads.Count];
+        foreach (var n in sorted) (groups[n.Column-first] ??= new()).Add(n);
+        foreach (var col in groups)
         {
-            var col = group.ToList();
+            if (col==null) continue;
             foreach (var n in col) n.Column = columns.Count;
             columns.Add(col);
         }
@@ -244,10 +252,21 @@ internal sealed class Layout
     private void AddLanes(List<Node> real)
     {
         // Share the trunk of long outgoing connections from the same project.
-        var trunk = new List<Node>();
         foreach (Node source in real)
         {
-            trunk.Clear();
+            int last=source.Column+1;
+            foreach (var dest in source.Children) last=Math.Max(last,dest.Column);
+            foreach (var dest in source.Parents) last=Math.Max(last,dest.Column);
+            int count=last-source.Column-1;
+            var trunk=count==0 ? Array.Empty<Node>() : new Node[count];
+            for (int i=0;i<count;i++)
+            {
+                int j=source.Column+1+i;
+                var lane=new Node(source.Id,0,4,0,source.HintY,source.Era) { Column=j };
+                columns[j].Add(lane);
+                Link(i==0 ? source : trunk[i-1],lane);
+                trunk[i]=lane;
+            }
             foreach (var dest in source.Children)
                 if (dest.Column>source.Column) AddPath(source,dest,trunk);
             foreach (var dest in source.Parents)
@@ -255,19 +274,11 @@ internal sealed class Layout
         }
     }
 
-    private void AddPath(Node source, Node dest, List<Node> trunk)
+    private void AddPath(Node source, Node dest, Node[] trunk)
     {
         int count = dest.Column-source.Column-1;
-        while (trunk.Count<count)
-        {
-            int j = source.Column+1+trunk.Count;
-            var lane = new Node(source.Id,0,4,0,source.HintY,source.Era) { Column = j };
-            columns[j].Add(lane);
-            Link(trunk.Count==0 ? source : trunk[^1],lane);
-            trunk.Add(lane);
-        }
         Link(count==0 ? source : trunk[count-1],dest);
-        Paths[(source,dest)] = trunk.GetRange(0,count);
+        Paths[(source,dest)] = new ArraySegment<Node>(trunk,0,count);
     }
 
     private static void Link(Node l, Node r) { l.Right.Add(r); r.Left.Add(l); }
@@ -421,8 +432,13 @@ internal sealed class Layout
     // cause a column to grow beyond the visible area or compress the cards.
     private void Position()
     {
-        var cards = columns.Select(c => c.Where(n => !n.Lane).ToList()).ToList();
-        int capacity = cards.Max(c=>c.Count);
+        var cards = new List<Node>[columns.Count];
+        int capacity=0;
+        for (int i=0;i<columns.Count;i++)
+        {
+            cards[i]=columns[i].FindAll(n=>!n.Lane);
+            capacity=Math.Max(capacity,cards[i].Count);
+        }
         var sums = new double[capacity];
         var counts = new int[capacity];
         Height = maxHeight;

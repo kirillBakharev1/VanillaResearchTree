@@ -74,6 +74,20 @@ internal sealed partial class Page
             points.Add(end);
         }
 
+        // Segments run left to right even for a reversed prerequisite.
+        internal int FirstVisible(float x)
+        {
+            if (Points[Ends[0]].x>=x) return 0;
+            int lo=1,hi=Ends.Count;
+            while (lo<hi)
+            {
+                int mid=lo+(hi-lo)/2;
+                if (Points[Ends[mid]].x<x) lo=mid+1;
+                else hi=mid;
+            }
+            return lo;
+        }
+
         internal Vector2 At(float distance)
         {
             if (distance<=0) return Points[0];
@@ -124,26 +138,28 @@ internal sealed partial class Page
         bool done=linked && parent.IsFinished;
         float level=hovered ? 1f : linked ? (done ? .64f : .91f) : focused ? .89f : 0f;
         var options=ResearchLayoutMod.Options;
-        Color accent=!options.colors ? Neutral : linked ? StepColor(done) : Color.Lerp(Tint(Cards[child].Era),Required,.68f);
         double delta=now-path.LastSeen;
         if (delta>.3 || !options.pulses) path.Amount=level;
-        else if (delta>0)
+        else if (delta>0 && path.Amount!=level)
+        {
             path.Amount+=(level-path.Amount)*(float)(1-Math.Exp(-delta*(level>0 ? 13 : 7)));
+            if (Math.Abs(level-path.Amount)<.001f) path.Amount=level;
+        }
         // A fading branch keeps its last tint when the selection changes.
-        if (level>0) path.Accent=accent;
+        if (level>0) path.Accent=!options.colors ? Neutral : linked ? StepColor(done) :
+            Color.Lerp(Tint(reverse ? a.Era : b.Era),Required,.68f);
         path.LastSeen=now;
         float mix=path.Amount;
         bool active=mix>.015f;
         var baseColor=new Color(.58f,.64f,.65f,.18f*options.brightness/100f*(1-.46f*focusAmount));
         var line=active ? Color.Lerp(baseColor,path.Accent,mix*.87f) : baseColor;
-        int first=0;
-        foreach (int end in path.Ends)
+        int segment=path.FirstVisible(leftEdge);
+        int first=segment==0 ? 0 : path.Ends[segment-1];
+        for (;segment<path.Ends.Count;segment++)
         {
-            var u=path.Points[first];
-            var v=path.Points[end];
-            if (u.x>rightEdge) break;
-            if (v.x>=leftEdge)
-                strokes.Add(path.Points,first,end,line);
+            if (path.Points[first].x>rightEdge) break;
+            int end=path.Ends[segment];
+            strokes.Add(path.Points,first,end,line);
             first=end;
         }
         if (!active || !options.pulses || path.Length<1 || (done && !hovered)) return;

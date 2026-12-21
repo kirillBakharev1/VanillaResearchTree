@@ -36,9 +36,13 @@ internal static class TreePosition
             displayed=null;
             positions.Clear();
         }
+        if (!manager.TabInfoVisible(w.CurTab))
+        {
+            displayed=null;
+            return;
+        }
         if (displayed==page) return;
         displayed=page;
-        if (!manager.TabInfoVisible(w.CurTab)) return;
         last=w.CurTab;
         if (!positions.TryGetValue(last,out var saved)) return;
         // Suppress vanilla's one-shot centering on reopen. Deliberate

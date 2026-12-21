@@ -1,6 +1,7 @@
 # PowerShell 7. Run in a fresh process. Optional input: Player.log from
 # -quicktest -layoutprobe -layoutsample. Only the project geometry is read.
-param([string]$Log, [string]$Baseline = '6e13589', [ValidateRange(1,1000)][int]$Runs = 15)
+param([string]$Log, [string]$Baseline = '26e86b2', [ValidateRange(1,1000)][int]$Runs = 15,
+    [switch]$VerifyGeometry)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 $before = git -C $root show "${Baseline}:Source/Layout.cs"
@@ -23,5 +24,10 @@ foreach ($size in @(0, 200, 600, 1000)) {
         [Previous.Benchmark]::Run($Baseline,$inputRows,$count,$height,$Runs)
         [VanillaResearchLayout.Benchmark]::Run('current',$inputRows,$count,$height,$Runs)
         [VanillaResearchLayout.Benchmark]::CheckOrder($inputRows,$count,$height)
+        if ($VerifyGeometry -and
+            [Previous.Benchmark]::Geometry($inputRows,$count,$height) -cne
+            [VanillaResearchLayout.Benchmark]::Geometry($inputRows,$count,$height)) {
+            throw "Geometry changed for $count projects at height $height"
+        }
     }
 }

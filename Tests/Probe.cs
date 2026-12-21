@@ -12,6 +12,20 @@ using Window = RimWorld.MainTabWindow_Research;
 public sealed class LayoutProbe : GameComponent
 {
     private int frame;
+    // Measure only repaint calls in the paused, warmed-up research window.
+    private static bool sampling;
+    private static readonly List<long> ticks=new(256), bytes=new(256);
+    private static void StartSample(out (long time,long allocated) __state)
+    {
+        __state=sampling && Event.current.type==EventType.Repaint
+            ? (System.Diagnostics.Stopwatch.GetTimestamp(),GC.GetAllocatedBytesForCurrentThread()) : default;
+    }
+    private static void EndSample((long time,long allocated) __state)
+    {
+        if (__state.time==0) return;
+        ticks.Add(System.Diagnostics.Stopwatch.GetTimestamp()-__state.time);
+        bytes.Add(GC.GetAllocatedBytesForCurrentThread()-__state.allocated);
+    }
     private Dialog_ModSettings dialog;
 
     private void CheckSettings(int tick)
@@ -108,8 +122,21 @@ public sealed class LayoutProbe : GameComponent
     public LayoutProbe(Game game) {}
     public override void StartedNewGame()
     {
-        if (!GenCommandLine.CommandLineArgPassed("layoutprobe")) return;
+        if (!GenCommandLine.CommandLineArgPassed("layoutprobe") || !GenCommandLine.CommandLineArgPassed("quicktest")) return;
+        var pack=LoadedModManager.GetMod<ResearchLayoutMod>().Content;
+        var conflict=pack.ModMetaData.IncompatibleWith?.FirstOrDefault(id=>ModsConfig.IsActive(id));
+        if (conflict!=null)
+        {
+            if (Harmony.HasAnyPatches(ResearchLayoutMod.Id))
+                Log.Error("[LayoutProbe] Patches active alongside "+conflict);
+            else Log.Message("[LayoutProbe] Conflict guard OK for "+conflict);
+            Application.Quit();
+            return;
+        }
         var h = new Harmony("kirillos.layoutprobe");
+        h.Patch(AccessTools.Method(typeof(Window),"DrawRightRect"),
+            prefix:new HarmonyMethod(typeof(LayoutProbe),nameof(StartSample)),
+            postfix:new HarmonyMethod(typeof(LayoutProbe),nameof(EndSample)));
         h.Patch(AccessTools.Method(typeof(Window),"ListProjects"),postfix:new HarmonyMethod(typeof(LayoutProbe),nameof(Drawn)));
         h.Patch(AccessTools.Method(typeof(Tutor),"TutorOnGUI"),prefix:new HarmonyMethod(typeof(LayoutProbe),nameof(HideTutorial)));
         h.Patch(AccessTools.Method(typeof(VanillaResearchLayout.Page),"DrawLink"),
@@ -169,8 +196,14 @@ public sealed class LayoutProbe : GameComponent
         int count=0;
         foreach (var (a,b) in graph.Paths.Keys)
         {
-            if (a.Era==b.Era) continue;
             var route=new VanillaResearchLayout.Page.Route(graph,a,b);
+            for (int i=0;i<route.Ends.Count;i++)
+            {
+                float edge=route.Points[route.Ends[i]].x;
+                if (route.FirstVisible(edge)!=i || route.FirstVisible(edge+.25f)!=i+1)
+                    throw new Exception("Incorrect clipping at "+edge);
+            }
+            if (a.Era==b.Era) continue;
             foreach(var band in graph.Bands.Skip(1))
             {
                 if (band.Left<=a.X || band.Left>b.X) continue;
@@ -712,6 +745,28 @@ public sealed class LayoutProbe : GameComponent
         if (frame==550) Shot("LayoutOverflow");
     }
 
+    private static void CheckChanges(Window w)
+    {
+        var list=w.VisibleResearchProjects;
+        var page=Pages.Get(w,ResearchTabDefOf.Main);
+        var item=page.Cards.Keys.First(p=>!p.IsHidden);
+        var test=new ResearchProjectDef { prerequisites=new(){ item }, hiddenPrerequisites=new(){ item } };
+        if (page.StepCount(w,test).total!=1) throw new Exception("Duplicate direct requirements counted");
+        int index=list.IndexOf(item);
+        list.RemoveAt(index);
+        try
+        {
+            var changed=Pages.Get(w,ResearchTabDefOf.Main);
+            if (changed==page || changed.Cards.ContainsKey(item) || changed.StepCount(w,test).total!=0)
+                throw new Exception("Stale research after in-place removal");
+        }
+        finally { list.Insert(index,item); }
+        var restored=Pages.Get(w,ResearchTabDefOf.Main);
+        if (!restored.Cards.ContainsKey(item) || restored.StepCount(w,test).total!=1)
+            throw new Exception("Missing research after in-place restore");
+        Log.Message("[LayoutProbe] Live project list and duplicate requirements OK");
+    }
+
     public override void GameComponentUpdate()
     {
         if (frame == 0 || LongEventHandler.AnyEventNowOrWaiting) return;
@@ -887,9 +942,19 @@ public sealed class LayoutProbe : GameComponent
             if (frame>=226 && frame<341) CheckChain(w);
             if (frame>=341 && frame<414) CheckRows(w);
             if (frame>=414 && frame<490) CheckProgress(w);
-            if (frame>=490) CheckNavigation(w);
-            if (frame >= 553)
+            if (frame>=490 && frame<553) CheckNavigation(w);
+            if (frame==554) w.CurTab=ResearchTabDefOf.Main;
+            if (frame==590) sampling=true;
+            if (frame >= 710)
             {
+                sampling=false;
+                if (ticks.Count<50) throw new Exception("Missing repaint samples");
+                ticks.Sort();
+                bytes.Sort();
+                double us=1e6/System.Diagnostics.Stopwatch.Frequency;
+                Log.Message(FormattableString.Invariant(
+                    $"[LayoutProbe] Repaints {ticks.Count} median={ticks[ticks.Count/2]*us:F1}us p95={ticks[ticks.Count*95/100]*us:F1}us median alloc={bytes[bytes.Count/2]}B"));
+                CheckChanges(w);
                 Log.Message("[LayoutProbe] Done.");
                 frame = 0;
                 Application.Quit();

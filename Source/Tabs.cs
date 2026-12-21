@@ -42,21 +42,35 @@ internal static class ResearchTabs
 
     private static readonly Dictionary<ResearchTabDef,Summary> counts=new();
     private static List<Project> source;
+    private static int revision=-1, countedFrame=-1, resultCount;
+    private static string query;
+    private static bool measuredProgress;
     private static void Count(Window w,bool searching)
     {
-        if (source!=w.VisibleResearchProjects)
+        Pages.Sync(w);
+        bool progress=ResearchLayoutMod.Options.progress && !searching;
+        string filter=searching ? Search(w).filter.Text : null;
+        var matches=Results(w);
+        int hits=searching ? matches.Count : 0;
+        if (revision!=Pages.Revision)
         {
+            revision=Pages.Revision;
             source=w.VisibleResearchProjects;
             counts.Clear();
         }
+        else if (measuredProgress==progress && query==filter && resultCount==hits &&
+                 (countedFrame==Time.frameCount || (!progress && !searching))) return;
+        measuredProgress=progress;
+        countedFrame=Time.frameCount;
+        query=filter;
+        resultCount=hits;
         foreach (var item in counts.Values) item.total=item.done=item.hits=0;
-        var matches=Results(w);
-        foreach (var p in w.VisibleResearchProjects)
+        foreach (var p in source)
         {
             if (p.tab==null) continue;
             if (!counts.TryGetValue(p.tab,out var item)) counts[p.tab]=item=new Summary();
             item.total++;
-            if (p.IsFinished) item.done++;
+            if (progress && p.IsFinished) item.done++;
             if (searching && matches.Contains(p)) item.hits++;
         }
         foreach (var item in counts.Values) item.Refresh();
@@ -108,7 +122,7 @@ internal static class ResearchTabs
     {
         var manager=Find.ResearchManager;
         bool CanShow(Project p) => p?.tab!=null && !p.IsHidden && manager.TabInfoVisible(p.tab)
-            && w.VisibleResearchProjects.Contains(p);
+            && Pages.Contains(w,p);
         var main=manager.GetProject(null);
         if (!CanShow(main)) main=null;
         if (!ModsConfig.AnomalyActive) return main;
@@ -226,9 +240,9 @@ internal static class ResearchTabs
         }
         string symbol=item?.symbol ?? (def==ResearchTabDefOf.Anomaly ? "Advanced" : "Layers");
         var tint=Page.Accent(TabSymbols.ColorLevel(symbol));
-        bool muted=searching && (item==null || item.hits==0);
+        bool muted=searching && (!unlocked || item==null || item.hits==0);
         if (muted) tint=Color.Lerp(tint,Color.gray,.8f);
-        string count=item==null ? null : searching ? item.matches : s.progress && unlocked ? item.progress : null;
+        string count=item==null || !unlocked ? null : searching ? item.matches : s.progress ? item.progress : null;
         GUI.color=Color.white;
         Widgets.DrawBoxSolid(r,new Color(.16f,.17f,.18f));
         Widgets.DrawBoxSolid(r,new Color(tint.r,tint.g,tint.b,(active ? .15f : .015f)+(over ? .10f : 0)));
@@ -339,9 +353,8 @@ internal sealed partial class Page
                 string tip="VRL_Jump".Translate(b.Title);
                 if (ResearchLayoutMod.Options.progress)
                 {
-                    int done=0;
-                    foreach(var project in b.Projects) if(project.IsFinished) done++;
-                    tip+="\n"+done+" / "+b.Projects.Length;
+                    b.UpdateProgress();
+                    tip+="\n"+b.Counter;
                 }
                 TooltipHandler.TipRegion(rect,tip);
             }

@@ -59,6 +59,22 @@ public static class Benchmark
         }
     }
 
+    public static string Geometry(string[] rows,int size,int height)
+    {
+        var nodes=Make(rows,size);
+        var graph=new Layout(nodes,height,false);
+        var result=new System.Text.StringBuilder();
+        result.AppendLine($"{graph.Width},{graph.Height}");
+        foreach (var n in nodes) result.AppendLine($"{n.Id},{n.X},{n.Y}");
+        foreach (var ((a,b),path) in graph.Paths)
+        {
+            result.Append($"{a.Id}->{b.Id}");
+            foreach (var lane in path) result.Append($",{lane.X}/{lane.Mid}");
+            result.AppendLine();
+        }
+        return result.ToString();
+    }
+
     public static string Run(string name,string[] rows,int size,int height,int runs)
     {
         var times = new double[runs];

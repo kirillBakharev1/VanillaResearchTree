@@ -42,6 +42,17 @@ internal sealed partial class Page
         internal Project[] Projects;
         internal int Done = -1;
         internal string Counter;
+        private int countedFrame=-1;
+        internal void UpdateProgress()
+        {
+            if (countedFrame==Time.frameCount) return;
+            countedFrame=Time.frameCount;
+            int done=0;
+            foreach (var p in Projects) if (p.IsFinished) done++;
+            if (done==Done) return;
+            Done=done;
+            Counter=done+" / "+Projects.Length;
+        }
         internal Rect Hit;
         internal bool Over,CanJump;
         internal float Peak,Rail;
@@ -352,11 +363,13 @@ internal sealed partial class Page
                 DrawBand(window,i,b,b.Hit.x,b.Hit.xMax,settings,b.Over,b.CanJump);
             }
 
-            if (!settings.hover) return;
+            if (!settings.hover || Event.current.type!=EventType.Repaint) return;
+            var mouse=Event.current.mousePosition;
             foreach (var entry in Cards)
             {
                 var n = entry.Value;
-                if (Mouse.IsOver(new Rect(n.X,n.Y+Header,n.Width,n.Height))) { Hover=entry.Key; break; }
+                if (mouse.x<n.X || mouse.x>=n.X+n.Width || mouse.y<n.Y+Header || mouse.y>=n.Y+Header+n.Height) continue;
+                if (!entry.Key.IsHidden && Mouse.IsOver(new Rect(n.X,n.Y+Header,n.Width,n.Height))) { Hover=entry.Key; break; }
             }
         }
         finally
@@ -373,16 +386,7 @@ internal sealed partial class Page
     {
         Color c=b.Tint;
         float width=end-start;
-        if (s.progress)
-        {
-            int done=0;
-            foreach (var p in b.Projects) if (p.IsFinished) done++;
-            if (done!=b.Done)
-            {
-                b.Done=done;
-                b.Counter=done+" / "+b.Projects.Length;
-            }
-        }
+        if (s.progress) b.UpdateProgress();
         // Keep hit testing below the dev-mode buttons in the pane's top-right corner.
         var region=b.Hit;
         if (over)
